@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     MINIO_SECRET_KEY: str = "minioadmin"
     MINIO_BUCKET: str = "knowledge-docs"
     MINIO_SECURE: bool = False
+    # MinIO 不可用（本地免 Docker 开发）时，文件存储降级到该本地目录
+    LOCAL_STORAGE_DIR: str = "storage"
 
 
     LOG_LEVEL: str = "DEBUG"
@@ -32,11 +34,8 @@ class Settings(BaseSettings):
 
     @property
     def DATABASE_URL(self) -> str:
-        return (
-            f"mysql+asyncmy://{self.DB_USER}:{self.DB_PASSWORD}"
-            f"@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
-            f"?charset=utf8mb4"
-        )
+        # 本地免 Docker 开发：直接使用 SQLite 文件库，无需安装 MySQL
+        return "sqlite+aiosqlite:///./chenguang.db"
 
     # 指定环境变量文件
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}

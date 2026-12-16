@@ -153,3 +153,6 @@ logs/
 debug.log
 chenguang.db
 chenguang.db-journal
+
+# 本地文件存储（MinIO 未部署时的降级目录）
+storage/
