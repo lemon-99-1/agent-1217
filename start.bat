@@ -95,6 +95,15 @@ if errorlevel 1 (
 REM ==================== 4. 前端依赖 ====================
 echo [4/5] 检查前端依赖 ...
 if not exist "%ROOT%\app\node_modules" (
+    where npm.cmd >nul 2>&1
+    if errorlevel 1 (
+        echo.
+        echo [错误] 未检测到 npm（请安装 Node.js 18 及以上版本），无法安装前端依赖。
+        echo        安装后请重新运行本脚本。
+        echo.
+        pause
+        exit /b 1
+    )
     echo       首次运行，正在安装 npm 依赖，请耐心等待 ...
     pushd "%ROOT%\app"
     call npm.cmd install
@@ -124,7 +133,19 @@ call :port_busy 5173
 if "!BUSY!"=="1" (
     echo       端口 5173 已被占用，跳过前端启动（可能已在运行）
 ) else (
-    start "辰光Agent-前端 5173" cmd /k "cd /d ""%ROOT%\app"" && npm.cmd run dev"
+    if exist "%ROOT%\app\node_modules\vite\bin\vite.js" (
+        where node >nul 2>&1
+        if errorlevel 1 (
+            echo.
+            echo [错误] 未检测到 node（请安装 Node.js 18 及以上版本）。
+            pause
+            exit /b 1
+        )
+        REM 直接用 node 启动 vite，不依赖 npm（部分电脑 PATH 里只有 node 没有 npm）
+        start "辰光Agent-前端 5173" cmd /k "cd /d ""%ROOT%\app"" && node node_modules\vite\bin\vite.js"
+    ) else (
+        start "辰光Agent-前端 5173" cmd /k "cd /d ""%ROOT%\app"" && npm.cmd run dev"
+    )
     echo       前端启动中 ...
 )
 
