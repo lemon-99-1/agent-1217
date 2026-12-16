@@ -77,9 +77,8 @@ def ensure_bucket_exists() -> bool:
 
     _use_local = True
     _local_root.mkdir(parents=True, exist_ok=True)
-    if backend == "local":
-        logger.info(f"文件存储使用本地目录：{_local_root.resolve()}")
-    else:
+    # 显式配置为 local 时不打印提示，保持启动日志简洁；auto 探测失败才给降级警告
+    if backend != "local":
         logger.warning(
             f"未检测到 MinIO 服务（{settings.MINIO_ENDPOINT}），"
             f"文件存储已降级为本地目录：{_local_root.resolve()}"
