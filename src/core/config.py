@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     MINIO_SECURE: bool = False
     # MinIO 不可用（本地免 Docker 开发）时，文件存储降级到该本地目录
     LOCAL_STORAGE_DIR: str = "storage"
+    # 文件存储后端：auto=自动探测 MinIO（不可用时降级本地）、local=直接用本地目录、minio=强制 MinIO
+    STORAGE_BACKEND: str = "auto"
 
 
     LOG_LEVEL: str = "DEBUG"

@@ -58,7 +58,15 @@ def ensure_bucket_exists() -> bool:
     """
     global _use_local
 
-    if _minio_reachable():
+    backend = (settings.STORAGE_BACKEND or "auto").strip().lower()
+    if backend == "minio":
+        use_minio = True
+    elif backend == "local":
+        use_minio = False
+    else:
+        use_minio = _minio_reachable()
+
+    if use_minio:
         b = _minio_client.bucket_exists(settings.MINIO_BUCKET)
         logger.info(f"检查桶 {settings.MINIO_BUCKET} 是否存在：{b}")
         if not b:
@@ -69,10 +77,13 @@ def ensure_bucket_exists() -> bool:
 
     _use_local = True
     _local_root.mkdir(parents=True, exist_ok=True)
-    logger.warning(
-        f"未检测到 MinIO 服务（{settings.MINIO_ENDPOINT}），"
-        f"文件存储已降级为本地目录：{_local_root.resolve()}"
-    )
+    if backend == "local":
+        logger.info(f"文件存储使用本地目录：{_local_root.resolve()}")
+    else:
+        logger.warning(
+            f"未检测到 MinIO 服务（{settings.MINIO_ENDPOINT}），"
+            f"文件存储已降级为本地目录：{_local_root.resolve()}"
+        )
     return False
 
 
