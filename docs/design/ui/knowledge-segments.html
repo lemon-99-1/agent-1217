@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 分段管理</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="knowledge-segments" data-nav="knowledge" data-title="分段管理" data-crumbs="知识库|knowledge.html;产品帮助中心|knowledge-detail.html;分段管理">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="knowledge-detail.html">产品帮助中心</a><span class="ic" data-ic="chevron-right"></span><span>分段管理</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="layers"></span></span>分段管理</h1>
+              <p class="page-sub">查看与维护知识库切分后的文本分段。分段是检索命中的最小单元，可编辑内容或删除无效分段。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-blue">产品帮助中心</span>
+                <span class="tag tag-sky">共 1,286 个分段</span>
+                <span class="tag tag-outline">固定长度 500 / 50 tokens</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="knowledge-detail.html"><span class="ic" data-ic="arrow-left"></span>返回知识库</a>
+              <a class="btn btn-secondary" href="knowledge-test.html" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span>检索测试</a>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <select class="select select-sm" data-filter="doc" aria-label="按文档筛选">
+                    <option value="">全部文档（48）</option>
+                    <option value="manual" selected>产品使用手册 v3.2.pdf（24）</option>
+                  </select>
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索分段内容或关键词" data-filter="keyword" /></div>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">当前文档 <b data-result-count class="c-text">8</b> 条分段</span>
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="已按命中次数降序排列" data-toast-type="info"><span class="ic" data-ic="filter"></span>命中次数排序</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="w-64">序号</th>
+                    <th>分段内容</th>
+                    <th>来源文档</th>
+                    <th class="align-right">字数</th>
+                    <th class="align-right">Token</th>
+                    <th class="align-right">命中次数</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-doc="manual" data-search="agent 配置 知识库 工具 检索 top k 相似度阈值 创建页">
+                    <td><span class="seg-index">#01</span></td>
+                    <td><div class="seg-content">在 Agent 配置页的「知识库与工具」区域，勾选需要挂载的知识库，并设置 Top K 与相似度阈值。系统会在每次对话前自动检索相关分段并注入提示词上下文。</div></td>
+                    <td><span class="mono faint">产品使用手册 v3.2.pdf</span></td>
+                    <td class="align-right"><span class="num">126</span></td>
+                    <td class="align-right"><span class="num">184</span></td>
+                    <td class="align-right"><span class="num strong">342</span></td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="编辑分段" data-modal-open="modal-edit-segment" data-perm="knowledge:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除分段" data-confirm="删除分段 #01 后将无法被检索命中，且计数会同步更新。该操作不可恢复。" data-confirm-title="删除分段" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除分段 #01" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-doc="manual" data-search="知识库 状态 索引中 就绪 空 异常 文档 分段">
+                    <td><span class="seg-index">#02</span></td>
+                    <td><div class="seg-content">知识库状态分为就绪、索引中、为空与异常。当文档正在异步解析时状态为「索引中」；若解析失败，请在文档管理中查看错误信息并重试失败文档。</div></td>
+                    <td><span class="mono faint">产品使用手册 v3.2.pdf</span></td>
+                    <td class="align-right"><span class="num">118</span></td>
+                    <td class="align-right"><span class="num">172</span></td>
+                    <td class="align-right"><span class="num strong">286</span></td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="编辑分段" data-modal-open="modal-edit-segment" data-perm="knowledge:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除分段" data-confirm="删除分段 #02 后将无法被检索命中，且计数会同步更新。该操作不可恢复。" data-confirm-title="删除分段" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除分段 #02" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-doc="manual" data-search="文档上传 文件 类型 pdf word markdown 20mb 大小">
+                    <td><span class="seg-index">#03</span></td>
+                    <td><div class="seg-content">文档上传支持 PDF、Word（doc / docx）、TXT、Markdown、HTML、CSV 与 Excel，单个文件不超过 20MB。上传后系统保存原始文件并异步执行解析、分段与向量化。</div></td>
+                    <td><span class="mono faint">产品使用手册 v3.2.pdf</span></td>
+                    <td class="align-right"><span class="num">134</span></td>
+                    <td class="align-right"><span class="num">196</span></td>
+                    <td class="align-right"><span class="num strong">244</span></td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="编辑分段" data-modal-open="modal-edit-segment" data-perm="knowledge:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除分段" data-confirm="删除分段 #03 后将无法被检索命中，且计数会同步更新。该操作不可恢复。" data-confirm-title="删除分段" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除分段 #03" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-doc="manual" data-search="混合检索 向量检索 全文检索 关键词 语义 重排 rerank">
+                    <td><span class="seg-index">#04</span></td>
+                    <td><div class="seg-content">混合检索同时利用向量相似度与关键词匹配，适合包含大量专有名词的企业文档。开启结果重排（Rerank）后会对初筛结果重新排序，建议在准确率优先的场景启用。</div></td>
+                    <td><span class="mono faint">产品使用手册 v3.2.pdf</span></td>
+                    <td class="align-right"><span class="num">132</span></td>
+                    <td class="align-right"><span class="num">190</span></td>
+                    <td class="align-right"><span class="num strong">198</span></td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="编辑分段" data-modal-open="modal-edit-segment" data-perm="knowledge:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除分段" data-confirm="删除分段 #04 后将无法被检索命中，且计数会同步更新。该操作不可恢复。" data-confirm-title="删除分段" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除分段 #04" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-doc="manual" data-search="检索测试 查询 top k 相似度 阈值 命中分段">
+                    <td><span class="seg-index">#05</span></td>
+                    <td><div class="seg-content">在「检索测试」中输入自然语言查询，可实时查看命中的分段、相似度分数与来源文档。测试结果仅用于验证检索效果，不会写入对话日志或影响线上统计。</div></td>
+                    <td><span class="mono faint">产品使用手册 v3.2.pdf</span></td>
+                    <td class="align-right"><span class="num">112</span></td>
+                    <td class="align-right"><span class="num">168</span></td>
+                    <td class="align-right"><span class="num strong">176</span></td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="编辑分段" data-modal-open="modal-edit-segment" data-perm="knowledge:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除分段" data-confirm="删除分段 #05 后将无法被检索命中，且计数会同步更新。该操作不可恢复。" data-confirm-title="删除分段" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除分段 #05" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-doc="manual" data-search="失败文档 重试 解析任务 pending failed 43011">
+                    <td><span class="seg-index">#06</span></td>
+                    <td><div class="seg-content">仅状态为「失败」的文档支持重试。点击重试后系统会清理该文档的旧分段、重置状态并重新进入解析队列；已完成或处理中的文档不显示重试入口。</div></td>
+                    <td><span class="mono faint">产品使用手册 v3.2.pdf</span></td>
+                    <td class="align-right"><span class="num">108</span></td>
+                    <td class="align-right"><span class="num">160</span></td>
+                    <td class="align-right"><span class="num strong">142</span></td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="编辑分段" data-modal-open="modal-edit-segment" data-perm="knowledge:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除分段" data-confirm="删除分段 #06 后将无法被检索命中，且计数会同步更新。该操作不可恢复。" data-confirm-title="删除分段" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除分段 #06" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-doc="manual" data-search="引用溯源 来源文档 标记 知识库 回答">
+                    <td><span class="seg-index">#07</span></td>
+                    <td><div class="seg-content">开启引用溯源后，Agent 的回答会在文末标注命中的来源文档名称与分段序号，便于人工复核与审计。若知识库未命中任何分段，Agent 应明确告知用户而非编造答案。</div></td>
+                    <td><span class="mono faint">产品使用手册 v3.2.pdf</span></td>
+                    <td class="align-right"><span class="num">124</span></td>
+                    <td class="align-right"><span class="num">180</span></td>
+                    <td class="align-right"><span class="num strong">118</span></td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="编辑分段" data-modal-open="modal-edit-segment" data-perm="knowledge:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除分段" data-confirm="删除分段 #07 后将无法被检索命中，且计数会同步更新。该操作不可恢复。" data-confirm-title="删除分段" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除分段 #07" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-doc="manual" data-search="权限 知识库 维护 knowledge update delete upload test">
+                    <td><span class="seg-index">#08</span></td>
+                    <td><div class="seg-content">知识库维护涉及四类权限：查看（knowledge:list）、上传文档（knowledge:upload）、编辑与重试（knowledge:update）、删除与检索测试（knowledge:delete / knowledge:test）。请按最小权限原则分配。</div></td>
+                    <td><span class="mono faint">产品使用手册 v3.2.pdf</span></td>
+                    <td class="align-right"><span class="num">116</span></td>
+                    <td class="align-right"><span class="num">174</span></td>
+                    <td class="align-right"><span class="num strong">86</span></td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="编辑分段" data-modal-open="modal-edit-segment" data-perm="knowledge:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除分段" data-confirm="删除分段 #08 后将无法被检索命中，且计数会同步更新。该操作不可恢复。" data-confirm-title="删除分段" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除分段 #08" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>当前文档：产品使用手册 v3.2.pdf · 共 24 个分段，展示前 8 条</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn" type="button" data-page-no="2">2</button>
+                <button class="page-btn" type="button" data-page-no="3">3</button>
+                <button class="page-btn" type="button" data-page-no="2" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-edit-segment" role="dialog" aria-modal="true" aria-labelledby="seg-modal-title">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div><div class="modal-title" id="seg-modal-title">编辑分段</div><p class="modal-desc">分段 #01 · 来源文档：产品使用手册 v3.2.pdf。修改后向量索引将在保存时更新。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="label" for="seg-content-input">分段内容 <span class="req">*</span></label>
+          <textarea class="textarea" id="seg-content-input" rows="6">在 Agent 配置页的「知识库与工具」区域，勾选需要挂载的知识库，并设置 Top K 与相似度阈值。系统会在每次对话前自动检索相关分段并注入提示词上下文。</textarea>
+          <div class="row-between"><span class="hint">建议保持 300 – 800 tokens，避免过长影响检索精度。</span><span class="hint">126 字 · 184 tokens</span></div>
+        </div>
+        <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">编辑分段不会改变来源文档和处理状态，计数保持不变。</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="分段 #01 已保存并更新索引" data-toast-type="success"><span class="ic" data-ic="check"></span>保存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 知识库</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="knowledge" data-nav="knowledge" data-title="知识库" data-crumbs="知识库">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="database"></span></span>知识库</h1>
+              <p class="page-sub">将企业文档解析为可检索的分段，为 Agent 提供准确、可溯源的知识增强（RAG）能力。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="知识库状态已刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新状态</button>
+              <a class="btn btn-primary" href="knowledge-form.html" data-perm="knowledge:create"><span class="ic" data-ic="plus"></span>新建知识库</a>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">知识库总数</span><span class="stat-icon"><span class="ic" data-ic="database"></span></span></div>
+              <div class="stat-value">8</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>+1</span>本月新增</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">文档总数</span><span class="stat-icon"><span class="ic" data-ic="file-text"></span></span></div>
+              <div class="stat-value">194</div>
+              <div class="stat-meta"><span class="delta">96.4%</span>已完成解析</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">分段总数</span><span class="stat-icon"><span class="ic" data-ic="layers"></span></span></div>
+              <div class="stat-value">4,664</div>
+              <div class="stat-meta"><span class="delta">平均 24</span>分段 / 文档</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">需关注</span><span class="stat-icon"><span class="ic" data-ic="alert"></span></span></div>
+              <div class="stat-value">2</div>
+              <div class="stat-meta"><span class="delta down">索引中 1 · 异常 1</span></div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索知识库名称或描述" data-filter="keyword" /></div>
+                  <select class="select select-sm" data-filter="status" aria-label="按状态筛选">
+                    <option value="">全部状态</option>
+                    <option value="ready">就绪</option>
+                    <option value="indexing">索引中</option>
+                    <option value="empty">为空</option>
+                    <option value="error">异常</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">8</b> 条结果</span>
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="已按分段数量降序排列" data-toast-type="info"><span class="ic" data-ic="filter"></span>按分段数排序</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>知识库</th>
+                    <th>状态</th>
+                    <th class="align-right">文档数</th>
+                    <th class="align-right">分段数</th>
+                    <th>Embedding 模型</th>
+                    <th>最近更新</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-status="ready" data-search="产品帮助中心 售前售后 产品手册 faq 帮助文档">
+                    <td><div class="cell-main"><span class="cell-icon deep"><span class="ic" data-ic="book"></span></span><div><a class="cell-title" href="knowledge-detail.html">产品帮助中心</a><div class="cell-sub">产品使用手册、常见问题与功能发布说明</div></div></div></td>
+                    <td><span class="status-badge success"><span class="dot"></span>就绪</span></td>
+                    <td class="align-right"><span class="num strong">48</span></td>
+                    <td class="align-right"><span class="num strong">1,286</span></td>
+                    <td><span class="mono faint">text-embedding-3-large</span></td>
+                    <td class="nowrap faint">12-18 09:10</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="knowledge-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                      <a class="action-btn" href="knowledge-test.html" title="检索测试" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span></a>
+                      <button class="action-btn amber" type="button" title="删除知识库" data-confirm="删除「产品帮助中心」将同时删除其下 48 个文档与 1,286 个分段，且不可恢复。挂载该知识库的 Agent 将无法再检索到相关内容。" data-confirm-title="删除知识库" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除知识库 产品帮助中心" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="ready" data-search="公司规章制度 人事 考勤 报销 制度">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="shield"></span></span><div><a class="cell-title" href="knowledge-detail.html">公司规章制度</a><div class="cell-sub">人事制度、考勤休假、财务报销与行政流程</div></div></div></td>
+                    <td><span class="status-badge success"><span class="dot"></span>就绪</span></td>
+                    <td class="align-right"><span class="num strong">23</span></td>
+                    <td class="align-right"><span class="num strong">642</span></td>
+                    <td><span class="mono faint">text-embedding-3-large</span></td>
+                    <td class="nowrap faint">12-15 14:20</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="knowledge-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                      <a class="action-btn" href="knowledge-test.html" title="检索测试" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span></a>
+                      <button class="action-btn amber" type="button" title="删除知识库" data-confirm="删除「公司规章制度」将同时删除其下 23 个文档与 642 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除知识库 公司规章制度" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="indexing" data-search="技术知识库 接口文档 架构 开发规范 索引中">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="code"></span></span><div><a class="cell-title" href="knowledge-detail.html">技术知识库</a><div class="cell-sub">接口文档、架构设计、开发规范与故障复盘</div></div></div></td>
+                    <td><span class="status-badge blue"><span class="dot"></span>索引中</span></td>
+                    <td class="align-right"><span class="num strong">36</span></td>
+                    <td class="align-right"><span class="num strong">980</span></td>
+                    <td><span class="mono faint">text-embedding-3-small</span></td>
+                    <td class="nowrap faint">12-18 09:28</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="knowledge-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                      <a class="action-btn" href="knowledge-test.html" title="检索测试" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span></a>
+                      <button class="action-btn amber" type="button" title="删除知识库" data-confirm="删除「技术知识库」将同时删除其下 36 个文档与 980 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除知识库 技术知识库" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="ready" data-search="法务合同模板库 合同 法务 模板 条款">
+                    <td><div class="cell-main"><span class="cell-icon teal"><span class="ic" data-ic="file-text"></span></span><div><a class="cell-title" href="knowledge-detail.html">法务合同模板库</a><div class="cell-sub">标准合同模板、条款说明与合规审查要点</div></div></div></td>
+                    <td><span class="status-badge success"><span class="dot"></span>就绪</span></td>
+                    <td class="align-right"><span class="num strong">18</span></td>
+                    <td class="align-right"><span class="num strong">412</span></td>
+                    <td><span class="mono faint">text-embedding-3-large</span></td>
+                    <td class="nowrap faint">12-12 10:05</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="knowledge-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                      <a class="action-btn" href="knowledge-test.html" title="检索测试" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span></a>
+                      <button class="action-btn amber" type="button" title="删除知识库" data-confirm="删除「法务合同模板库」将同时删除其下 18 个文档与 412 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除知识库 法务合同模板库" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="ready" data-search="市场素材库 营销 品牌 素材 文案">
+                    <td><div class="cell-main"><span class="cell-icon amber"><span class="ic" data-ic="sparkles"></span></span><div><a class="cell-title" href="knowledge-detail.html">市场素材库</a><div class="cell-sub">品牌介绍、产品卖点、案例与活动素材</div></div></div></td>
+                    <td><span class="status-badge success"><span class="dot"></span>就绪</span></td>
+                    <td class="align-right"><span class="num strong">31</span></td>
+                    <td class="align-right"><span class="num strong">756</span></td>
+                    <td><span class="mono faint">bge-large-zh-v1.5</span></td>
+                    <td class="nowrap faint">12-10 16:40</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="knowledge-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                      <a class="action-btn" href="knowledge-test.html" title="检索测试" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span></a>
+                      <button class="action-btn amber" type="button" title="删除知识库" data-confirm="删除「市场素材库」将同时删除其下 31 个文档与 756 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除知识库 市场素材库" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="empty" data-search="新人培训手册 入职 培训 空">
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="users"></span></span><div><a class="cell-title" href="knowledge-detail.html">新人培训手册</a><div class="cell-sub">新员工入职指引与岗位培训材料（尚未上传文档）</div></div></div></td>
+                    <td><span class="status-badge slate"><span class="dot"></span>为空</span></td>
+                    <td class="align-right"><span class="num faint">0</span></td>
+                    <td class="align-right"><span class="num faint">0</span></td>
+                    <td><span class="mono faint">text-embedding-3-small</span></td>
+                    <td class="nowrap faint">12-08 09:12</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="knowledge-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                      <a class="action-btn" href="knowledge-test.html" title="检索测试" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span></a>
+                      <button class="action-btn amber" type="button" title="删除知识库" data-confirm="删除「新人培训手册」将同时删除其下 0 个文档。该操作不可恢复。" data-confirm-title="删除知识库" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除知识库 新人培训手册" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="ready" data-search="客户案例库 客户 案例 成功故事">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="target"></span></span><div><a class="cell-title" href="knowledge-detail.html">客户案例库</a><div class="cell-sub">行业客户案例、解决方案与实施成效</div></div></div></td>
+                    <td><span class="status-badge success"><span class="dot"></span>就绪</span></td>
+                    <td class="align-right"><span class="num strong">26</span></td>
+                    <td class="align-right"><span class="num strong">588</span></td>
+                    <td><span class="mono faint">text-embedding-3-large</span></td>
+                    <td class="nowrap faint">12-05 11:30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="knowledge-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                      <a class="action-btn" href="knowledge-test.html" title="检索测试" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span></a>
+                      <button class="action-btn amber" type="button" title="删除知识库" data-confirm="删除「客户案例库」将同时删除其下 26 个文档与 588 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除知识库 客户案例库" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="error" data-search="售后 faq 售后 常见问题 解析失败 异常">
+                    <td><div class="cell-main"><span class="cell-icon amber"><span class="ic" data-ic="message"></span></span><div><a class="cell-title" href="knowledge-detail.html">售后 FAQ</a><div class="cell-sub">退换货、维修与保修常见问题（文档解析任务异常）</div></div></div></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>异常</span></td>
+                    <td class="align-right"><span class="num strong">12</span></td>
+                    <td class="align-right"><span class="num faint">0</span></td>
+                    <td><span class="mono faint">bge-large-zh-v1.5</span></td>
+                    <td class="nowrap faint">12-17 17:45</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="knowledge-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                      <a class="action-btn" href="knowledge-test.html" title="检索测试" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span></a>
+                      <button class="action-btn amber" type="button" title="删除知识库" data-confirm="删除「售后 FAQ」将同时删除其下 12 个文档，且不可恢复。" data-confirm-title="删除知识库" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除知识库 售后 FAQ" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 8 个知识库 · 文档与分段计数随上传、删除、重试自动更新</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn disabled" type="button" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

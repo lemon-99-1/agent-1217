@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 模型测试</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="model-test" data-nav="models" data-title="模型测试" data-crumbs="模型管理|models.html;DeepSeek-V3|models.html;模型测试">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="models.html">模型管理</a><span class="ic" data-ic="chevron-right"></span><span>模型测试</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="flask"></span></span>模型测试</h1>
+              <p class="page-sub">向所选模型发送一次对话请求，验证供应商凭据、响应速度与输出效果。测试请求不计入业务调用统计。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-blue">DeepSeek-V3</span>
+                <span class="tag tag-outline mono">deepseek-v3</span>
+                <span class="tag tag-teal"><span class="dot"></span>可用</span>
+                <span class="tag tag-slate">DeepSeek</span>
+                <span class="tag tag-outline">上下文 64K</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="连通性检测通过，首字延迟 0.38s" data-toast-type="success"><span class="ic" data-ic="activity"></span>连通性检测</button>
+              <a class="btn btn-secondary" href="models.html"><span class="ic" data-ic="arrow-left"></span>返回列表</a>
+            </div>
+          </div>
+
+          <div class="playground">
+            <section class="card play-card">
+              <div class="play-head">
+                <span class="play-title"><span class="ic" data-ic="edit"></span>测试输入</span>
+                <span class="status-badge blue">Chat Completions</span>
+              </div>
+              <div class="play-body">
+                <div class="form-stack">
+                  <div class="field">
+                    <label class="label" for="mt-system">System Prompt <span class="opt">选填</span></label>
+                    <textarea class="textarea" id="mt-system" rows="2">你是一名严谨、简洁的中文 AI 助手，请直接回答问题并给出关键依据。</textarea>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="mt-user">User Message <span class="req">*</span></label>
+                    <textarea class="textarea" id="mt-user" rows="4">请用三句话解释什么是 RAG（检索增强生成），并说明它在企业知识问答中的两个主要价值。</textarea>
+                    <div class="row-between">
+                      <span class="hint">支持普通对话；函数调用能力请在 Agent 测试页验证。</span>
+                      <span class="hint"><b class="num">10</b> tokens</span>
+                    </div>
+                  </div>
+
+                  <div class="divider m-2-0"></div>
+                  <div class="section-label"><span class="ic" data-ic="sliders"></span>生成参数</div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <div class="range-top"><label class="label" for="mt-temp">Temperature</label><b id="mt-temp-out">0.7</b></div>
+                      <input class="slider" id="mt-temp" type="range" min="0" max="2" step="0.1" value="0.7" data-range-out="#mt-temp-out" />
+                    </div>
+                    <div class="field">
+                      <div class="range-top"><label class="label" for="mt-top-p">Top P</label><b id="mt-topp-out">0.9</b></div>
+                      <input class="slider" id="mt-top-p" type="range" min="0" max="1" step="0.05" value="0.9" data-range-out="#mt-topp-out" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="mt-maxtokens">Max Tokens</label>
+                      <input class="input" id="mt-maxtokens" type="number" value="1024" step="128" />
+                    </div>
+                    <div class="field">
+                      <label class="label">流式输出</label>
+                      <div class="row h-38"><label class="switch"><input type="checkbox" checked /><span class="track"></span></label><span class="hint">逐字返回响应</span></div>
+                    </div>
+                  </div>
+
+                  <div class="prompt-chip-row">
+                    <span class="hint mr-2">快捷用例</span>
+                    <button class="prompt-chip" type="button" data-toast="已填入测试用例：结构化 JSON 输出" data-toast-type="info">结构化 JSON 输出</button>
+                    <button class="prompt-chip" type="button" data-toast="已填入测试用例：长文本摘要" data-toast-type="info">长文本摘要</button>
+                    <button class="prompt-chip" type="button" data-toast="已填入测试用例：多语言翻译" data-toast-type="info">多语言翻译</button>
+                  </div>
+                </div>
+              </div>
+              <div class="play-foot">
+                <span class="dash-foot-note"><span class="ic" data-ic="info"></span>用量将按模型价格估算，仅用于测试</span>
+                <button class="btn btn-primary" type="button" data-toast="请求已发送，模型正在生成回复…" data-toast-type="info"><span class="ic" data-ic="send"></span>发送测试</button>
+              </div>
+            </section>
+
+            <section class="card play-card">
+              <div class="play-head">
+                <span class="play-title"><span class="ic" data-ic="message"></span>响应结果</span>
+                <span class="row"><span class="status-badge success"><span class="dot"></span>200 OK</span><button class="action-btn" type="button" title="复制回复" data-copy="RAG（检索增强生成）是在模型生成答案前，先从外部知识库检索相关内容并作为上下文注入提示词的方法。它让回答基于企业最新、私有的资料，减少模型幻觉并提升可追溯性。企业落地时可按权限隔离知识库，并在回答中标注引用来源，便于审计与复核。"><span class="ic" data-ic="copy"></span></button></span>
+              </div>
+              <div class="play-body">
+                <div class="result-ok"><span class="ic" data-ic="check"></span>生成完成 · finish_reason: stop</div>
+                <div class="response-wait mt-12">
+                  <div class="chat-thread">
+                    <div class="bubble-row bot">
+                      <span class="bubble-avatar">AI</span>
+                      <div>
+                        <div class="bubble">RAG（检索增强生成）是在模型生成答案前，先从外部知识库检索相关内容，并作为上下文注入提示词的方法。它让回答基于企业最新、私有的资料，减少模型幻觉并提升可追溯性。企业落地时可按权限隔离知识库，并在回答中标注引用来源，便于审计与复核。</div>
+                        <div class="bubble-meta">DeepSeek-V3 · 09:42:16 · 186 tokens</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+                <div class="section-label"><span class="ic" data-ic="activity"></span>本次调用指标</div>
+                <div class="result-metrics">
+                  <span>首字延迟 <b>0.38s</b></span>
+                  <span>总耗时 <b>1.42s</b></span>
+                  <span>输入 <b>64 tokens</b></span>
+                  <span>输出 <b>186 tokens</b></span>
+                  <span>估算费用 <b>¥0.0018</b></span>
+                </div>
+                <div class="mt-12">
+                  <div class="row-between fs-11-5 c-text-3 mb-6"><span>Token 用量明细</span><span>共 250 tokens</span></div>
+                  <div class="progress"><span class="w-p-74"></span></div>
+                  <div class="row-between fs-11 c-text-3 mt-5"><span>输入 64 · 26%</span><span>输出 186 · 74%</span></div>
+                </div>
+
+                <div class="divider"></div>
+                <div class="section-label"><span class="ic" data-ic="link"></span>请求参数</div>
+                <div class="param-row">
+                  <span class="param-pill">model <b>deepseek-v3</b></span>
+                  <span class="param-pill">temperature <b>0.7</b></span>
+                  <span class="param-pill">top_p <b>0.9</b></span>
+                  <span class="param-pill">max_tokens <b>1024</b></span>
+                  <span class="param-pill">stream <b>true</b></span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="card mt-16">
+            <div class="card-head with-border">
+              <div>
+                <h2 class="card-title"><span class="ic" data-ic="shield"></span>模型信息</h2>
+                <p class="card-desc">来自模型管理配置，若连接异常请前往供应商管理检查端点与密钥</p>
+              </div>
+              <a class="card-link" href="model-form.html?mode=edit" data-perm="model:update">编辑模型<span class="ic" data-ic="chevron-right"></span></a>
+            </div>
+            <div class="card-body">
+              <div class="grid grid-4">
+                <div class="perf-stat"><span>供应商</span><b class="ff-sans fs-13">DeepSeek · 已连接</b></div>
+                <div class="perf-stat"><span>上下文窗口</span><b>65,536 tokens</b></div>
+                <div class="perf-stat"><span>输入 / 输出价格</span><b class="fs-13">$0.00027 / $0.0011</b></div>
+                <div class="perf-stat"><span>能力标签</span><b class="ff-sans fs-13">对话 · 函数调用 · 流式</b></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

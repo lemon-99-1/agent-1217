@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 登录</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body class="auth-body" data-page="login">
+
+  <div class="auth-page">
+    <!-- 品牌视觉区 -->
+    <section class="auth-visual" aria-label="辰光 Agent 平台简介">
+      <div class="auth-orbit" aria-hidden="true">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <span class="sun"></span><span class="beam"></span>
+        <span class="node orbit-n1"></span>
+        <span class="node orbit-n2"></span>
+        <span class="node orbit-n3"></span>
+      </div>
+
+      <a class="auth-brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="login-logo-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3E97F3"/><stop offset="0.55" stop-color="#1A69DC"/><stop offset="1" stop-color="#0E4E9E"/>
+            </linearGradient>
+            <radialGradient id="login-logo-sun" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20 17) rotate(90) scale(11)">
+              <stop stop-color="#DDF5FF"/><stop offset="1" stop-color="#8BD8FA" stop-opacity="0.15"/>
+            </radialGradient>
+          </defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#login-logo-bg)"/>
+          <rect x="1" y="1" width="38" height="38" rx="11" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+          <circle cx="20" cy="21" r="10" fill="url(#login-logo-sun)"/>
+          <path d="M10.5 25.5a9.5 9.5 0 0 1 19 0" stroke="#EAF8FF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 25.5h24" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20 8.5v3M29.5 11.6l-2 2.1M10.5 11.6l2 2.1" stroke="#D7F2FF" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="20" cy="18.6" r="3" fill="#F4FCFF"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">辰光<em>Agent</em></span>
+          <span class="brand-sub">企业智能体平台 · CHENGUANG AI</span>
+        </span>
+      </a>
+
+      <div class="auth-visual-center">
+        <span class="auth-kicker"><i></i>企业级 AI Agent 全生命周期管理</span>
+        <h1 class="auth-headline">让每一个智能体，<span>都有清晰的运行轨迹。</span></h1>
+        <p class="auth-lede">从模型接入、Prompt 工程到知识库与工具编排，辰光 Agent 将分散的 AI 能力组织为可观测、可治理、可复用的企业生产力。</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="ic" data-ic="bot"></span>
+            <strong>全生命周期编排</strong>
+            <span>创建、调试、发布与回滚一体化</span>
+          </div>
+          <div class="auth-feature">
+            <span class="ic" data-ic="database"></span>
+            <strong>知识增强检索</strong>
+            <span>文档分段、检索测试与效果追踪</span>
+          </div>
+          <div class="auth-feature">
+            <span class="ic" data-ic="shield"></span>
+            <strong>细粒度权限治理</strong>
+            <span>菜单、路由与按钮三级权限控制</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-visual-foot">
+        <div class="auth-stat"><b>12</b><span>已接入模型</span></div>
+        <div class="auth-stat"><b>8</b><span>运行中 Agent</span></div>
+        <div class="auth-stat"><b>99.98%</b><span>平台可用性</span></div>
+        <div class="auth-stat"><b>12.8k</b><span>日均调用</span></div>
+      </div>
+    </section>
+
+    <!-- 登录表单区 -->
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="11" fill="#1A69DC"/>
+            <path d="M10.5 25.5a9.5 9.5 0 0 1 19 0M8 25.5h24" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20" cy="18.6" r="3" fill="#F4FCFF"/>
+          </svg>
+          <span class="brand-text"><span class="brand-name">辰光 Agent</span><span class="brand-sub">企业智能体平台</span></span>
+        </div>
+
+        <h2 class="auth-title">登录工作台</h2>
+        <p class="auth-subtitle">使用企业账号进入辰光 Agent，开始管理你的智能体团队。</p>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="auth-field">
+            <div class="auth-field-top"><label class="label" for="username-input">用户名</label></div>
+            <div class="auth-input-wrap">
+              <span class="ic" data-ic="user"></span>
+              <input class="input" id="username-input" name="username" type="text" value="admin" placeholder="请输入用户名" autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <div class="auth-field-top">
+              <label class="label" for="password-input">密码</label>
+              <a href="#" data-toast="演示环境请联系平台管理员重置密码" data-toast-type="info">忘记密码？</a>
+            </div>
+            <div class="auth-input-wrap">
+              <span class="ic" data-ic="lock"></span>
+              <input class="input" id="password-input" name="password" type="password" value="123456" placeholder="请输入密码" autocomplete="current-password" />
+              <button class="eye" type="button" id="pwd-eye" aria-label="显示或隐藏密码"><span class="ic" data-ic="eye"></span></button>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <div class="auth-field-top"><label class="label" for="captcha-input">验证码</label></div>
+            <div class="captcha-row">
+              <div class="auth-input-wrap">
+                <span class="ic" data-ic="shield"></span>
+                <input class="input" id="captcha-input" name="captcha_code" type="text" maxlength="4" placeholder="输入右侧 4 位验证码" autocomplete="off" />
+              </div>
+              <button class="captcha-box" type="button" id="captcha-box" title="点击刷新验证码" aria-label="验证码图片，点击刷新">
+                <svg id="captcha-svg" viewBox="0 0 118 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-row">
+            <label class="check"><input type="checkbox" checked /> 7 天内保持登录</label>
+            <span class="faint fs-11-5">验证码 5 分钟内有效</span>
+          </div>
+
+          <div class="auth-error" id="auth-error" role="alert">
+            <span class="ic" data-ic="alert"></span>
+            <span id="auth-error-text"></span>
+          </div>
+
+          <button class="btn btn-primary btn-block auth-submit" type="submit">
+            进入工作台
+            <span class="ic" data-ic="arrow-right"></span>
+          </button>
+        </form>
+
+        <div class="auth-demo">
+          <span>演示账号 <b>admin</b> / <b>123456</b> · 验证码 <b id="demo-code">7K3P</b></span>
+          <button type="button" id="demo-fill">一键填入</button>
+        </div>
+        <p class="hint mt-8">其他演示账号：<b>operator</b> / 123456（只读运营）· <b>guest</b> / 123456（已禁用，业务码 10004）</p>
+
+        <p class="auth-foot">登录即代表你同意《辰光 Agent 服务协议》与《隐私政策》<br/>© 2026 辰光科技 · 企业智能体平台 v3.0</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

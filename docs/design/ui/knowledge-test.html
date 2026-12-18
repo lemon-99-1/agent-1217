@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 检索测试</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="knowledge-test" data-nav="knowledge" data-title="检索测试" data-crumbs="知识库|knowledge.html;产品帮助中心|knowledge-detail.html;检索测试">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="knowledge-detail.html">产品帮助中心</a><span class="ic" data-ic="chevron-right"></span><span>检索测试</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="flask"></span></span>检索测试</h1>
+              <p class="page-sub">输入一条自然语言查询，验证知识库的分段命中情况与相似度分数，快速调优 Top K 与阈值。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-blue">产品帮助中心</span>
+                <span class="status-badge success"><span class="dot"></span>就绪 · 1,286 分段</span>
+                <span class="tag tag-outline">text-embedding-3-large</span>
+                <span class="tag tag-outline">混合检索</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="knowledge-detail.html"><span class="ic" data-ic="arrow-left"></span>返回知识库</a>
+              <a class="btn btn-secondary" href="knowledge-segments.html"><span class="ic" data-ic="layers"></span>分段管理</a>
+            </div>
+          </div>
+
+          <div class="retrieval-layout">
+            <aside class="stack">
+              <section class="card">
+                <div class="card-head with-border">
+                  <div><h2 class="card-title"><span class="ic" data-ic="search"></span>查询设置</h2><p class="card-desc">测试请求不写入对话日志，不影响线上统计</p></div>
+                </div>
+                <div class="card-body">
+                  <div class="field">
+                    <label class="label" for="rt-query">查询内容 <span class="req">*</span></label>
+                    <textarea class="textarea query-box" id="rt-query" rows="4">如何配置 Agent 的知识库检索？</textarea>
+                    <span class="hint">支持自然语言提问，建议使用与真实用户相近的表达。</span>
+                  </div>
+
+                  <div class="divider"></div>
+                  <div class="section-label"><span class="ic" data-ic="sliders"></span>检索参数</div>
+                  <div class="field">
+                    <label class="label">检索策略</label>
+                    <div class="segmented">
+                      <button class="seg-btn" type="button" data-seg-toast="已切换为向量检索（仅用于本次测试）">向量检索</button>
+                      <button class="seg-btn" type="button" data-seg-toast="已切换为全文检索（仅用于本次测试）">全文检索</button>
+                      <button class="seg-btn active" type="button" data-seg-toast="已切换为混合检索（仅用于本次测试）">混合检索</button>
+                    </div>
+                  </div>
+                  <div class="field mt-12">
+                    <div class="range-top"><label class="label" for="rt-topk">Top K</label><b id="rt-topk-out">5</b></div>
+                    <input class="slider" id="rt-topk" type="range" min="1" max="10" step="1" value="5" data-range-out="#rt-topk-out" />
+                    <div class="row-between"><span class="hint">返回最相关的前 K 个分段</span><span class="hint">1 – 10</span></div>
+                  </div>
+                  <div class="field mt-12">
+                    <div class="range-top"><label class="label" for="rt-threshold">相似度阈值</label><b id="rt-threshold-out">0.70</b></div>
+                    <input class="slider" id="rt-threshold" type="range" min="0" max="1" step="0.05" value="0.7" data-range-out="#rt-threshold-out" />
+                    <div class="row-between"><span class="hint">低于阈值的分段不会返回</span><span class="hint">0 – 1</span></div>
+                  </div>
+                  <button class="btn btn-primary btn-block mt-16" type="button" data-toast="检索完成：共命中 4 个分段，耗时 46ms" data-toast-type="success"><span class="ic" data-ic="search"></span>开始检索</button>
+                </div>
+                <div class="card-foot">
+                  <span class="dash-foot-note"><span class="ic" data-ic="info"></span>默认参数回填自知识库配置</span>
+                  <button class="link-btn" type="button" data-toast="已恢复知识库默认检索参数" data-toast-type="info">恢复默认</button>
+                </div>
+              </section>
+
+              <div class="alert-strip"><span class="ic" data-ic="info"></span><span class="grow">若命中结果较少，可适当降低相似度阈值或切换为混合检索；若噪声较多，则提高阈值。</span></div>
+            </aside>
+
+            <section class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="layers"></span>命中结果 <span class="tag tag-blue">4 条</span></h2>
+                  <p class="card-desc">查询「如何配置 Agent 的知识库检索？」· 混合检索 · Top K 5 · 阈值 0.70 · 耗时 46ms</p>
+                </div>
+                <span class="status-badge success"><span class="dot"></span>检索成功</span>
+              </div>
+              <div class="card-body">
+                <div class="result-list">
+                  <article class="result-item">
+                    <div class="result-top">
+                      <div class="result-source"><span class="ic" data-ic="file-text"></span><span>产品使用手册 v3.2.pdf</span><span class="tag tag-outline">分段 #01</span></div>
+                      <span class="score-badge"><span class="ic ic-xs" data-ic="target"></span>0.89</span>
+                    </div>
+                    <p class="result-snippet">在 Agent 配置页的「<mark>知识库</mark>与工具」区域，勾选需要挂载的知识库，并设置 Top K 与相似度阈值。系统会在每次对话前自动<mark>检索</mark>相关分段并注入提示词上下文。</p>
+                    <div class="result-foot"><span>字数 126</span><span>Token 184</span><span>历史命中 342 次</span><span class="ml-auto">向量 0.91 · 关键词 0.83</span></div>
+                  </article>
+
+                  <article class="result-item">
+                    <div class="result-top">
+                      <div class="result-source"><span class="ic" data-ic="message"></span><span>常见问题 FAQ.md</span><span class="tag tag-outline">分段 #07</span></div>
+                      <span class="score-badge"><span class="ic ic-xs" data-ic="target"></span>0.84</span>
+                    </div>
+                    <p class="result-snippet">Q：为什么 Agent 回答没有引用<mark>知识库</mark>？请先确认知识库状态为「就绪」，并在<mark>检索</mark>测试中验证查询可以命中分段；同时检查 Agent 配置中是否已勾选对应知识库。</p>
+                    <div class="result-foot"><span>字数 96</span><span>Token 142</span><span>历史命中 218 次</span><span class="ml-auto">向量 0.88 · 关键词 0.72</span></div>
+                  </article>
+
+                  <article class="result-item">
+                    <div class="result-top">
+                      <div class="result-source"><span class="ic" data-ic="code"></span><span>接口接入指南.docx</span><span class="tag tag-outline">分段 #12</span></div>
+                      <span class="score-badge"><span class="ic ic-xs" data-ic="target"></span>0.78</span>
+                    </div>
+                    <p class="result-snippet">调用 <span class="code-inline">POST /api/v1/knowledge-bases/{kb_id}/retrieval-test</span> 可验证<mark>检索</mark>效果，请求体包含 query、top_k 与 similarity_threshold，默认返回来源文档与相似度分数。</p>
+                    <div class="result-foot"><span>字数 112</span><span>Token 176</span><span>历史命中 164 次</span><span class="ml-auto">向量 0.81 · 关键词 0.68</span></div>
+                  </article>
+
+                  <article class="result-item">
+                    <div class="result-top">
+                      <div class="result-source"><span class="ic" data-ic="file-text"></span><span>产品使用手册 v3.2.pdf</span><span class="tag tag-outline">分段 #04</span></div>
+                      <span class="score-badge"><span class="ic ic-xs" data-ic="target"></span>0.72</span>
+                    </div>
+                    <p class="result-snippet">混合<mark>检索</mark>同时利用向量相似度与关键词匹配，适合包含大量专有名词的企业文档。开启结果重排（Rerank）后会对初筛结果重新排序，建议在准确率优先的场景启用。</p>
+                    <div class="result-foot"><span>字数 132</span><span>Token 190</span><span>历史命中 198 次</span><span class="ml-auto">向量 0.76 · 关键词 0.61</span></div>
+                  </article>
+                </div>
+
+                <div class="alert-strip mt-16"><span class="ic" data-ic="info"></span><span class="grow">Top K 为 5，但仅有 4 个分段达到 0.70 阈值，因此返回 4 条结果。可在左侧降低阈值查看更多候选。</span></div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

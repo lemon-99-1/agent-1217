@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 对话日志</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="conversations" data-nav="conversations" data-title="对话日志" data-crumbs="对话日志">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="message"></span></span>对话日志</h1>
+              <p class="page-sub">查看线上对话的完整轮次、Token 消耗与链路追踪，辅助问题排查、效果评估与人工标注。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-outline">演示数据 · 后端对话日志模块待接入</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="已导出当前筛选条件下的 1,842 条对话记录（CSV）" data-toast-type="success"><span class="ic" data-ic="download"></span>导出日志</button>
+              <button class="btn btn-secondary" type="button" data-toast="对话日志已刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新</button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">今日对话数</span><span class="stat-icon"><span class="ic" data-ic="message"></span></span></div>
+              <div class="stat-value">1,842</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>9.6%</span>较昨日同期</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">平均轮次</span><span class="stat-icon"><span class="ic" data-ic="layers"></span></span></div>
+              <div class="stat-value">2.8<small>轮</small></div>
+              <div class="stat-meta"><span class="delta flat">0.2</span>较昨日略降</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">平均满意度</span><span class="stat-icon"><span class="ic" data-ic="star"></span></span></div>
+              <div class="stat-value">4.6<small>/ 5</small></div>
+              <div class="stat-meta"><span class="delta">91.2%</span>好评率</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">未解决对话</span><span class="stat-icon"><span class="ic" data-ic="alert"></span></span></div>
+              <div class="stat-value">34</div>
+              <div class="stat-meta"><span class="delta down">1.8%</span>已转人工或标记未解决</div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索对话 ID、用户或内容" data-filter="keyword" /></div>
+                  <select class="select select-sm" data-filter="agent" aria-label="按 Agent 筛选">
+                    <option value="">全部 Agent</option>
+                    <option value="智能客服助手">智能客服助手</option>
+                    <option value="代码审查助手">代码审查助手</option>
+                    <option value="营销文案生成器">营销文案生成器</option>
+                    <option value="数据分析助手">数据分析助手</option>
+                    <option value="合同审阅顾问">合同审阅顾问</option>
+                    <option value="会议纪要助理">会议纪要助理</option>
+                  </select>
+                  <select class="select select-sm" data-filter="sat" aria-label="按满意度筛选">
+                    <option value="">全部满意度</option>
+                    <option value="high">满意（4 分及以上）</option>
+                    <option value="mid">一般（3 分）</option>
+                    <option value="low">不满意（3 分以下）</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">8</b> 条结果</span>
+                  <span class="tag tag-outline"><span class="ic ic-xs" data-ic="clock"></span> 近 24 小时</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>对话 ID</th>
+                    <th>Agent</th>
+                    <th>用户</th>
+                    <th class="align-right">轮次</th>
+                    <th class="align-right">Token</th>
+                    <th class="align-right">费用</th>
+                    <th>满意度</th>
+                    <th>时间</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-agent="智能客服助手" data-f-sat="high" data-search="cv-20261218-0042 周女士 订单 物流 发票">
+                    <td><a class="link-btn mono" href="conversation-detail.html">CV-20261218-0042</a></td>
+                    <td><span class="tag tag-blue">智能客服助手</span></td>
+                    <td><div class="user-cell"><span class="avatar-sm">周</span><span class="strong">周女士</span></div></td>
+                    <td class="align-right"><span class="num">4</span></td>
+                    <td class="align-right"><span class="num">1,286</span></td>
+                    <td class="align-right"><span class="num">¥0.0124</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>5.0 满意</span></td>
+                    <td class="nowrap faint">今天 09:38</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="conversation-detail.html" title="查看对话详情"><span class="ic" data-ic="eye"></span></a>
+                      <button class="action-btn" type="button" title="导出对话 JSON" data-toast="已导出对话 CV-20261218-0042（JSON）" data-toast-type="success"><span class="ic" data-ic="download"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-agent="智能客服助手" data-f-sat="high" data-search="cv-20261218-0039 张先生 退换货 政策">
+                    <td><a class="link-btn mono" href="conversation-detail.html">CV-20261218-0039</a></td>
+                    <td><span class="tag tag-blue">智能客服助手</span></td>
+                    <td><div class="user-cell"><span class="avatar-sm">张</span><span class="strong">张先生</span></div></td>
+                    <td class="align-right"><span class="num">2</span></td>
+                    <td class="align-right"><span class="num">642</span></td>
+                    <td class="align-right"><span class="num">¥0.0061</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>4.5 满意</span></td>
+                    <td class="nowrap faint">今天 09:26</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="conversation-detail.html" title="查看对话详情"><span class="ic" data-ic="eye"></span></a>
+                      <button class="action-btn" type="button" title="导出对话 JSON" data-toast="已导出对话 CV-20261218-0039（JSON）" data-toast-type="success"><span class="ic" data-ic="download"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-agent="代码审查助手" data-f-sat="high" data-search="cv-20261218-0031 李工 代码审查 合并请求">
+                    <td><a class="link-btn mono" href="conversation-detail.html">CV-20261218-0031</a></td>
+                    <td><span class="tag tag-sky">代码审查助手</span></td>
+                    <td><div class="user-cell"><span class="avatar-sm deep">李</span><span class="strong">李工</span></div></td>
+                    <td class="align-right"><span class="num">6</span></td>
+                    <td class="align-right"><span class="num">3,420</span></td>
+                    <td class="align-right"><span class="num">¥0.0428</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>4.8 满意</span></td>
+                    <td class="nowrap faint">今天 08:52</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="conversation-detail.html" title="查看对话详情"><span class="ic" data-ic="eye"></span></a>
+                      <button class="action-btn" type="button" title="导出对话 JSON" data-toast="已导出对话 CV-20261218-0031（JSON）" data-toast-type="success"><span class="ic" data-ic="download"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-agent="营销文案生成器" data-f-sat="high" data-search="cv-20261218-0024 王女士 双十二 活动文案">
+                    <td><a class="link-btn mono" href="conversation-detail.html">CV-20261218-0024</a></td>
+                    <td><span class="tag tag-blue">营销文案生成器</span></td>
+                    <td><div class="user-cell"><span class="avatar-sm teal">王</span><span class="strong">王女士</span></div></td>
+                    <td class="align-right"><span class="num">3</span></td>
+                    <td class="align-right"><span class="num">1,180</span></td>
+                    <td class="align-right"><span class="num">¥0.0156</span></td>
+                    <td><span class="status-badge blue"><span class="dot"></span>4.0 满意</span></td>
+                    <td class="nowrap faint">今天 08:30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="conversation-detail.html" title="查看对话详情"><span class="ic" data-ic="eye"></span></a>
+                      <button class="action-btn" type="button" title="导出对话 JSON" data-toast="已导出对话 CV-20261218-0024（JSON）" data-toast-type="success"><span class="ic" data-ic="download"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-agent="数据分析助手" data-f-sat="low" data-search="cv-20261218-0018 赵经理 销售报表 数据 异常">
+                    <td><a class="link-btn mono" href="conversation-detail.html">CV-20261218-0018</a></td>
+                    <td><span class="tag tag-slate">数据分析助手</span></td>
+                    <td><div class="user-cell"><span class="avatar-sm">赵</span><span class="strong">赵经理</span></div></td>
+                    <td class="align-right"><span class="num">5</span></td>
+                    <td class="align-right"><span class="num">2,460</span></td>
+                    <td class="align-right"><span class="num">¥0.0210</span></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>2.5 不满意</span></td>
+                    <td class="nowrap faint">今天 08:12</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="conversation-detail.html" title="查看对话详情"><span class="ic" data-ic="eye"></span></a>
+                      <button class="action-btn" type="button" title="导出对话 JSON" data-toast="已导出对话 CV-20261218-0018（JSON）" data-toast-type="success"><span class="ic" data-ic="download"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-agent="合同审阅顾问" data-f-sat="high" data-search="cv-20261217-0142 法务部 采购合同 条款 风险">
+                    <td><a class="link-btn mono" href="conversation-detail.html">CV-20261217-0142</a></td>
+                    <td><span class="tag tag-outline">合同审阅顾问</span></td>
+                    <td><div class="user-cell"><span class="avatar-sm deep">法</span><span class="strong">法务部</span></div></td>
+                    <td class="align-right"><span class="num">8</span></td>
+                    <td class="align-right"><span class="num">5,840</span></td>
+                    <td class="align-right"><span class="num">¥0.0562</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>4.9 满意</span></td>
+                    <td class="nowrap faint">昨天 18:40</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="conversation-detail.html" title="查看对话详情"><span class="ic" data-ic="eye"></span></a>
+                      <button class="action-btn" type="button" title="导出对话 JSON" data-toast="已导出对话 CV-20261217-0142（JSON）" data-toast-type="success"><span class="ic" data-ic="download"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-agent="会议纪要助理" data-f-sat="high" data-search="cv-20261217-0138 陈主管 周会 纪要 待办">
+                    <td><a class="link-btn mono" href="conversation-detail.html">CV-20261217-0138</a></td>
+                    <td><span class="tag tag-outline">会议纪要助理</span></td>
+                    <td><div class="user-cell"><span class="avatar-sm">陈</span><span class="strong">陈主管</span></div></td>
+                    <td class="align-right"><span class="num">2</span></td>
+                    <td class="align-right"><span class="num">1,960</span></td>
+                    <td class="align-right"><span class="num">¥0.0088</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>4.5 满意</span></td>
+                    <td class="nowrap faint">昨天 17:22</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="conversation-detail.html" title="查看对话详情"><span class="ic" data-ic="eye"></span></a>
+                      <button class="action-btn" type="button" title="导出对话 JSON" data-toast="已导出对话 CV-20261217-0138（JSON）" data-toast-type="success"><span class="ic" data-ic="download"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-agent="智能客服助手" data-f-sat="mid" data-search="cv-20261217-0129 匿名用户 支付 失败 转人工">
+                    <td><a class="link-btn mono" href="conversation-detail.html">CV-20261217-0129</a></td>
+                    <td><span class="tag tag-blue">智能客服助手</span></td>
+                    <td><div class="user-cell"><span class="avatar-sm">匿</span><span class="strong">匿名用户</span></div></td>
+                    <td class="align-right"><span class="num">1</span></td>
+                    <td class="align-right"><span class="num">286</span></td>
+                    <td class="align-right"><span class="num">¥0.0029</span></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>3.0 一般</span></td>
+                    <td class="nowrap faint">昨天 16:08</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="conversation-detail.html" title="查看对话详情"><span class="ic" data-ic="eye"></span></a>
+                      <button class="action-btn" type="button" title="导出对话 JSON" data-toast="已导出对话 CV-20261217-0129（JSON）" data-toast-type="success"><span class="ic" data-ic="download"></span></button>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 <b class="c-text">1,842</b> 条对话 · 当前展示最近 8 条 · 数据来源：前端 Mock</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn" type="button" data-page-no="2">2</button>
+                <button class="page-btn" type="button" data-page-no="3">3</button>
+                <span class="faint px-4">…</span>
+                <button class="page-btn" type="button" data-page-no="231">231</button>
+                <button class="page-btn" type="button" data-page-no="2" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

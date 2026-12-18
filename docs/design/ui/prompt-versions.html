@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - Prompt 版本历史</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="prompt-versions" data-nav="prompts" data-title="版本历史" data-crumbs="Prompt 管理|prompts.html;智能客服助手|prompts.html;版本历史">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="prompts.html">Prompt 管理</a><span class="ic" data-ic="chevron-right"></span><span>智能客服助手 · 版本历史</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="rotate"></span></span>版本历史</h1>
+              <p class="page-sub">智能客服助手 · 客服分类 · 当前版本 v1.4。每次发布仅保存正文快照，变量定义以主表当前配置为准。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-blue">客服</span>
+                <span class="tag tag-outline">多轮对话</span>
+                <span class="tag tag-outline">订单查询</span>
+                <span class="tag tag-teal">当前 v1.4</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="prompts.html"><span class="ic" data-ic="arrow-left"></span>返回列表</a>
+              <a class="btn btn-secondary" href="prompt-form.html?mode=edit" data-perm="prompt:update"><span class="ic" data-ic="edit"></span>编辑 Prompt</a>
+              <button class="btn btn-primary" type="button" data-modal-open="modal-prompt-publish" data-perm="prompt:publish"><span class="ic" data-ic="rocket"></span>发布新版本</button>
+            </div>
+          </div>
+
+          <div class="versions-layout" data-version-scope>
+            <aside class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="list"></span>版本时间线</h2>
+                  <p class="card-desc">共 4 个版本 · 点击查看对应内容快照</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="version-list">
+                  <button class="version-item" type="button" data-version-item data-v-version="v1.4" data-v-changelog="补充订单查询场景与兜底话术" data-v-time="2026-12-17 16:20" data-v-author="林知远" data-v-vars="3" data-v-agents="2" data-v-content="你是辰光科技的智能客服助手，请以{{tone}}的语气回答用户问题。&#10;&#10;用户问题：{{question}}&#10;订单编号：{{order_no}}&#10;&#10;回答要求：&#10;1. 先给出明确结论，再补充必要说明；&#10;2. 涉及订单状态时，结合订单编号查询结果作答；&#10;3. 若知识库中没有依据，请如实说明并引导用户转人工客服；&#10;4. 输出控制在 180 字以内，避免使用夸张承诺。">
+                    <div class="version-item-top"><span class="version-no">v1.4</span><span class="tag tag-teal">当前版本</span></div>
+                    <div class="version-changelog">补充订单查询场景与兜底话术</div>
+                    <div class="version-meta"><span>林知远</span><span>2026-12-17 16:20</span></div>
+                  </button>
+                  <button class="version-item active" type="button" data-version-item data-v-version="v1.3" data-v-changelog="优化回答结构，增加语气变量" data-v-time="2026-12-09 11:05" data-v-author="陈雨" data-v-vars="3" data-v-agents="2" data-v-content="你是辰光科技的智能客服助手，请以{{tone}}的语气回答用户问题。&#10;&#10;用户问题：{{question}}&#10;&#10;回答要求：&#10;1. 先给出明确结论，再补充必要说明；&#10;2. 回答需准确、友好、简洁，优先参考知识库内容；&#10;3. 若知识库中没有依据，请如实说明并引导用户转人工客服。">
+                    <div class="version-item-top"><span class="version-no">v1.3</span><span class="tag tag-outline">历史版本</span></div>
+                    <div class="version-changelog">优化回答结构，增加语气变量</div>
+                    <div class="version-meta"><span>陈雨</span><span>2026-12-09 11:05</span></div>
+                  </button>
+                  <button class="version-item" type="button" data-version-item data-v-version="v1.2" data-v-changelog="接入变量校验与默认值" data-v-time="2026-11-28 15:32" data-v-author="林知远" data-v-vars="2" data-v-agents="1" data-v-content="你是辰光科技的智能客服助手，请回答用户问题。&#10;&#10;用户问题：{{question}}&#10;&#10;回答要求：先给出结论，再补充必要说明；若知识库中没有依据，请引导用户转人工客服。">
+                    <div class="version-item-top"><span class="version-no">v1.2</span><span class="tag tag-outline">历史版本</span></div>
+                    <div class="version-changelog">接入变量校验与默认值</div>
+                    <div class="version-meta"><span>林知远</span><span>2026-11-28 15:32</span></div>
+                  </button>
+                  <button class="version-item" type="button" data-version-item data-v-version="v1.1" data-v-changelog="首次发布：智能客服基础提示词" data-v-time="2026-11-15 09:20" data-v-author="林知远" data-v-vars="1" data-v-agents="1" data-v-content="你是辰光科技的智能客服助手，请准确、友好地回答用户问题：{{question}}">
+                    <div class="version-item-top"><span class="version-no">v1.1</span><span class="tag tag-outline">初始版本</span></div>
+                    <div class="version-changelog">首次发布：智能客服基础提示词</div>
+                    <div class="version-meta"><span>林知远</span><span>2026-11-15 09:20</span></div>
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <section class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="file-text"></span>内容快照 <span class="tag tag-blue" id="ver-version">v1.3</span></h2>
+                  <p class="card-desc">正在查看历史版本 <b id="ver-version-inline" data-ver="version">v1.3</b> 的只读正文，当前线上版本为 v1.4</p>
+                </div>
+                <div class="row">
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="已复制当前版本正文" data-toast-type="success"><span class="ic" data-ic="copy"></span>复制正文</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-confirm="将把「智能客服助手」回滚到当前选中的版本（v1.3）。回滚后主表正文与版本号恢复为目标版本，状态置为已发布；历史版本保留。" data-confirm-title="回滚 Prompt 版本" data-confirm-ok="确认回滚" data-confirm-done="已回滚至 v1.3，当前版本已更新" data-perm="prompt:rollback"><span class="ic" data-ic="rotate"></span>回滚到此版本</button>
+                </div>
+              </div>
+              <div class="card-body version-content">
+                <div class="alert-strip amber"><span class="ic" data-ic="alert"></span><span class="grow">回滚会覆盖当前主表中的未发布草稿内容，且变量定义不会随版本回退。请确认后再操作。</span></div>
+
+                <div class="snapshot-grid">
+                  <div class="snapshot-cell"><span>版本号</span><b id="ver-version-cell" data-ver="version">v1.3</b></div>
+                  <div class="snapshot-cell"><span>发布时间</span><b id="ver-time">2026-12-09 11:05</b></div>
+                  <div class="snapshot-cell"><span>发布人</span><b id="ver-author">陈雨</b></div>
+                  <div class="snapshot-cell"><span>变更说明</span><b id="ver-changelog">优化回答结构，增加语气变量</b></div>
+                </div>
+
+                <div>
+                  <div class="section-label"><span class="ic" data-ic="file-text"></span>正文快照</div>
+                  <pre class="code-block light" id="ver-content">你是辰光科技的智能客服助手，请以{{tone}}的语气回答用户问题。
+
+用户问题：{{question}}
+
+回答要求：
+1. 先给出明确结论，再补充必要说明；
+2. 回答需准确、友好、简洁，优先参考知识库内容；
+3. 若知识库中没有依据，请如实说明并引导用户转人工客服。</pre>
+                </div>
+
+                <div class="snapshot-grid">
+                  <div class="snapshot-cell"><span>变量定义（当前主表）</span><b><span id="ver-vars">3</span> 个：question / tone / order_no</b></div>
+                  <div class="snapshot-cell"><span>被引用 Agent</span><b><span id="ver-agents">2</span> 个：智能客服助手 等</b></div>
+                  <div class="snapshot-cell"><span>正文长度</span><b>约 128 字 · 4 条约束</b></div>
+                  <div class="snapshot-cell"><span>回滚影响</span><b>立即对线上引用方生效</b></div>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span class="dash-foot-note"><span class="ic" data-ic="shield"></span>回滚操作需要 <span class="code-inline">prompt:rollback</span> 权限</span>
+                <a class="link-btn" href="prompt-form.html?mode=edit" data-perm="prompt:update">在编辑器中打开当前版本 <span class="ic ic-xs" data-ic="arrow-right"></span></a>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-prompt-publish" role="dialog" aria-modal="true" aria-labelledby="pp2-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div><div class="modal-title" id="pp2-title">发布 Prompt 新版本</div><p class="modal-desc">将当前正文保存为 v1.5 快照并立即更新当前版本。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="label" for="pp2-changelog">变更说明 <span class="opt">选填</span></label>
+          <textarea class="textarea" id="pp2-changelog" rows="3" placeholder="描述本次发布的主要变更"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="已发布 v1.5，版本快照已生成" data-toast-type="success"><span class="ic" data-ic="rocket"></span>确认发布</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

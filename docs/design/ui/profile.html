@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 个人中心</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="profile" data-nav="" data-title="个人中心" data-crumbs="个人中心">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="user"></span></span>个人中心</h1>
+              <p class="page-sub">查看当前登录账号的基本信息、角色与有效权限。账号信息只读，如需调整请联系管理员。</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="auth-states.html"><span class="ic" data-ic="shield"></span>权限态演示</a>
+              <a class="btn btn-primary" href="settings.html"><span class="ic" data-ic="settings"></span>个人设置</a>
+            </div>
+          </div>
+
+          <section class="profile-hero">
+            <span class="profile-avatar-lg">管</span>
+            <div class="grow">
+              <div class="profile-name">平台管理员 <span class="status-badge success"><span class="dot"></span>启用</span><span class="tag tag-teal">超级管理员</span></div>
+              <div class="profile-sub">admin@chenguang.ai · 账号 admin · 最近登录 2026-12-18 09:12（10.12.3.21）</div>
+            </div>
+            <div class="row">
+              <button class="btn btn-secondary btn-sm" type="button" data-copy="admin@chenguang.ai"><span class="ic" data-ic="copy"></span>复制邮箱</button>
+            </div>
+          </section>
+
+          <div class="meta-strip mb-16">
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="user"></span>用户 ID</div><div class="meta-value">1</div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="shield"></span>角色数量</div><div class="meta-value">1</div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="lock"></span>有效权限码</div><div class="meta-value">48<small class="unit">项</small></div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="calendar"></span>加入时间</div><div class="meta-value fs-16">2026-10-01</div></div>
+          </div>
+
+          <div class="split-main">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head with-border">
+                  <div><h2 class="card-title"><span class="ic" data-ic="user"></span>账号信息</h2><p class="card-desc">来源于 <span class="code-inline">GET /api/v1/users/me</span>（仅需登录）</p></div>
+                </div>
+                <div class="card-body">
+                  <dl class="kv cols-120">
+                    <dt>用户名</dt><dd><span class="mono">admin</span></dd>
+                    <dt>显示名称</dt><dd>平台管理员</dd>
+                    <dt>邮箱</dt><dd>admin@chenguang.ai</dd>
+                    <dt>账号状态</dt><dd><span class="status-badge success"><span class="dot"></span>启用（is_active = true）</span></dd>
+                    <dt>超级管理员</dt><dd><span class="status-badge blue"><span class="dot"></span>是（is_superuser = true）</span> <span class="muted">跳过全部权限码校验</span></dd>
+                    <dt>最近登录</dt><dd>2026-12-18 09:12:04 · 10.12.3.21 · Chrome / Windows 11</dd>
+                    <dt>创建时间</dt><dd>2026-10-01 08:00:00</dd>
+                  </dl>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head with-border">
+                  <div><h2 class="card-title"><span class="ic" data-ic="shield"></span>角色与有效权限</h2><p class="card-desc">有效权限 = 全部角色权限码的去重集合；超级管理员返回数据库全部权限码</p></div>
+                  <a class="card-link" href="system-permissions.html">权限码目录<span class="ic" data-ic="chevron-right"></span></a>
+                </div>
+                <div class="card-body">
+                  <div class="role-card shadow-none bg-surface-2">
+                    <div class="role-card-head">
+                      <div>
+                        <div class="role-name">管理员 <span class="tag tag-teal ml-4">系统内置</span></div>
+                        <span class="role-code">admin</span>
+                      </div>
+                      <span class="badge-count">48 项权限</span>
+                    </div>
+                    <div class="role-desc">种子数据默认绑定全部 48 项细粒度权限码，可管理用户、角色、权限与全部业务模块。</div>
+                  </div>
+                  <div class="section-label mt-16"><span class="ic" data-ic="lock"></span>有效权限码（展示前 18 项，共 48 项）</div>
+                  <div class="perm-cloud">
+                    <span class="tag tag-blue mono">user:list</span>
+                    <span class="tag tag-blue mono">user:create</span>
+                    <span class="tag tag-blue mono">user:delete</span>
+                    <span class="tag tag-sky mono">role:list</span>
+                    <span class="tag tag-sky mono">role:create</span>
+                    <span class="tag tag-sky mono">role:update</span>
+                    <span class="tag tag-sky mono">role:delete</span>
+                    <span class="tag tag-sky mono">role:assign</span>
+                    <span class="tag tag-sky mono">role:assign-permission</span>
+                    <span class="tag tag-teal mono">permission:list</span>
+                    <span class="tag tag-teal mono">permission:create</span>
+                    <span class="tag tag-teal mono">permission:update</span>
+                    <span class="tag tag-teal mono">permission:delete</span>
+                    <span class="tag tag-blue mono">agent:list</span>
+                    <span class="tag tag-blue mono">agent:create</span>
+                    <span class="tag tag-blue mono">agent:publish</span>
+                    <span class="tag tag-outline mono">model:list</span>
+                    <span class="tag tag-outline mono">prompt:list</span>
+                    <a class="tag tag-outline" href="system-permissions.html">+ 30 项…</a>
+                  </div>
+                  <div class="alert-strip mt-16"><span class="ic" data-ic="info"></span><span class="grow">令牌（JWT）仅承载身份信息（sub、username、email），不写入角色与权限；权限在每次请求时实时判断。</span></div>
+                </div>
+              </section>
+            </div>
+
+            <aside class="stack">
+              <section class="card">
+                <div class="card-head with-border">
+                  <div><h2 class="card-title"><span class="ic" data-ic="lock"></span>账号安全</h2><p class="card-desc">登录凭证与认证状态</p></div>
+                </div>
+                <div class="card-body">
+                  <div class="health-item"><span><span class="ic" data-ic="key"></span>登录密码</span><span class="status-badge success">已设置 · bcrypt</span></div>
+                  <div class="health-item"><span><span class="ic" data-ic="clock"></span>JWT 有效期</span><b>30 分钟</b></div>
+                  <div class="health-item"><span><span class="ic" data-ic="shield"></span>验证码保护</span><span class="status-badge success">已开启</span></div>
+                  <div class="health-item"><span><span class="ic" data-ic="globe"></span>本次登录 IP</span><b>10.12.3.21</b></div>
+                  <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">退出登录由前端清除本地 token 并跳转登录页，服务端不做 token 黑名单。</span></div>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head with-border">
+                  <div><h2 class="card-title"><span class="ic" data-ic="activity"></span>最近操作</h2><p class="card-desc">当前账号近 24 小时的关键操作</p></div>
+                  <a class="card-link" href="system-audit.html">审计日志<span class="ic" data-ic="chevron-right"></span></a>
+                </div>
+                <div class="card-body">
+                  <div class="activity-item">
+                    <span class="activity-ic"><span class="ic" data-ic="shield"></span></span>
+                    <div class="activity-main">为 <b>zhaomin</b> 分配角色 <b>[operator, developer]</b></div>
+                    <span class="activity-time">09:48</span>
+                  </div>
+                  <div class="activity-item">
+                    <span class="activity-ic"><span class="ic" data-ic="shield"></span></span>
+                    <div class="activity-main">更新角色 <b>operator</b> 的权限绑定</div>
+                    <span class="activity-time">09:24</span>
+                  </div>
+                  <div class="activity-item">
+                    <span class="activity-ic teal"><span class="ic" data-ic="logout"></span></span>
+                    <div class="activity-main">登录成功 · <b>10.12.3.21</b></div>
+                    <span class="activity-time">09:12</span>
+                  </div>
+                  <div class="activity-item">
+                    <span class="activity-ic amber"><span class="ic" data-ic="key"></span></span>
+                    <div class="activity-main">查看 <b>API 密钥</b> 列表并确认到期提醒</div>
+                    <span class="activity-time">昨天 18:05</span>
+                  </div>
+                </div>
+              </section>
+            </aside>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

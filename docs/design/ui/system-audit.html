@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 审计日志</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="system-audit" data-nav="system-audit" data-title="审计日志" data-crumbs="系统管理;审计日志">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="list"></span></span>审计日志</h1>
+              <p class="page-sub">记录平台关键操作（登录、权限变更、资源增删改与无权限拒绝），用于安全审计与问题追溯。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-outline">演示数据 · 后端审计模块待接入 · 本页仅需登录</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="已导出近 7 天审计日志（CSV，共 1,284 条）" data-toast-type="success"><span class="ic" data-ic="download"></span>导出日志</button>
+              <button class="btn btn-secondary" type="button" data-toast="审计日志已刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新</button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">今日操作记录</span><span class="stat-icon"><span class="ic" data-ic="list"></span></span></div>
+              <div class="stat-value">1,284</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>6.2%</span>较昨日</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">权限变更</span><span class="stat-icon"><span class="ic" data-ic="shield"></span></span></div>
+              <div class="stat-value">14</div>
+              <div class="stat-meta"><span class="delta">角色分配 9 · 权限调整 5</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">无权限拒绝（403）</span><span class="stat-icon"><span class="ic" data-ic="lock"></span></span></div>
+              <div class="stat-value">7</div>
+              <div class="stat-meta"><span class="delta down">来自 2 个账号</span>已记录用户与接口路径</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">登录失败</span><span class="stat-icon"><span class="ic" data-ic="user"></span></span></div>
+              <div class="stat-value">4</div>
+              <div class="stat-meta"><span class="delta flat">验证码错误 2 · 密码错误 1 · 账号禁用 1</span></div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索用户、对象、IP 或详情" data-filter="keyword" /></div>
+                  <select class="select select-sm" data-filter="action" aria-label="按动作筛选">
+                    <option value="">全部动作</option>
+                    <option value="create">新增</option>
+                    <option value="update">修改</option>
+                    <option value="delete">删除</option>
+                    <option value="login">登录</option>
+                    <option value="assign">分配</option>
+                    <option value="deny">无权限拒绝</option>
+                  </select>
+                  <select class="select select-sm" data-filter="module" aria-label="按模块筛选">
+                    <option value="">全部模块</option>
+                    <option value="认证">认证</option>
+                    <option value="用户管理">用户管理</option>
+                    <option value="角色管理">角色管理</option>
+                    <option value="Agent 管理">Agent 管理</option>
+                    <option value="Prompt 管理">Prompt 管理</option>
+                    <option value="知识库">知识库</option>
+                    <option value="工具管理">工具管理</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">10</b> 条结果</span>
+                  <span class="tag tag-outline"><span class="ic ic-xs" data-ic="clock"></span> 近 24 小时</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table table-compact">
+                <thead>
+                  <tr>
+                    <th>时间</th>
+                    <th>用户</th>
+                    <th>动作</th>
+                    <th>模块</th>
+                    <th>对象</th>
+                    <th>IP 地址</th>
+                    <th>详情</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-action="login" data-f-module="认证" data-search="admin 登录 成功 10.12.3.21 chrome">
+                    <td class="nowrap faint">12-18 09:12:04</td>
+                    <td><div class="user-cell"><span class="avatar-sm deep">管</span><span class="strong">admin</span></div></td>
+                    <td><span class="audit-action"><span class="ic" data-ic="logout"></span>登录成功</span></td>
+                    <td><span class="tag tag-sky">认证</span></td>
+                    <td><span class="mono faint">session</span></td>
+                    <td><span class="mono faint">10.12.3.21</span></td>
+                    <td class="muted">成功签发 JWT（30 分钟有效）· Chrome / Windows 11</td>
+                  </tr>
+                  <tr data-filter-row data-f-action="update" data-f-module="Agent 管理" data-search="linzhiyuan 发布 agent 智能客服助手 v1.3">
+                    <td class="nowrap faint">12-18 09:20:16</td>
+                    <td><div class="user-cell"><span class="avatar-sm">林</span><span class="strong">linzhiyuan</span></div></td>
+                    <td><span class="audit-action"><span class="ic" data-ic="rocket"></span>发布</span></td>
+                    <td><span class="tag tag-blue">Agent 管理</span></td>
+                    <td><a class="link-btn mono" href="agent-versions.html">agent #1</a></td>
+                    <td><span class="mono faint">10.12.3.44</span></td>
+                    <td class="muted">发布「智能客服助手」v1.3，生成配置快照</td>
+                  </tr>
+                  <tr data-filter-row data-f-action="assign" data-f-module="角色管理" data-search="admin 分配权限 operator 权限集 updated">
+                    <td class="nowrap faint">12-18 09:24:40</td>
+                    <td><div class="user-cell"><span class="avatar-sm deep">管</span><span class="strong">admin</span></div></td>
+                    <td><span class="audit-action"><span class="ic" data-ic="shield"></span>分配权限</span></td>
+                    <td><span class="tag tag-teal">角色管理</span></td>
+                    <td><a class="link-btn mono" href="system-roles.html">role #2 operator</a></td>
+                    <td><span class="mono faint">10.12.3.21</span></td>
+                    <td class="muted">PUT /api/v1/roles/2/permissions · 权限数 9 → 9（无变化）</td>
+                  </tr>
+                  <tr data-filter-row data-f-action="deny" data-f-module="用户管理" data-search="chenyu 无权限 403 get /api/v1/users user:create">
+                    <td class="nowrap faint">12-18 09:31:08</td>
+                    <td><div class="user-cell"><span class="avatar-sm teal">陈</span><span class="strong">chenyu</span></div></td>
+                    <td><span class="audit-action"><span class="ic" data-ic="lock"></span>无权限拒绝</span></td>
+                    <td><span class="tag tag-blue">用户管理</span></td>
+                    <td><span class="mono faint">—</span></td>
+                    <td><span class="mono faint">10.12.4.62</span></td>
+                    <td class="muted">POST /api/v1/users · 缺少权限 <span class="code-inline">user:create</span> · 业务码 403</td>
+                  </tr>
+                  <tr data-filter-row data-f-action="create" data-f-module="工具管理" data-search="wanghao 注册工具 订单状态查询 tool #5">
+                    <td class="nowrap faint">12-18 09:36:22</td>
+                    <td><div class="user-cell"><span class="avatar-sm deep">王</span><span class="strong">wanghao</span></div></td>
+                    <td><span class="audit-action"><span class="ic" data-ic="plus"></span>新增</span></td>
+                    <td><span class="tag tag-outline">工具管理</span></td>
+                    <td><a class="link-btn mono" href="tool-detail.html">tool #5</a></td>
+                    <td><span class="mono faint">10.12.5.18</span></td>
+                    <td class="muted">注册 HTTP API 工具「订单状态查询」，类型 http_api</td>
+                  </tr>
+                  <tr data-filter-row data-f-action="update" data-f-module="Prompt 管理" data-search="zhaomin 编辑 prompt 营销文案生成器">
+                    <td class="nowrap faint">12-18 09:40:52</td>
+                    <td><div class="user-cell"><span class="avatar-sm">赵</span><span class="strong">zhaomin</span></div></td>
+                    <td><span class="audit-action"><span class="ic" data-ic="edit"></span>修改</span></td>
+                    <td><span class="tag tag-sky">Prompt 管理</span></td>
+                    <td><a class="link-btn mono" href="prompts.html">prompt #3</a></td>
+                    <td><span class="mono faint">10.12.4.27</span></td>
+                    <td class="muted">PUT /api/v1/prompts/3 · 更新正文与 2 个变量默认值</td>
+                  </tr>
+                  <tr data-filter-row data-f-action="delete" data-f-module="知识库" data-search="linzhiyuan 删除文档 故障排查手册 知识库 kb #1">
+                    <td class="nowrap faint">12-18 09:43:10</td>
+                    <td><div class="user-cell"><span class="avatar-sm">林</span><span class="strong">linzhiyuan</span></div></td>
+                    <td><span class="audit-action"><span class="ic" data-ic="trash"></span>删除</span></td>
+                    <td><span class="tag tag-teal">知识库</span></td>
+                    <td><a class="link-btn mono" href="knowledge-detail.html">doc #108</a></td>
+                    <td><span class="mono faint">10.12.3.44</span></td>
+                    <td class="muted">DELETE /api/v1/knowledge-bases/1/documents/108 · 级联清理 0 个分段</td>
+                  </tr>
+                  <tr data-filter-row data-f-action="assign" data-f-module="用户管理" data-search="admin 分配角色 zhaomin operator developer">
+                    <td class="nowrap faint">12-18 09:48:26</td>
+                    <td><div class="user-cell"><span class="avatar-sm deep">管</span><span class="strong">admin</span></div></td>
+                    <td><span class="audit-action"><span class="ic" data-ic="shield"></span>分配角色</span></td>
+                    <td><span class="tag tag-blue">用户管理</span></td>
+                    <td><a class="link-btn mono" href="system-users.html">user #5 zhaomin</a></td>
+                    <td><span class="mono faint">10.12.3.21</span></td>
+                    <td class="muted">PUT /api/v1/users/5/roles · 角色 [operator] → [operator, developer] · 下次请求生效</td>
+                  </tr>
+                  <tr data-filter-row data-f-action="deny" data-f-module="Agent 管理" data-search="chenyu 无权限 403 post /api/v1/agents/1/publish agent:publish">
+                    <td class="nowrap faint">12-18 09:52:14</td>
+                    <td><div class="user-cell"><span class="avatar-sm teal">陈</span><span class="strong">chenyu</span></div></td>
+                    <td><span class="audit-action"><span class="ic" data-ic="lock"></span>无权限拒绝</span></td>
+                    <td><span class="tag tag-blue">Agent 管理</span></td>
+                    <td><span class="mono faint">—</span></td>
+                    <td><span class="mono faint">10.12.4.62</span></td>
+                    <td class="muted">POST /api/v1/agents/1/publish · 缺少权限 <span class="code-inline">agent:publish</span> · 业务码 403</td>
+                  </tr>
+                  <tr data-filter-row data-f-action="login" data-f-module="认证" data-search="guest 登录失败 禁用 10004 验证码">
+                    <td class="nowrap faint">12-18 09:56:40</td>
+                    <td><div class="user-cell"><span class="avatar-sm slate">访</span><span class="strong">guest</span></div></td>
+                    <td><span class="audit-action"><span class="ic" data-ic="alert"></span>登录失败</span></td>
+                    <td><span class="tag tag-sky">认证</span></td>
+                    <td><span class="mono faint">session</span></td>
+                    <td><span class="mono faint">10.12.7.9</span></td>
+                    <td class="muted">账号已被禁用（业务码 10004）· 连续失败 1 次</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 <b class="c-text">1,284</b> 条记录 · 当前展示最近 10 条 · 审计日志只读，不可删除或修改</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn" type="button" data-page-no="2">2</button>
+                <button class="page-btn" type="button" data-page-no="3">3</button>
+                <span class="faint px-4">…</span>
+                <button class="page-btn" type="button" data-page-no="129">129</button>
+                <button class="page-btn" type="button" data-page-no="2" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-strip mt-16"><span class="ic" data-ic="info"></span><span class="grow">无权限拒绝记录至少包含用户 ID、请求方法、接口路径与所需权限码，便于安全排查；已登录但无权限时始终返回业务码 403，不返回 401。</span></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

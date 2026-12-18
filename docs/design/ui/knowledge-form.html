@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 新建知识库</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="knowledge-form" data-nav="knowledge" data-title="新建知识库" data-crumbs="知识库|knowledge.html;新建知识库">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="knowledge.html">知识库</a><span class="ic" data-ic="chevron-right"></span><span>新建知识库</span></div>
+              <h1 class="page-title">新建知识库</h1>
+              <p class="page-sub">设置知识库的基本信息、分段策略与检索策略。创建后即可上传文档并自动建立索引。</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="knowledge.html"><span class="ic" data-ic="arrow-left"></span>返回列表</a>
+            </div>
+          </div>
+
+          <form action="knowledge-detail.html" method="get">
+            <div class="form-layout">
+              <div class="stack">
+
+                <section class="card form-card">
+                  <div class="form-section-head">
+                    <span class="step-dot">01</span>
+                    <div>
+                      <div class="form-section-title">基本信息</div>
+                      <div class="form-section-desc">知识库名称用于 Agent 挂载时识别，建议体现内容范围与业务归属。</div>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="kb-name">知识库名称 <span class="req">*</span></label>
+                      <input class="input" id="kb-name" name="name" type="text" placeholder="例如：产品帮助中心" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="kb-embedding">Embedding 模型 <span class="req">*</span></label>
+                      <select class="select" id="kb-embedding" name="embedding_model">
+                        <option>text-embedding-3-large · 中文效果最佳 · 1536 维</option>
+                        <option>text-embedding-3-small · 成本更低 · 1536 维</option>
+                        <option>bge-large-zh-v1.5 · 本地部署 · 1024 维</option>
+                      </select>
+                      <span class="hint">创建后仍可在「配置」中更换，但需要重建索引。</span>
+                    </div>
+                    <div class="field span-2">
+                      <label class="label" for="kb-desc">描述 <span class="opt">选填</span></label>
+                      <textarea class="textarea" id="kb-desc" name="description" rows="2" placeholder="说明知识库收录的文档范围与适用场景"></textarea>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card form-card">
+                  <div class="form-section-head">
+                    <span class="step-dot">02</span>
+                    <div>
+                      <div class="form-section-title">分段策略</div>
+                      <div class="form-section-desc">文档上传后按所选策略切分为分段，分段大小影响检索粒度与上下文长度。</div>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="label">分段方式</label>
+                    <div class="type-grid" data-option-group data-option-anchor>
+                      <button class="type-card active" type="button" data-toggle-option="fixed">
+                        <span class="ic" data-ic="layers"></span><b>固定长度</b><span>按 Token 数切分，通用性最好</span>
+                      </button>
+                      <button class="type-card" type="button" data-toggle-option="sentence">
+                        <span class="ic" data-ic="file-text"></span><b>按句子</b><span>保留完整句子边界，适合 FAQ</span>
+                      </button>
+                      <button class="type-card" type="button" data-toggle-option="paragraph">
+                        <span class="ic" data-ic="list"></span><b>按段落</b><span>按自然段切分，适合手册文档</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-grid mt-16">
+                    <div class="field">
+                      <div class="range-top"><label class="label" for="kb-chunk-size">分段大小</label><b id="kb-chunk-size-out">500 tokens</b></div>
+                      <input class="slider" id="kb-chunk-size" type="range" min="100" max="2000" step="50" value="500" data-range-out="#kb-chunk-size-out" data-range-suffix=" tokens" />
+                      <div class="row-between"><span class="hint">建议 300 – 800 tokens</span><span class="hint">范围 100 – 2000</span></div>
+                    </div>
+                    <div class="field">
+                      <div class="range-top"><label class="label" for="kb-overlap">分段重叠</label><b id="kb-overlap-out">50 tokens</b></div>
+                      <input class="slider" id="kb-overlap" type="range" min="0" max="200" step="10" value="50" data-range-out="#kb-overlap-out" data-range-suffix=" tokens" />
+                      <span class="hint">重叠不能大于分段大小，用于保留跨段上下文。</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card form-card">
+                  <div class="form-section-head">
+                    <span class="step-dot">03</span>
+                    <div>
+                      <div class="form-section-title">检索策略</div>
+                      <div class="form-section-desc">控制检索方式、返回分段数量与相似度阈值；后续可在知识库配置中随时调整。</div>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="label">检索方式</label>
+                    <div class="type-grid" data-option-group>
+                      <button class="type-card" type="button" data-toggle-option="vector">
+                        <span class="ic" data-ic="target"></span><b>向量检索</b><span>基于语义相似度，适合同义表达</span>
+                      </button>
+                      <button class="type-card" type="button" data-toggle-option="fulltext">
+                        <span class="ic" data-ic="search"></span><b>全文检索</b><span>基于关键词匹配，精确名词更稳</span>
+                      </button>
+                      <button class="type-card active" type="button" data-toggle-option="hybrid">
+                        <span class="ic" data-ic="sparkles"></span><b>混合检索</b><span>融合向量与关键词，企业场景推荐</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-grid mt-16">
+                    <div class="field">
+                      <label class="label" for="kb-topk">Top K <span class="req">*</span></label>
+                      <select class="select" id="kb-topk" name="top_k">
+                        <option value="3">3 · 返回 3 个最相关分段</option>
+                        <option value="5" selected>5 · 返回 5 个最相关分段（推荐）</option>
+                        <option value="8">8 · 返回 8 个最相关分段</option>
+                        <option value="10">10 · 返回 10 个最相关分段</option>
+                      </select>
+                      <span class="hint">Top K 越大上下文越完整，但 Token 消耗也会增加。</span>
+                    </div>
+                    <div class="field">
+                      <div class="range-top"><label class="label" for="kb-threshold">相似度阈值</label><b id="kb-threshold-out">0.70</b></div>
+                      <input class="slider" id="kb-threshold" type="range" min="0" max="1" step="0.05" value="0.7" data-range-out="#kb-threshold-out" />
+                      <div class="row-between"><span class="hint">低于阈值的分段不参与回答</span><span class="hint">0 – 1</span></div>
+                    </div>
+                  </div>
+                  <div class="toggle-row mt-16">
+                    <div><div class="toggle-title">开启结果重排（Rerank）</div><div class="toggle-desc">对初筛结果按相关性重新排序，可提升回答准确率，但会增加约 80ms 延迟。</div></div>
+                    <label class="switch"><input type="checkbox" checked /><span class="track"></span></label>
+                  </div>
+                </section>
+
+                <div class="form-actions">
+                  <a class="btn btn-ghost" href="knowledge.html">取消</a>
+                  <div class="form-actions-right">
+                    <button class="btn btn-secondary" type="button" data-toast="草稿已保存，可稍后继续配置" data-toast-type="success"><span class="ic" data-ic="archive"></span>保存草稿</button>
+                    <button class="btn btn-primary" type="submit"><span class="ic" data-ic="check"></span>创建知识库</button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="side-sticky">
+                <div class="side-preview-dark">
+                  <div class="pd-title"><span class="ic" data-ic="database"></span>索引流程预览</div>
+                  <div class="pd-sub">文档上传后将按以下流程完成向量化</div>
+                  <div class="preview-chat">
+                    <div class="trace-step pb-9">
+                      <span class="trace-step-ic"><span class="ic" data-ic="upload"></span></span>
+                      <div class="trace-step-main"><div class="trace-step-head c-white">上传与预处理 <span class="c-ice-65">文本 / PDF / Word</span></div><div class="trace-step-desc c-ice-68">校验格式与大小，保存原始文件</div></div>
+                    </div>
+                    <div class="trace-step pb-9">
+                      <span class="trace-step-ic"><span class="ic" data-ic="layers"></span></span>
+                      <div class="trace-step-main"><div class="trace-step-head c-white">分段切分 <span class="c-ice-65">500 / 50 tokens</span></div><div class="trace-step-desc c-ice-68">按固定长度切分并保留重叠上下文</div></div>
+                    </div>
+                    <div class="trace-step pb-9">
+                      <span class="trace-step-ic teal"><span class="ic" data-ic="sparkles"></span></span>
+                      <div class="trace-step-main"><div class="trace-step-head c-white">向量化与入库 <span class="c-ice-65">Embedding</span></div><div class="trace-step-desc c-ice-68">生成向量并写入分段索引</div></div>
+                    </div>
+                    <div class="trace-step">
+                      <span class="trace-step-ic amber"><span class="ic" data-ic="search"></span></span>
+                      <div class="trace-step-main"><div class="trace-step-head c-white">可检索 <span class="c-ice-65">Top K 5</span></div><div class="trace-step-desc c-ice-68">混合检索 + 重排，阈值 0.70</div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-body">
+                    <div class="section-label"><span class="ic" data-ic="info"></span>配置检查</div>
+                    <div class="health-item"><span>名称与描述</span><span class="status-badge success">已填写</span></div>
+                    <div class="health-item"><span>Embedding 模型</span><span class="status-badge success">可用</span></div>
+                    <div class="health-item"><span>分段大小 / 重叠</span><span class="status-badge success">500 / 50</span></div>
+                    <div class="health-item"><span>检索策略</span><span class="status-badge success">混合检索</span></div>
+                    <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">创建后可直接上传文档，文本类文件会自动完成分段与索引。</span></div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </form>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

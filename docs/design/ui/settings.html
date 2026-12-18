@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 个人设置</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="settings" data-nav="" data-title="个人设置" data-crumbs="个人设置">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="settings"></span></span>个人设置</h1>
+              <p class="page-sub">调整界面显示、表格密度与通知偏好。个人设置仅对当前账号生效，保存在浏览器本地。</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="profile.html"><span class="ic" data-ic="arrow-left"></span>返回个人中心</a>
+              <button class="btn btn-primary" type="button" data-toast="个人设置已保存" data-toast-type="success"><span class="ic" data-ic="check"></span>保存设置</button>
+            </div>
+          </div>
+
+          <div class="settings-layout">
+            <nav class="card settings-nav" aria-label="设置分组">
+              <a class="active" href="#sec-pref"><span class="ic" data-ic="sliders"></span>界面偏好</a>
+              <a href="#sec-notify"><span class="ic" data-ic="bell"></span>通知偏好</a>
+              <a href="#sec-locale"><span class="ic" data-ic="globe"></span>语言与区域</a>
+            </nav>
+
+            <div class="stack">
+              <section class="card setting-section" id="sec-pref">
+                <div class="setting-head"><h3>界面偏好</h3><p>控制主题、侧边栏与表格展示方式</p></div>
+                <div class="setting-body">
+                  <div class="field">
+                    <label class="label">主题外观</label>
+                    <div class="type-grid" data-option-group>
+                      <button class="type-card active" type="button" data-toggle-option="light">
+                        <span class="ic" data-ic="sparkles"></span><b>浅色 · 冰川蓝</b><span>当前原型使用的淡蓝主题，适合长时间办公</span>
+                      </button>
+                      <button class="type-card" type="button" data-toggle-option="dark">
+                        <span class="ic" data-ic="layers"></span><b>深海蓝（规划）</b><span>低亮度深蓝主题，后续版本提供</span>
+                      </button>
+                      <button class="type-card" type="button" data-toggle-option="auto">
+                        <span class="ic" data-ic="globe"></span><b>跟随系统</b><span>自动匹配操作系统的浅色 / 深色偏好</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-grid mt-16">
+                    <div class="field">
+                      <label class="label">表格密度</label>
+                      <div class="segmented">
+                        <button class="seg-btn active" type="button" data-seg-toast="表格密度：舒适">舒适</button>
+                        <button class="seg-btn" type="button" data-seg-toast="表格密度：紧凑">紧凑</button>
+                      </div>
+                      <span class="hint">控制列表行高，紧凑模式可在单屏展示更多数据。</span>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="st-page-size">列表每页条数</label>
+                      <select class="select" id="st-page-size">
+                        <option>10 条 / 页</option>
+                        <option selected>20 条 / 页</option>
+                        <option>50 条 / 页</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="toggle-row mt-16">
+                    <div><div class="toggle-title">新页面在新标签页打开</div><div class="toggle-desc">从列表进入详情时保留当前列表筛选状态</div></div>
+                    <label class="switch"><input type="checkbox" data-switch-toast="已开启" data-switch-off-toast="已关闭" /><span class="track"></span></label>
+                  </div>
+                  <div class="toggle-row">
+                    <div><div class="toggle-title">减少界面动效</div><div class="toggle-desc">关闭非必要的过渡与悬停动画（同时尊重系统 prefers-reduced-motion）</div></div>
+                    <label class="switch"><input type="checkbox" data-switch-toast="已开启减少动效" data-switch-off-toast="已关闭减少动效" /><span class="track"></span></label>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card setting-section" id="sec-notify">
+                <div class="setting-head"><h3>通知偏好</h3><p>选择希望接收的站内与邮件提醒类型</p></div>
+                <div class="setting-body">
+                  <div class="toggle-row">
+                    <div><div class="toggle-title">站内消息</div><div class="toggle-desc">在右上角通知中心展示告警与系统消息</div></div>
+                    <label class="switch"><input type="checkbox" checked data-switch-toast="已开启站内消息" data-switch-off-toast="已关闭站内消息" /><span class="track"></span></label>
+                  </div>
+                  <div class="toggle-row">
+                    <div><div class="toggle-title">邮件通知</div><div class="toggle-desc">发送至 admin@chenguang.ai</div></div>
+                    <label class="switch"><input type="checkbox" checked data-switch-toast="已开启邮件通知" data-switch-off-toast="已关闭邮件通知" /><span class="track"></span></label>
+                  </div>
+                  <div class="toggle-row">
+                    <div><div class="toggle-title">Agent 调用失败率告警</div><div class="toggle-desc">仅接收与我负责的 Agent 相关的告警</div></div>
+                    <label class="switch"><input type="checkbox" checked data-switch-toast="已开启 Agent 告警" data-switch-off-toast="已关闭 Agent 告警" /><span class="track"></span></label>
+                  </div>
+                  <div class="toggle-row">
+                    <div><div class="toggle-title">知识库索引完成提醒</div><div class="toggle-desc">文档解析与索引任务完成后通知</div></div>
+                    <label class="switch"><input type="checkbox" data-switch-toast="已开启索引提醒" data-switch-off-toast="已关闭索引提醒" /><span class="track"></span></label>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card setting-section" id="sec-locale">
+                <div class="setting-head"><h3>语言与区域</h3><p>界面语言、时区与日期格式</p></div>
+                <div class="setting-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="st-lang">界面语言</label>
+                      <select class="select" id="st-lang"><option selected>简体中文</option><option>English（规划）</option></select>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="st-tz">时区</label>
+                      <select class="select" id="st-tz"><option selected>(UTC+08:00) 北京、上海</option><option>(UTC+00:00) 协调世界时</option><option>(UTC+09:00) 东京</option></select>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="st-date">日期格式</label>
+                      <select class="select" id="st-date"><option selected>YYYY-MM-DD（2026-12-18）</option><option>YYYY/MM/DD（2026/12/18）</option><option>DD MMM YYYY（18 Dec 2026）</option></select>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="st-unit">数字单位</label>
+                      <select class="select" id="st-unit"><option selected>自动缩写（12.5k、2.3M）</option><option>完整数字（12,487）</option></select>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div class="save-bar">
+                <span><span class="ic" data-ic="info"></span>原型演示：个人设置仅保存在本地浏览器，不影响账号权限。</span>
+                <div class="row">
+                  <a class="btn btn-secondary" href="profile.html">取消</a>
+                  <button class="btn btn-primary" type="button" data-toast="个人设置已保存" data-toast-type="success"><span class="ic" data-ic="check"></span>保存设置</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

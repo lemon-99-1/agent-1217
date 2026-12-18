@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 工作台</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="dashboard" data-nav="dashboard" data-title="工作台" data-crumbs="工作台">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title">工作台</h1>
+              <p class="page-sub">上午好，平台管理员。今天是 12 月 18 日，平台核心服务运行正常。</p>
+              <div class="page-head-meta">
+                <span class="welcome-date"><span class="ic" data-ic="calendar"></span>2026 年 12 月 18 日 · 星期五</span>
+                <span class="tag tag-teal"><span class="dot"></span>生产环境</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="conversations.html"><span class="ic" data-ic="message"></span>查看对话日志</a>
+              <a class="btn btn-primary" href="agent-form.html" data-perm="agent:create"><span class="ic" data-ic="plus"></span>新建 Agent</a>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top">
+                <span class="stat-label">今日调用量</span>
+                <span class="stat-icon"><span class="ic" data-ic="zap"></span></span>
+              </div>
+              <div class="stat-value">12,487</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>12.5%</span>较昨日同期</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Token 消耗</span>
+                <span class="stat-icon"><span class="ic" data-ic="layers"></span></span>
+              </div>
+              <div class="stat-value">2,345,678</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>8.3%</span>较昨日 · 约 1.18M 输入</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">费用估算</span>
+                <span class="stat-icon"><span class="ic" data-ic="target"></span></span>
+              </div>
+              <div class="stat-value">¥1,234.60</div>
+              <div class="stat-meta"><span class="delta down"><span class="ic" data-ic="arrow-up-right"></span>3.2%</span>较昨日 · 成本下降</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">活跃 Agent</span>
+                <span class="stat-icon"><span class="ic" data-ic="bot"></span></span>
+              </div>
+              <div class="stat-value">8<small>/ 12</small></div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>+2</span>较昨日 · 3 个草稿待发布</div>
+            </div>
+          </div>
+
+          <div class="dash-top-grid">
+            <section class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="activity"></span>调用趋势</h2>
+                  <p class="card-desc">近 12 天平台 API 调用量，12 月 18 日数据截至 09:30</p>
+                </div>
+                <div class="chips">
+                  <div class="segmented">
+                    <button class="seg-btn" type="button" data-seg-toast="已切换至近 30 天（原型演示）">近 30 天</button>
+                    <button class="seg-btn active" type="button" data-seg-toast="已切换至近 12 天（原型演示）">近 12 天</button>
+                    <button class="seg-btn" type="button" data-seg-toast="已切换至本周（原型演示）">本周</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart" data-chart="area" data-height="208"
+                  data-values="8120,8640,7930,9210,8850,9760,10120,9540,10880,10520,11640,12487"
+                  data-labels="12-07,12-08,12-09,12-10,12-11,12-12,12-13,12-14,12-15,12-16,12-17,12-18"></div>
+                <div class="chart-legend mt-12">
+                  <span><i class="legend-dot bg-2c80ec"></i>调用次数</span>
+                  <span><i class="legend-dot bg-9cc3e6"></i>7 日均值 10,707</span>
+                  <span class="muted ml-auto">峰值 12,487 · 12 月 18 日</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card donut-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="cpu"></span>模型调用分布</h2>
+                  <p class="card-desc">今日按模型统计的调用占比</p>
+                </div>
+                <a class="card-link" href="analytics.html">分析<span class="ic" data-ic="chevron-right"></span></a>
+              </div>
+              <div class="card-body">
+                <div class="donut-wrap">
+                  <div class="chart" data-chart="donut"
+                    data-segments='[{"label":"DeepSeek-V3","value":38,"color":"#1A69DC"},{"label":"GPT-4o","value":24,"color":"#4BA3EF"},{"label":"Qwen-Max","value":18,"color":"#7FD0F2"},{"label":"Claude Sonnet 4","value":12,"color":"#1EA391"},{"label":"其他","value":8,"color":"#B7D3E9"}]'
+                    data-center="12,487" data-center-label="今日调用"></div>
+                  <div class="legend-list">
+                    <div class="legend-row"><i class="legend-dot bg-1a69dc"></i><span class="grow">DeepSeek-V3</span><b>38%</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-4ba3ef"></i><span class="grow">GPT-4o</span><b>24%</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-7fd0f2"></i><span class="grow">Qwen-Max</span><b>18%</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-1ea391"></i><span class="grow">Claude Sonnet 4</span><b>12%</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-b7d3e9"></i><span class="grow">其他模型</span><b>8%</b></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="dash-bottom-grid">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="rocket"></span>Agent 调用排行</h2>
+                  <p class="card-desc">近 7 天调用量 Top 5，点击可进入详情</p>
+                </div>
+                <a class="card-link" href="agents.html">全部 Agent<span class="ic" data-ic="chevron-right"></span></a>
+              </div>
+              <div class="card-body pt-8">
+                <a class="rank-row" href="agent-detail.html" data-perm="agent:list">
+                  <span class="rank-no top">01</span>
+                  <span class="grow">
+                    <span class="rank-name">智能客服助手 <span class="tag tag-teal">对话型</span></span>
+                    <span class="rank-sub">DeepSeek-V3 · 成功率 98.5%</span>
+                  </span>
+                  <span class="rank-bar"><span class="progress"><span class="w-full"></span></span></span>
+                  <span class="rank-val">12,847</span>
+                </a>
+                <a class="rank-row" href="agents.html" data-perm="agent:list">
+                  <span class="rank-no top">02</span>
+                  <span class="grow">
+                    <span class="rank-name">代码审查助手 <span class="tag tag-sky">工具型</span></span>
+                    <span class="rank-sub">Claude Sonnet 4 · 成功率 97.1%</span>
+                  </span>
+                  <span class="rank-bar"><span class="progress"><span class="w-p-64"></span></span></span>
+                  <span class="rank-val">8,234</span>
+                </a>
+                <a class="rank-row" href="agents.html" data-perm="agent:list">
+                  <span class="rank-no">03</span>
+                  <span class="grow">
+                    <span class="rank-name">营销文案生成器 <span class="tag tag-blue">创作型</span></span>
+                    <span class="rank-sub">GPT-4o · 成功率 95.2%</span>
+                  </span>
+                  <span class="rank-bar"><span class="progress"><span class="w-p-44"></span></span></span>
+                  <span class="rank-val">5,632</span>
+                </a>
+                <a class="rank-row" href="agents.html" data-perm="agent:list">
+                  <span class="rank-no">04</span>
+                  <span class="grow">
+                    <span class="rank-name">数据分析助手 <span class="tag tag-amber">分析型</span></span>
+                    <span class="rank-sub">Qwen-Max · 成功率 91.8%</span>
+                  </span>
+                  <span class="rank-bar"><span class="progress"><span class="w-p-35"></span></span></span>
+                  <span class="rank-val">4,521</span>
+                </a>
+                <a class="rank-row" href="agents.html" data-perm="agent:list">
+                  <span class="rank-no">05</span>
+                  <span class="grow">
+                    <span class="rank-name">合同审阅顾问 <span class="tag tag-outline">工作流</span></span>
+                    <span class="rank-sub">DeepSeek-V3 · 成功率 96.4%</span>
+                  </span>
+                  <span class="rank-bar"><span class="progress"><span class="w-p-31"></span></span></span>
+                  <span class="rank-val">3,976</span>
+                </a>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="bell"></span>最近告警</h2>
+                  <p class="card-desc">近 24 小时需关注的事件</p>
+                </div>
+                <a class="card-link" href="system-alerts.html">全部规则<span class="ic" data-ic="chevron-right"></span></a>
+              </div>
+              <div class="card-body pt-8">
+                <div class="alert-row">
+                  <span class="alert-ic"><span class="ic" data-ic="alert"></span></span>
+                  <div class="grow">
+                    <div class="alert-title">模型 Qwen-Max 响应延迟升高</div>
+                    <div class="alert-meta">8 分钟前 · 平均延迟 2.8s，超过阈值 2.0s · 影响 2 个 Agent</div>
+                  </div>
+                  <a class="link-btn" href="analytics.html">查看</a>
+                </div>
+                <div class="alert-row">
+                  <span class="alert-ic blue"><span class="ic" data-ic="database"></span></span>
+                  <div class="grow">
+                    <div class="alert-title">知识库「技术知识库」正在建立索引</div>
+                    <div class="alert-meta">18 分钟前 · 已处理 28 / 36 个文档 · 预计 4 分钟完成</div>
+                  </div>
+                  <a class="link-btn" href="knowledge-detail.html" data-perm="knowledge:list">查看</a>
+                </div>
+                <div class="alert-row">
+                  <span class="alert-ic"><span class="ic" data-ic="alert"></span></span>
+                  <div class="grow">
+                    <div class="alert-title">Agent「数据分析助手」调用失败率上升</div>
+                    <div class="alert-meta">26 分钟前 · 近 15 分钟失败率 4.2% · 主要错误：模型超时</div>
+                  </div>
+                  <a class="link-btn" href="agent-monitor.html" data-perm="agent:list">查看</a>
+                </div>
+                <div class="alert-row">
+                  <span class="alert-ic teal"><span class="ic" data-ic="key"></span></span>
+                  <div class="grow">
+                    <div class="alert-title">生产环境 API 密钥将在 12 天后到期</div>
+                    <div class="alert-meta">1 小时前 · 密钥 cg_prod_••••6f2a · 建议提前轮换</div>
+                  </div>
+                  <a class="link-btn" href="system-api-keys.html">查看</a>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span class="dash-foot-note"><span class="ic" data-ic="info"></span>告警规则可在系统管理中配置通知渠道与阈值</span>
+                <a class="link-btn" href="system-alerts.html">配置规则</a>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

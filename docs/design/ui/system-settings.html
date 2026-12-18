@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 系统配置</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="system-settings" data-nav="system-settings" data-title="系统配置" data-crumbs="系统管理;系统配置">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="sliders"></span></span>系统配置</h1>
+              <p class="page-sub">维护平台名称、默认模型参数、通知渠道与安全策略。修改将在保存后对全平台生效。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-outline">演示数据 · 后端配置模块待接入 · 本页仅需登录</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-confirm="将放弃本次所有未保存的修改，恢复为上次保存的系统配置。" data-confirm-title="重置配置" data-confirm-ok="确认重置" data-confirm-done="已重置为上次保存的配置"><span class="ic" data-ic="rotate"></span>重置</button>
+              <button class="btn btn-primary" type="button" data-toast="系统配置已保存并生效" data-toast-type="success"><span class="ic" data-ic="check"></span>保存配置</button>
+            </div>
+          </div>
+
+          <div class="settings-layout">
+            <nav class="card settings-nav" aria-label="配置分组">
+              <a class="active" href="#sec-basic"><span class="ic" data-ic="settings"></span>基本设置</a>
+              <a href="#sec-model"><span class="ic" data-ic="cpu"></span>默认模型参数</a>
+              <a href="#sec-notify"><span class="ic" data-ic="send"></span>通知设置</a>
+              <a href="#sec-security"><span class="ic" data-ic="shield"></span>安全策略</a>
+            </nav>
+
+            <div class="stack">
+              <section class="card setting-section" id="sec-basic">
+                <div class="setting-head"><h3>基本设置</h3><p>平台品牌名称与全局公告信息</p></div>
+                <div class="setting-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="ss-name">系统名称 <span class="req">*</span></label>
+                      <input class="input" id="ss-name" type="text" value="辰光 Agent 平台" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="ss-env">运行环境</label>
+                      <input class="input" id="ss-env" type="text" value="生产环境（production）" readonly disabled />
+                    </div>
+                    <div class="field span-2">
+                      <label class="label" for="ss-notice">系统公告 <span class="opt">显示在所有用户的工作台顶部</span></label>
+                      <textarea class="textarea" id="ss-notice" rows="2">平台将于 12 月 20 日 02:00 – 04:00 进行例行维护，期间模型调用可能短暂延迟，请提前安排批量任务。</textarea>
+                    </div>
+                  </div>
+                  <div class="toggle-row mt-16">
+                    <div><div class="toggle-title">开启系统公告</div><div class="toggle-desc">在工作台展示上方公告内容</div></div>
+                    <label class="switch"><input type="checkbox" checked data-switch-toast="系统公告已开启" data-switch-off-toast="系统公告已关闭" /><span class="track"></span></label>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card setting-section" id="sec-model">
+                <div class="setting-head"><h3>默认模型参数</h3><p>新建 Agent 时自动填入的默认参数，可在单个 Agent 中覆盖</p></div>
+                <div class="setting-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="ss-model">默认模型</label>
+                      <select class="select" id="ss-model">
+                        <option selected>DeepSeek-V3</option>
+                        <option>GPT-4o</option>
+                        <option>Claude Sonnet 4</option>
+                        <option>Qwen-Max</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="ss-maxtoken">默认最大输出 Token</label>
+                      <input class="input" id="ss-maxtoken" type="number" value="2048" step="128" />
+                    </div>
+                    <div class="field">
+                      <div class="range-top"><label class="label" for="ss-temp">默认 Temperature</label><b id="ss-temp-out">0.7</b></div>
+                      <input class="slider" id="ss-temp" type="range" min="0" max="1" step="0.1" value="0.7" data-range-out="#ss-temp-out" />
+                    </div>
+                    <div class="field">
+                      <div class="range-top"><label class="label" for="ss-topk">知识库默认 Top K</label><b id="ss-topk-out">5</b></div>
+                      <input class="slider" id="ss-topk" type="range" min="1" max="10" step="1" value="5" data-range-out="#ss-topk-out" />
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card setting-section" id="sec-notify">
+                <div class="setting-head"><h3>通知设置</h3><p>用于发送告警通知、电子发票与账户邮件的 SMTP 配置</p></div>
+                <div class="setting-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="ss-smtp">SMTP 服务器</label>
+                      <input class="input mono" id="ss-smtp" type="text" value="smtp.chenguang.ai" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="ss-smtp-port">端口</label>
+                      <input class="input" id="ss-smtp-port" type="number" value="465" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="ss-smtp-from">发件人邮箱</label>
+                      <input class="input mono" id="ss-smtp-from" type="email" value="noreply@chenguang.ai" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="ss-smtp-pass">SMTP 授权码</label>
+                      <input class="input" id="ss-smtp-pass" type="password" value="••••••••••••" />
+                    </div>
+                  </div>
+                  <div class="toggle-row mt-16">
+                    <div><div class="toggle-title">启用 TLS 加密</div><div class="toggle-desc">推荐使用 465 端口并开启 SSL/TLS</div></div>
+                    <label class="switch"><input type="checkbox" checked /><span class="track"></span></label>
+                  </div>
+                  <div class="row mt-12">
+                    <button class="btn btn-secondary btn-sm" type="button" data-toast="测试邮件已发送至 admin@chenguang.ai，请查收" data-toast-type="success"><span class="ic" data-ic="send"></span>发送测试邮件</button>
+                    <span class="hint">上次测试成功：2026-12-17 15:42</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card setting-section" id="sec-security">
+                <div class="setting-head"><h3>安全策略</h3><p>登录认证与访问控制的全局参数（沿用 JWT + RBAC 方案）</p></div>
+                <div class="setting-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="ss-jwt">JWT 有效期（分钟）</label>
+                      <input class="input" id="ss-jwt" type="number" value="30" />
+                      <span class="hint">复用现有 HS256 JWT，payload 仅含 sub、username、email，不含权限。</span>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="ss-pwd">密码最小长度</label>
+                      <input class="input" id="ss-pwd" type="number" value="6" />
+                      <span class="hint">密码使用 bcrypt 哈希存储，不可逆。</span>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="ss-lock">连续登录失败锁定阈值</label>
+                      <input class="input" id="ss-lock" type="number" value="5" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="ss-captcha">验证码有效期（分钟）</label>
+                      <input class="input" id="ss-captcha" type="number" value="5" />
+                    </div>
+                  </div>
+                  <div class="toggle-row mt-16">
+                    <div><div class="toggle-title">权限实时生效（强制开启）</div><div class="toggle-desc">每次请求实时聚合用户角色权限，不缓存权限码，角色或权限变更下一次请求立即生效。</div></div>
+                    <label class="switch"><input type="checkbox" checked disabled /><span class="track"></span></label>
+                  </div>
+                </div>
+              </section>
+
+              <div class="save-bar">
+                <span><span class="ic" data-ic="info"></span>原型演示：所有更改仅保存在当前页面，不写入后端。</span>
+                <div class="row">
+                  <button class="btn btn-secondary" type="button" data-confirm="将放弃本次所有未保存的修改，恢复为上次保存的系统配置。" data-confirm-title="重置配置" data-confirm-ok="确认重置" data-confirm-done="已重置为上次保存的配置">重置</button>
+                  <button class="btn btn-primary" type="button" data-toast="系统配置已保存并生效" data-toast-type="success"><span class="ic" data-ic="check"></span>保存配置</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

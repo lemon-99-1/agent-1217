@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 数据统计</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="analytics" data-nav="analytics" data-title="数据统计" data-crumbs="数据统计">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="chart"></span></span>数据统计</h1>
+              <p class="page-sub">洞察平台调用量、Token 消耗与模型使用分布，为容量规划与成本治理提供数据依据。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-outline">演示数据 · 统计聚合后端待接入</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <div class="segmented">
+                <button class="seg-btn" type="button" data-seg-toast="已切换至近 30 天统计（原型演示）">近 30 天</button>
+                <button class="seg-btn active" type="button" data-seg-toast="已切换至近 7 天统计（原型演示）">近 7 天</button>
+                <button class="seg-btn" type="button" data-seg-toast="已切换至本季度统计（原型演示）">本季度</button>
+              </div>
+              <button class="btn btn-secondary" type="button" data-toast="已导出用量统计报告（PDF）" data-toast-type="success"><span class="ic" data-ic="download"></span>导出报告</button>
+            </div>
+          </div>
+
+          <div class="analytics-head-row">
+            <div class="tabs">
+              <a class="tab active" href="analytics.html"><span class="ic" data-ic="activity"></span>用量概览</a>
+              <a class="tab" href="analytics-costs.html"><span class="ic" data-ic="target"></span>费用分析</a>
+              <a class="tab" href="analytics-evaluation.html"><span class="ic" data-ic="star"></span>效果评估</a>
+            </div>
+            <span class="faint fs-12">统计周期：近 7 天（2026-12-12 至 2026-12-18）· 数据更新于 09:45</span>
+          </div>
+
+          <div class="kpi-inline">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">总调用量</span><span class="stat-icon"><span class="ic" data-ic="zap"></span></span></div>
+              <div class="stat-value">81,127</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>12.5%</span>较上周期</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">总 Token</span><span class="stat-icon"><span class="ic" data-ic="layers"></span></span></div>
+              <div class="stat-value">18.6<small>M</small></div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>9.8%</span>输入 62% · 输出 38%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">活跃 Agent</span><span class="stat-icon"><span class="ic" data-ic="bot"></span></span></div>
+              <div class="stat-value">8<small>/ 12</small></div>
+              <div class="stat-meta"><span class="delta flat">+1</span>较上周期</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">平均响应时间</span><span class="stat-icon"><span class="ic" data-ic="clock"></span></span></div>
+              <div class="stat-value">1.24<small>s</small></div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>0.08s</span>响应更快</div>
+            </div>
+          </div>
+
+          <div class="analytics-grid mt-0">
+            <section class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="activity"></span>用量趋势</h2>
+                  <p class="card-desc">近 7 天调用次数与 Token 消耗（千）</p>
+                </div>
+                <div class="chart-legend legend-top">
+                  <span><i class="legend-dot bg-2c80ec"></i>调用次数</span>
+                  <span><i class="legend-dot bg-9cc3e6"></i>Token（千）</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart" data-chart="area" data-height="212"
+                  data-values="10880,11240,10620,11760,12180,11960,12487"
+                  data-values2="2120,2210,2080,2340,2420,2380,2510"
+                  data-labels="12-12,12-13,12-14,12-15,12-16,12-17,12-18"></div>
+                <div class="chart-legend mt-8">
+                  <span>日均调用 11,590 次</span>
+                  <span>峰值 12,487 · 12-18</span>
+                  <span class="ml-auto">7 日均值 <b class="num c-text">11,590</b></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card donut-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="cpu"></span>模型调用分布</h2>
+                  <p class="card-desc">按调用次数统计的模型占比</p>
+                </div>
+                <a class="card-link" href="analytics-costs.html">费用明细<span class="ic" data-ic="chevron-right"></span></a>
+              </div>
+              <div class="card-body">
+                <div class="donut-wrap">
+                  <div class="chart" data-chart="donut" data-center="86.4k" data-center-label="总调用"
+                    data-segments='[{"label":"DeepSeek-V3","value":36,"color":"#1A69DC"},{"label":"GPT-4o","value":26,"color":"#4BA3EF"},{"label":"Qwen-Max","value":19,"color":"#7FD0F2"},{"label":"Claude Sonnet 4","value":12,"color":"#1EA391"},{"label":"其他","value":7,"color":"#B7D3E9"}]'></div>
+                  <div class="legend-list">
+                    <div class="legend-row"><i class="legend-dot bg-1a69dc"></i><span class="grow">DeepSeek-V3</span><b>36%</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-4ba3ef"></i><span class="grow">GPT-4o</span><b>26%</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-7fd0f2"></i><span class="grow">Qwen-Max</span><b>19%</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-1ea391"></i><span class="grow">Claude Sonnet 4</span><b>12%</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-b7d3e9"></i><span class="grow">GPT-4o mini 等</span><b>7%</b></div>
+                  </div>
+                </div>
+                <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">DeepSeek-V3 调用占比最高，且单价较低，整体成本保持平稳。</span></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="analytics-grid">
+            <section class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="rocket"></span>Top Agent 调用排行</h2>
+                  <p class="card-desc">近 7 天调用量前 5 名</p>
+                </div>
+                <a class="card-link" href="agents.html">全部 Agent<span class="ic" data-ic="chevron-right"></span></a>
+              </div>
+              <div class="card-body">
+                <div class="hbar-list">
+                  <div class="hbar-item"><span class="hbar-name">智能客服助手</span><div class="hbar-track"><div class="hbar-fill w-full"></div></div><span class="hbar-val">12,847</span></div>
+                  <div class="hbar-item"><span class="hbar-name">代码审查助手</span><div class="hbar-track"><div class="hbar-fill w-p-64"></div></div><span class="hbar-val">8,234</span></div>
+                  <div class="hbar-item"><span class="hbar-name">营销文案生成器</span><div class="hbar-track"><div class="hbar-fill w-p-44"></div></div><span class="hbar-val">5,632</span></div>
+                  <div class="hbar-item"><span class="hbar-name">数据分析助手</span><div class="hbar-track"><div class="hbar-fill teal w-p-35"></div></div><span class="hbar-val">4,521</span></div>
+                  <div class="hbar-item"><span class="hbar-name">合同审阅顾问</span><div class="hbar-track"><div class="hbar-fill teal w-p-31"></div></div><span class="hbar-val">3,976</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card chart-card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="clock"></span>调用时段分布</h2>
+                  <p class="card-desc">近 7 天按 3 小时聚合的调用次数</p>
+                </div>
+                <span class="tag tag-outline">峰值 14,280 · 18:00</span>
+              </div>
+              <div class="card-body">
+                <div class="chart" data-chart="bars" data-height="196" data-color="blue"
+                  data-values="2140,1680,2240,12860,9840,11240,14280,8620"
+                  data-labels="00,03,06,09,12,15,18,21"></div>
+                <div class="chart-legend mt-8">
+                  <span>工作日 09:00 – 12:00 与 18:00 – 21:00 为两个使用高峰</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

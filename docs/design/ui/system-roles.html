@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 角色管理</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="system-roles" data-nav="system-roles" data-title="角色管理" data-crumbs="系统管理;角色管理">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="shield"></span></span>角色管理</h1>
+              <p class="page-sub">维护角色及其权限集合。权限码采用「资源:动作」格式，支持 <span class="code-inline">资源:*</span> 通配，用户的有效权限为其全部角色权限的去重并集。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="角色列表已刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新</button>
+              <button class="btn btn-primary" type="button" data-modal-open="modal-role-form" data-perm="role:create"><span class="ic" data-ic="plus"></span>新建角色</button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">角色总数</span><span class="stat-icon"><span class="ic" data-ic="shield"></span></span></div>
+              <div class="stat-value">6</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>+1</span>本月新增</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">细粒度权限码</span><span class="stat-icon"><span class="ic" data-ic="lock"></span></span></div>
+              <div class="stat-value">48</div>
+              <div class="stat-meta"><span class="delta flat">9 个资源</span>user / role / agent 等</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">通配权限记录</span><span class="stat-icon"><span class="ic" data-ic="sparkles"></span></span></div>
+              <div class="stat-value">2</div>
+              <div class="stat-meta"><span class="delta">兼容老库</span>agent:* · model:*</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">已分配用户</span><span class="stat-icon"><span class="ic" data-ic="users"></span></span></div>
+              <div class="stat-value">28</div>
+              <div class="stat-meta"><span class="delta">含 3 个禁用账号</span></div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索角色编码、名称或描述" data-filter="keyword" /></div>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">6</b> 条结果</span>
+                  <a class="btn btn-secondary btn-sm" href="system-permissions.html"><span class="ic" data-ic="lock"></span>查看权限码目录</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>角色</th>
+                    <th>编码</th>
+                    <th>描述</th>
+                    <th class="align-right">权限数</th>
+                    <th class="align-right">用户数</th>
+                    <th>最近更新</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-search="admin 管理员 超级管理 全部权限">
+                    <td><div class="cell-main"><span class="cell-icon deep"><span class="ic" data-ic="shield"></span></span><div><div class="row"><span class="cell-title">管理员</span><span class="tag tag-teal">系统内置</span></div></div></div></td>
+                    <td><span class="role-code mt-0">admin</span></td>
+                    <td class="muted">平台内置管理员角色，种子数据默认绑定全部 48 项细粒度权限码</td>
+                    <td class="align-right"><span class="badge-count">48</span></td>
+                    <td class="align-right"><span class="num strong">2</span></td>
+                    <td class="nowrap faint">12-18 09:00</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="查看/分配权限" data-modal-open="modal-assign-perm" data-perm="role:assign-permission"><span class="ic" data-ic="lock"></span></button>
+                      <button class="action-btn" type="button" title="编辑角色" data-modal-open="modal-role-form" data-perm="role:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除角色" data-confirm="「admin」为系统内置角色且绑定了 2 个用户，不建议删除。确认继续？" data-confirm-title="删除角色" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除角色 admin" data-perm="role:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-search="operator 运营人员 只读 查看">
+                    <td><div class="cell-main"><span class="cell-icon teal"><span class="ic" data-ic="eye"></span></span><div><div class="row"><span class="cell-title">运营人员</span><span class="tag tag-teal">系统内置</span></div></div></div></td>
+                    <td><span class="role-code mt-0">operator</span></td>
+                    <td class="muted">默认只读：绑定 user:list、role:list、permission:list 与各业务模块查看权限</td>
+                    <td class="align-right"><span class="badge-count">9</span></td>
+                    <td class="align-right"><span class="num strong">12</span></td>
+                    <td class="nowrap faint">12-15 14:20</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="查看/分配权限" data-modal-open="modal-assign-perm" data-perm="role:assign-permission"><span class="ic" data-ic="lock"></span></button>
+                      <button class="action-btn" type="button" title="编辑角色" data-modal-open="modal-role-form" data-perm="role:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除角色" data-confirm="删除角色「运营人员」将移除其与 12 个用户的关联，这些用户的有效权限会立即收缩。" data-confirm-title="删除角色" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除角色 operator" data-perm="role:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-search="developer 开发者 研发 agent prompt knowledge tool 创建 编辑">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="code"></span></span><div><span class="cell-title">开发者</span></div></div></td>
+                    <td><span class="role-code mt-0">developer</span></td>
+                    <td class="muted">Agent、Prompt、知识库、工具与模型的创建、编辑与测试权限</td>
+                    <td class="align-right"><span class="badge-count">24</span></td>
+                    <td class="align-right"><span class="num strong">8</span></td>
+                    <td class="nowrap faint">12-12 10:05</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="查看/分配权限" data-modal-open="modal-assign-perm" data-perm="role:assign-permission"><span class="ic" data-ic="lock"></span></button>
+                      <button class="action-btn" type="button" title="编辑角色" data-modal-open="modal-role-form" data-perm="role:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除角色" data-confirm="删除角色「开发者」将移除其与 8 个用户的关联，这些用户的有效权限会立即收缩。" data-confirm-title="删除角色" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除角色 developer" data-perm="role:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-search="agent_operator 智能体运营 通配 agent model 发布">
+                    <td><div class="cell-main"><span class="cell-icon amber"><span class="ic" data-ic="bot"></span></span><div><span class="cell-title">智能体运营</span></div></div></td>
+                    <td><span class="role-code mt-0">agent_operator</span></td>
+                    <td class="muted">含通配权限 agent:* 与 model:*（老库保留记录），可完整操作 Agent 与模型管理</td>
+                    <td class="align-right"><span class="badge-count">2</span></td>
+                    <td class="align-right"><span class="num strong">3</span></td>
+                    <td class="nowrap faint">12-08 16:40</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="查看/分配权限" data-modal-open="modal-assign-perm" data-perm="role:assign-permission"><span class="ic" data-ic="lock"></span></button>
+                      <button class="action-btn" type="button" title="编辑角色" data-modal-open="modal-role-form" data-perm="role:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除角色" data-confirm="删除角色「智能体运营」将移除其与 3 个用户的关联，这些用户将立即失去 Agent 与模型操作权限。" data-confirm-title="删除角色" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除角色 agent_operator" data-perm="role:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-search="auditor 安全审计 只读 日志 审计">
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="list"></span></span><div><span class="cell-title">安全审计</span></div></div></td>
+                    <td><span class="role-code mt-0">auditor</span></td>
+                    <td class="muted">查看用户、角色、权限目录以及对各业务模块的只读访问，用于合规审计</td>
+                    <td class="align-right"><span class="badge-count">9</span></td>
+                    <td class="align-right"><span class="num strong">2</span></td>
+                    <td class="nowrap faint">11-28 09:22</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="查看/分配权限" data-modal-open="modal-assign-perm" data-perm="role:assign-permission"><span class="ic" data-ic="lock"></span></button>
+                      <button class="action-btn" type="button" title="编辑角色" data-modal-open="modal-role-form" data-perm="role:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除角色" data-confirm="删除角色「安全审计」将移除其与 2 个用户的关联。" data-confirm-title="删除角色" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除角色 auditor" data-perm="role:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-search="guest 访客 无权限 仅登录">
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="user"></span></span><div><span class="cell-title">访客</span></div></div></td>
+                    <td><span class="role-code mt-0">guest</span></td>
+                    <td class="muted">未绑定任何权限码，仅可访问工作台、个人中心等「仅需登录」页面</td>
+                    <td class="align-right"><span class="badge-count">0</span></td>
+                    <td class="align-right"><span class="num strong">1</span></td>
+                    <td class="nowrap faint">11-20 11:15</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="查看/分配权限" data-modal-open="modal-assign-perm" data-perm="role:assign-permission"><span class="ic" data-ic="lock"></span></button>
+                      <button class="action-btn" type="button" title="编辑角色" data-modal-open="modal-role-form" data-perm="role:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除角色" data-confirm="删除角色「访客」将移除其与 1 个用户的关联。" data-confirm-title="删除角色" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除角色 guest" data-perm="role:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 6 个角色 · 权限变更下一次接口请求立即生效</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn disabled" type="button" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-3 mt-16">
+            <div class="role-card">
+              <div class="role-card-head"><div><div class="role-name">只读运营账号示例</div><span class="role-code">operator</span></div><span class="tag tag-teal">9 项权限</span></div>
+              <div class="role-desc">登录后仅显示有查看权限的菜单；创建、编辑、删除等按钮不渲染；直接访问无权限路由显示「无权限访问」提示页。</div>
+              <div class="role-foot"><span>12 个用户</span><a class="link-btn" href="auth-states.html?role=operator">查看权限态演示</a></div>
+            </div>
+            <div class="role-card">
+              <div class="role-card-head"><div><div class="role-name">仅供应商权限示例</div><span class="role-code">provider:list</span></div><span class="tag tag-blue">模型管理直达</span></div>
+              <div class="role-desc">仅拥有 provider:list 时，「模型管理」菜单仍显示并直接进入供应商页面；模型列表接口仍返回 403，不会反向暴露。</div>
+              <div class="role-foot"><span>AC5 · AC10 验收项</span><a class="link-btn" href="auth-states.html?role=provider">查看权限态演示</a></div>
+            </div>
+            <div class="role-card">
+              <div class="role-card-head"><div><div class="role-name">超级管理员</div><span class="role-code">is_superuser = true</span></div><span class="tag tag-amber">跳过权限校验</span></div>
+              <div class="role-desc">即使未分配任何角色也放行全部受保护接口；/users/me 返回数据库中全部权限码，前端仍可统一按权限码判断。</div>
+              <div class="role-foot"><span>1 个用户：admin</span><a class="link-btn" href="auth-states.html?role=admin">查看权限态演示</a></div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新建/编辑角色 -->
+  <div class="modal-backdrop" id="modal-role-form" role="dialog" aria-modal="true" aria-labelledby="rf-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div><div class="modal-title" id="rf-title">新建角色</div><p class="modal-desc">角色编码用于标识角色，建议使用小写字母与下划线；保存后可在「分配权限」中配置权限码。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-stack">
+          <div class="field">
+            <label class="label" for="rf-code">角色编码 <span class="req">*</span></label>
+            <input class="input mono" id="rf-code" type="text" placeholder="例如：content_editor" />
+            <span class="hint">仅支持字母、数字与下划线，创建后不可修改。</span>
+          </div>
+          <div class="field">
+            <label class="label" for="rf-name">角色名称 <span class="req">*</span></label>
+            <input class="input" id="rf-name" type="text" placeholder="例如：内容编辑" />
+          </div>
+          <div class="field">
+            <label class="label" for="rf-desc">描述 <span class="opt">选填</span></label>
+            <textarea class="textarea" id="rf-desc" rows="2" placeholder="说明该角色的职责与权限范围"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="角色已保存" data-toast-type="success"><span class="ic" data-ic="check"></span>保存角色</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分配权限 -->
+  <div class="modal-backdrop" id="modal-assign-perm" role="dialog" aria-modal="true" aria-labelledby="ap-title">
+    <div class="modal modal-xl">
+      <div class="modal-head">
+        <div><div class="modal-title" id="ap-title">分配权限 · 运营人员 <span class="role-code ml-6">operator</span></div><p class="modal-desc">按模块分组展示权限码。保存后，拥有该角色的用户下一次请求立即按新权限判断。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="row-between mb-12">
+          <div class="chips">
+            <button class="chip" type="button" data-perm-bulk="all">全选</button>
+            <button class="chip" type="button" data-perm-bulk="none">清空</button>
+            <button class="chip" type="button" data-perm-bulk="read">仅保留查看权限</button>
+          </div>
+          <span class="tag tag-blue">已选择 <b id="perm-selected-count" class="ml-3">9</b> 项</span>
+        </div>
+
+        <div class="perm-group">
+          <div class="perm-group-title"><span>系统管理 · 用户 / 角色 / 权限</span><span class="faint fw-500 fs-11">13 项</span></div>
+          <div class="perm-check-grid">
+            <label class="perm-check"><input type="checkbox" checked data-perm-check data-kind="read" /><span>查看用户 <code>user:list</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>创建用户 <code>user:create</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>删除用户 <code>user:delete</code></span></label>
+            <label class="perm-check"><input type="checkbox" checked data-perm-check data-kind="read" /><span>查看角色 <code>role:list</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>创建角色 <code>role:create</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>修改角色 <code>role:update</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>删除角色 <code>role:delete</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>给用户分配角色 <code>role:assign</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>给角色分配权限 <code>role:assign-permission</code></span></label>
+            <label class="perm-check"><input type="checkbox" checked data-perm-check data-kind="read" /><span>查看权限 <code>permission:list</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>创建权限 <code>permission:create</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>修改权限 <code>permission:update</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>删除权限 <code>permission:delete</code></span></label>
+          </div>
+        </div>
+
+        <div class="perm-group">
+          <div class="perm-group-title"><span>Agent 管理</span><span class="faint fw-500 fs-11">8 项</span></div>
+          <div class="perm-check-grid">
+            <label class="perm-check"><input type="checkbox" checked data-perm-check data-kind="read" /><span>查看 Agent <code>agent:list</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>创建 Agent <code>agent:create</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>修改 Agent <code>agent:update</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>删除 Agent <code>agent:delete</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>启动 Agent <code>agent:start</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>停止 Agent <code>agent:stop</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>发布 Agent <code>agent:publish</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>回滚 Agent <code>agent:rollback</code></span></label>
+          </div>
+        </div>
+
+        <div class="perm-group">
+          <div class="perm-group-title"><span>模型与供应商</span><span class="faint fw-500 fs-11">9 项</span></div>
+          <div class="perm-check-grid">
+            <label class="perm-check"><input type="checkbox" checked data-perm-check data-kind="read" /><span>查看供应商 <code>provider:list</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>创建供应商 <code>provider:create</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>修改供应商 <code>provider:update</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>删除供应商 <code>provider:delete</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>测试供应商连接 <code>provider:test</code></span></label>
+            <label class="perm-check"><input type="checkbox" checked data-perm-check data-kind="read" /><span>查看模型 <code>model:list</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>创建模型 <code>model:create</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>修改模型 <code>model:update</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>删除模型 <code>model:delete</code></span></label>
+          </div>
+        </div>
+
+        <div class="perm-group">
+          <div class="perm-group-title"><span>Prompt 管理</span><span class="faint fw-500 fs-11">6 项</span></div>
+          <div class="perm-check-grid">
+            <label class="perm-check"><input type="checkbox" checked data-perm-check data-kind="read" /><span>查看 Prompt <code>prompt:list</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>创建 Prompt <code>prompt:create</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>修改 Prompt <code>prompt:update</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>删除 Prompt <code>prompt:delete</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>发布 Prompt <code>prompt:publish</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>回滚 Prompt <code>prompt:rollback</code></span></label>
+          </div>
+        </div>
+
+        <div class="perm-group">
+          <div class="perm-group-title"><span>知识库管理</span><span class="faint fw-500 fs-11">6 项</span></div>
+          <div class="perm-check-grid">
+            <label class="perm-check"><input type="checkbox" checked data-perm-check data-kind="read" /><span>查看知识库 <code>knowledge:list</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>创建知识库 <code>knowledge:create</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>修改配置/重试/编辑分段 <code>knowledge:update</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>删除知识库/文档/分段 <code>knowledge:delete</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>上传文档 <code>knowledge:upload</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>检索测试 <code>knowledge:test</code></span></label>
+          </div>
+        </div>
+
+        <div class="perm-group">
+          <div class="perm-group-title"><span>工具管理</span><span class="faint fw-500 fs-11">5 项</span></div>
+          <div class="perm-check-grid">
+            <label class="perm-check"><input type="checkbox" checked data-perm-check data-kind="read" /><span>查看工具 <code>tool:list</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>创建工具 <code>tool:create</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>修改/启用/禁用工具 <code>tool:update</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>删除工具 <code>tool:delete</code></span></label>
+            <label class="perm-check"><input type="checkbox" data-perm-check /><span>测试工具 <code>tool:test</code></span></label>
+          </div>
+        </div>
+
+        <div class="alert-strip"><span class="ic" data-ic="info"></span><span class="grow">通配权限（如 <span class="code-inline">agent:*</span>）可在「权限管理」中创建后在此勾选；后端匹配逻辑始终兼容通配记录。</span></div>
+      </div>
+      <div class="modal-foot">
+        <span class="hint mr-auto">已选择 <b id="perm-selected-count-foot" class="c-text">9</b> 项权限</span>
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="权限分配已保存，下一次请求立即生效" data-toast-type="success"><span class="ic" data-ic="check"></span>保存权限</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 用户管理</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="system-users" data-nav="system-users" data-title="用户管理" data-crumbs="系统管理;用户管理">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="users"></span></span>用户管理</h1>
+              <p class="page-sub">管理平台账号、启用状态与角色分配。用户角色变更后，下一次接口请求即按最新权限实时生效。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="用户列表已刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新</button>
+              <button class="btn btn-primary" type="button" data-modal-open="modal-create-user" data-perm="user:create"><span class="ic" data-ic="plus"></span>新建用户</button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">用户总数</span><span class="stat-icon"><span class="ic" data-ic="users"></span></span></div>
+              <div class="stat-value">28</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>+3</span>本月新增账号</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">启用中</span><span class="stat-icon"><span class="ic" data-ic="check-circle"></span></span></div>
+              <div class="stat-value">25</div>
+              <div class="stat-meta"><span class="delta">89.3%</span>可正常登录</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">已禁用</span><span class="stat-icon"><span class="ic" data-ic="lock"></span></span></div>
+              <div class="stat-value">3</div>
+              <div class="stat-meta"><span class="delta down">登录返回 10004</span>账号已停用</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">超级管理员</span><span class="stat-icon"><span class="ic" data-ic="shield"></span></span></div>
+              <div class="stat-value">1</div>
+              <div class="stat-meta"><span class="delta flat">admin</span>拥有全部权限</div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索用户名或邮箱" data-filter="keyword" /></div>
+                  <select class="select select-sm" data-filter="role" aria-label="按角色筛选">
+                    <option value="">全部角色</option>
+                    <option value="超级管理员">超级管理员</option>
+                    <option value="管理员">管理员</option>
+                    <option value="运营人员">运营人员</option>
+                    <option value="开发者">开发者</option>
+                    <option value="访客">访客</option>
+                  </select>
+                  <select class="select select-sm" data-filter="status" aria-label="按状态筛选">
+                    <option value="">全部状态</option>
+                    <option value="active">启用</option>
+                    <option value="disabled">禁用</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">8</b> 条结果</span>
+                  <span class="tag tag-outline"><span class="ic ic-xs" data-ic="lock"></span> 权限校验实时生效</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>用户</th>
+                    <th>邮箱</th>
+                    <th>状态</th>
+                    <th>角色</th>
+                    <th>最近登录</th>
+                    <th>创建时间</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-role="超级管理员" data-f-status="active" data-search="admin 平台管理员 admin@chenguang.ai">
+                    <td><div class="user-cell"><span class="avatar-sm deep">管</span><div><div class="cell-title">admin</div><div class="cell-sub">平台管理员</div></div></div></td>
+                    <td><span class="mono faint">admin@chenguang.ai</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>启用</span></td>
+                    <td><div class="chips"><span class="tag tag-blue">超级管理员</span><span class="tag tag-teal">全部权限</span></div></td>
+                    <td class="nowrap faint">今天 09:12</td>
+                    <td class="nowrap faint">2026-10-01</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="分配角色" data-modal-open="modal-assign-role" data-perm="role:assign"><span class="ic" data-ic="shield"></span></button>
+                      <button class="action-btn amber" type="button" title="删除用户" data-confirm="不能删除当前登录账号或超级管理员账号「admin」。" data-confirm-title="无法删除" data-confirm-ok="我知道了" data-confirm-done="已取消操作" data-perm="user:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-role="管理员" data-f-status="active" data-search="linzhiyuan 林知远 lin.zhiyuan@chenguang.ai">
+                    <td><div class="user-cell"><span class="avatar-sm">林</span><div><div class="cell-title">linzhiyuan</div><div class="cell-sub">林知远 · 产品运营部</div></div></div></td>
+                    <td><span class="mono faint">lin.zhiyuan@chenguang.ai</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>启用</span></td>
+                    <td><div class="chips"><span class="tag tag-sky">管理员</span></div></td>
+                    <td class="nowrap faint">今天 08:46</td>
+                    <td class="nowrap faint">2026-10-08</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="分配角色" data-modal-open="modal-assign-role" data-perm="role:assign"><span class="ic" data-ic="shield"></span></button>
+                      <button class="action-btn amber" type="button" title="删除用户" data-confirm="删除用户「linzhiyuan（林知远）」后，该账号将立即无法登录，且其角色分配关系一并移除。" data-confirm-title="删除用户" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除用户 linzhiyuan" data-perm="user:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-role="运营人员" data-f-status="active" data-search="chenyu 陈雨 chen.yu@chenguang.ai 运营">
+                    <td><div class="user-cell"><span class="avatar-sm teal">陈</span><div><div class="cell-title">chenyu</div><div class="cell-sub">陈雨 · 客户成功部</div></div></div></td>
+                    <td><span class="mono faint">chen.yu@chenguang.ai</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>启用</span></td>
+                    <td><div class="chips"><span class="tag tag-teal">运营人员</span></div></td>
+                    <td class="nowrap faint">今天 09:02</td>
+                    <td class="nowrap faint">2026-10-12</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="分配角色" data-modal-open="modal-assign-role" data-perm="role:assign"><span class="ic" data-ic="shield"></span></button>
+                      <button class="action-btn amber" type="button" title="删除用户" data-confirm="删除用户「chenyu（陈雨）」后，该账号将立即无法登录，且其角色分配关系一并移除。" data-confirm-title="删除用户" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除用户 chenyu" data-perm="user:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-role="开发者" data-f-status="active" data-search="wanghao 王浩 wang.hao@chenguang.ai 研发">
+                    <td><div class="user-cell"><span class="avatar-sm deep">王</span><div><div class="cell-title">wanghao</div><div class="cell-sub">王浩 · 研发中心</div></div></div></td>
+                    <td><span class="mono faint">wang.hao@chenguang.ai</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>启用</span></td>
+                    <td><div class="chips"><span class="tag tag-slate">开发者</span></div></td>
+                    <td class="nowrap faint">昨天 18:20</td>
+                    <td class="nowrap faint">2026-10-20</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="分配角色" data-modal-open="modal-assign-role" data-perm="role:assign"><span class="ic" data-ic="shield"></span></button>
+                      <button class="action-btn amber" type="button" title="删除用户" data-confirm="删除用户「wanghao（王浩）」后，该账号将立即无法登录。" data-confirm-title="删除用户" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除用户 wanghao" data-perm="user:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-role="运营人员" data-f-status="active" data-search="zhaomin 赵敏 zhao.min@chenguang.ai 市场">
+                    <td><div class="user-cell"><span class="avatar-sm">赵</span><div><div class="cell-title">zhaomin</div><div class="cell-sub">赵敏 · 市场部</div></div></div></td>
+                    <td><span class="mono faint">zhao.min@chenguang.ai</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>启用</span></td>
+                    <td><div class="chips"><span class="tag tag-teal">运营人员</span></div></td>
+                    <td class="nowrap faint">昨天 16:42</td>
+                    <td class="nowrap faint">2026-11-03</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="分配角色" data-modal-open="modal-assign-role" data-perm="role:assign"><span class="ic" data-ic="shield"></span></button>
+                      <button class="action-btn amber" type="button" title="删除用户" data-confirm="删除用户「zhaomin（赵敏）」后，该账号将立即无法登录。" data-confirm-title="删除用户" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除用户 zhaomin" data-perm="user:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-role="开发者" data-f-status="active" data-search="liulei 刘磊 liu.lei@chenguang.ai 研发">
+                    <td><div class="user-cell"><span class="avatar-sm">刘</span><div><div class="cell-title">liulei</div><div class="cell-sub">刘磊 · 研发中心</div></div></div></td>
+                    <td><span class="mono faint">liu.lei@chenguang.ai</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>启用</span></td>
+                    <td><div class="chips"><span class="tag tag-slate">开发者</span></div></td>
+                    <td class="nowrap faint">12-16 11:30</td>
+                    <td class="nowrap faint">2026-11-12</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="分配角色" data-modal-open="modal-assign-role" data-perm="role:assign"><span class="ic" data-ic="shield"></span></button>
+                      <button class="action-btn amber" type="button" title="删除用户" data-confirm="删除用户「liulei（刘磊）」后，该账号将立即无法登录。" data-confirm-title="删除用户" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除用户 liulei" data-perm="user:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-role="访客" data-f-status="disabled" data-search="guest 访客演示账号 guest@chenguang.ai">
+                    <td><div class="user-cell"><span class="avatar-sm slate">访</span><div><div class="cell-title">guest</div><div class="cell-sub">访客演示账号</div></div></div></td>
+                    <td><span class="mono faint">guest@chenguang.ai</span></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>禁用</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">访客</span></div></td>
+                    <td class="nowrap faint">12-10 15:02</td>
+                    <td class="nowrap faint">2026-11-20</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="分配角色" data-modal-open="modal-assign-role" data-perm="role:assign"><span class="ic" data-ic="shield"></span></button>
+                      <button class="action-btn amber" type="button" title="删除用户" data-confirm="删除用户「guest（访客演示账号）」后，该账号将立即无法登录。" data-confirm-title="删除用户" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除用户 guest" data-perm="user:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-role="访客" data-f-status="disabled" data-search="temp_ops 临时运营 temp.ops@chenguang.ai">
+                    <td><div class="user-cell"><span class="avatar-sm slate">临</span><div><div class="cell-title">temp_ops</div><div class="cell-sub">临时运营账号 · 已过期</div></div></div></td>
+                    <td><span class="mono faint">temp.ops@chenguang.ai</span></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>禁用</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">访客</span></div></td>
+                    <td class="nowrap faint">12-01 10:18</td>
+                    <td class="nowrap faint">2026-11-25</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="分配角色" data-modal-open="modal-assign-role" data-perm="role:assign"><span class="ic" data-ic="shield"></span></button>
+                      <button class="action-btn amber" type="button" title="删除用户" data-confirm="删除用户「temp_ops（临时运营账号）」后，该账号将立即无法登录。" data-confirm-title="删除用户" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除用户 temp_ops" data-perm="user:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 <b class="c-text">28</b> 个用户 · 当前展示 8 条 · 本模块无修改用户接口（仅查询、创建、删除与分配角色）</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn" type="button" data-page-no="2">2</button>
+                <button class="page-btn" type="button" data-page-no="3">3</button>
+                <button class="page-btn" type="button" data-page-no="4">4</button>
+                <button class="page-btn" type="button" data-page-no="2" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新建用户 -->
+  <div class="modal-backdrop" id="modal-create-user" role="dialog" aria-modal="true" aria-labelledby="cu-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div><div class="modal-title" id="cu-title">新建用户</div><p class="modal-desc">创建账号后用户即可使用用户名与密码登录，默认状态为启用。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-stack">
+          <div class="field">
+            <label class="label" for="cu-username">用户名 <span class="req">*</span></label>
+            <input class="input" id="cu-username" type="text" placeholder="3 – 50 位字母、数字或下划线" />
+          </div>
+          <div class="field">
+            <label class="label" for="cu-email">邮箱 <span class="req">*</span></label>
+            <input class="input" id="cu-email" type="email" placeholder="name@chenguang.ai" />
+          </div>
+          <div class="field">
+            <label class="label" for="cu-password">初始密码 <span class="req">*</span></label>
+            <input class="input" id="cu-password" type="password" value="123456" />
+            <span class="hint">密码以 bcrypt 哈希存储，请提醒用户首次登录后联系管理员修改。</span>
+          </div>
+          <div class="alert-strip"><span class="ic" data-ic="info"></span><span class="grow">新建用户默认不含任何角色，请创建后在列表中为其「分配角色」。</span></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="用户已创建，请继续分配角色" data-toast-type="success"><span class="ic" data-ic="check"></span>创建用户</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分配角色 -->
+  <div class="modal-backdrop" id="modal-assign-role" role="dialog" aria-modal="true" aria-labelledby="ar-title">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div><div class="modal-title" id="ar-title">分配角色</div><p class="modal-desc">为「chenyu（陈雨）」分配角色。保存后下一次接口请求立即按最新权限判断，无需用户重新登录。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="chips mb-0 mb-10">
+          <button class="chip" type="button" data-check-all-roles="true">全选</button>
+          <button class="chip" type="button" data-check-all-roles="false">清空</button>
+          <span class="hint ml-auto">可多选 · 有效权限为所有角色权限的并集</span>
+        </div>
+        <div class="select-grid">
+          <label class="option-card selected"><input type="checkbox" checked data-role-check /><span><span class="option-title">管理员 <code class="mono fs-10-5 c-blue-700">admin</code></span><span class="option-desc">绑定全部细粒度权限码，可管理用户、角色与全部业务模块</span></span></label>
+          <label class="option-card selected"><input type="checkbox" checked data-role-check /><span><span class="option-title">运营人员 <code class="mono fs-10-5 c-blue-700">operator</code></span><span class="option-desc">默认只读：各模块查看权限 user:list / agent:list / prompt:list 等 9 项</span></span></label>
+          <label class="option-card"><input type="checkbox" data-role-check /><span><span class="option-title">开发者 <code class="mono fs-10-5 c-blue-700">developer</code></span><span class="option-desc">Agent、Prompt、知识库、工具的创建与编辑权限</span></span></label>
+          <label class="option-card"><input type="checkbox" data-role-check /><span><span class="option-title">访客 <code class="mono fs-10-5 c-blue-700">guest</code></span><span class="option-desc">无任何权限码，仅可访问工作台等仅需登录的页面</span></span></label>
+        </div>
+        <div class="alert-strip mt-12"><span class="ic" data-ic="shield"></span><span class="grow">移除角色或回收权限后，目标用户的下一次请求会立即返回业务码 <b>403</b>（无权限执行该操作）。</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="角色已更新，权限即时生效" data-toast-type="success"><span class="ic" data-ic="check"></span>保存角色</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

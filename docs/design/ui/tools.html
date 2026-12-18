@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 工具管理</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="tools" data-nav="tools" data-title="工具管理" data-crumbs="工具管理">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="wrench"></span></span>工具管理</h1>
+              <p class="page-sub">注册并管理 Agent 可调用的内置工具、HTTP API 与自定义函数，支持在线测试与一键启停。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="工具状态已刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新</button>
+              <a class="btn btn-primary" href="tool-form.html" data-perm="tool:create"><span class="ic" data-ic="plus"></span>注册工具</a>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">工具总数</span><span class="stat-icon"><span class="ic" data-ic="wrench"></span></span></div>
+              <div class="stat-value">12</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>+3</span>本月新增</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">已启用</span><span class="stat-icon"><span class="ic" data-ic="check-circle"></span></span></div>
+              <div class="stat-value">9</div>
+              <div class="stat-meta"><span class="delta">75%</span>可被 Agent 调用</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">近 7 天调用</span><span class="stat-icon"><span class="ic" data-ic="zap"></span></span></div>
+              <div class="stat-value">64.2k</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>14.8%</span>较上周</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">平均成功率</span><span class="stat-icon"><span class="ic" data-ic="target"></span></span></div>
+              <div class="stat-value">97.3<small>%</small></div>
+              <div class="stat-meta"><span class="delta down">1 个工具异常</span>需排查 PDF 解析</div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索工具名称或描述" data-filter="keyword" /></div>
+                  <select class="select select-sm" data-filter="type" aria-label="按类型筛选">
+                    <option value="">全部类型</option>
+                    <option value="http_api">HTTP API</option>
+                    <option value="builtin">内置工具</option>
+                    <option value="custom_function">自定义函数</option>
+                  </select>
+                  <select class="select select-sm" data-filter="status" aria-label="按状态筛选">
+                    <option value="">全部状态</option>
+                    <option value="enabled">已启用</option>
+                    <option value="disabled">已禁用</option>
+                    <option value="error">异常</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">8</b> 条结果</span>
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="已按近 7 天调用量降序排列" data-toast-type="info"><span class="ic" data-ic="filter"></span>调用量排序</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>工具</th>
+                    <th>类型</th>
+                    <th>状态</th>
+                    <th class="align-right">近 7 天调用</th>
+                    <th>成功率</th>
+                    <th class="align-right">平均延迟</th>
+                    <th>最近更新</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-type="http_api" data-f-status="enabled" data-search="订单状态查询 订单 物流 电商">
+                    <td><div class="cell-main"><span class="cell-icon deep"><span class="ic" data-ic="link"></span></span><div><a class="cell-title" href="tool-detail.html">订单状态查询</a><div class="cell-sub">按订单编号查询状态、物流与预计发货时间</div></div></div></td>
+                    <td><span class="tag tag-blue">HTTP API</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已启用</span></td>
+                    <td class="align-right"><span class="num strong">18,420</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-99-2"></span></span><span class="rate-val">99.2%</span></div></td>
+                    <td class="align-right"><span class="num">240 ms</span></td>
+                    <td class="nowrap faint">12-17 15:20</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="tool-detail.html" title="查看详情与测试"><span class="ic" data-ic="flask"></span></a>
+                      <a class="action-btn" href="tool-form.html?mode=edit" title="编辑工具" data-perm="tool:update"><span class="ic" data-ic="edit"></span></a>
+                      <button class="action-btn" type="button" title="禁用工具" data-toast="已禁用「订单状态查询」，Agent 将无法再调用" data-toast-type="info" data-perm="tool:update"><span class="ic" data-ic="pause"></span></button>
+                      <button class="action-btn amber" type="button" title="删除工具" data-confirm="删除工具「订单状态查询」后，引用该工具的 Agent 配置将失效，相关调用会返回工具不存在。" data-confirm-title="删除工具" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除工具 订单状态查询" data-perm="tool:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-type="builtin" data-f-status="enabled" data-search="网络搜索 搜索 web_search 内置">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="globe"></span></span><div><a class="cell-title" href="tool-detail.html">网络搜索</a><div class="cell-sub">调用内置搜索引擎检索公开信息并返回摘要</div></div></div></td>
+                    <td><span class="tag tag-sky">内置</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已启用</span></td>
+                    <td class="align-right"><span class="num strong">14,860</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-96-8"></span></span><span class="rate-val">96.8%</span></div></td>
+                    <td class="align-right"><span class="num">680 ms</span></td>
+                    <td class="nowrap faint">12-16 10:12</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="tool-detail.html" title="查看详情与测试"><span class="ic" data-ic="flask"></span></a>
+                      <a class="action-btn" href="tool-form.html?mode=edit" title="编辑工具" data-perm="tool:update"><span class="ic" data-ic="edit"></span></a>
+                      <button class="action-btn" type="button" title="禁用工具" data-toast="已禁用「网络搜索」" data-toast-type="info" data-perm="tool:update"><span class="ic" data-ic="pause"></span></button>
+                      <button class="action-btn amber" type="button" title="删除工具" data-confirm="删除工具「网络搜索」后，引用该工具的 Agent 配置将失效。" data-confirm-title="删除工具" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除工具 网络搜索" data-perm="tool:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-type="builtin" data-f-status="enabled" data-search="计算器 calculator 内置 数学">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="target"></span></span><div><a class="cell-title" href="tool-detail.html">计算器</a><div class="cell-sub">执行四则运算、百分比与常用数学表达式求值</div></div></div></td>
+                    <td><span class="tag tag-sky">内置</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已启用</span></td>
+                    <td class="align-right"><span class="num strong">8,240</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-full"></span></span><span class="rate-val">100%</span></div></td>
+                    <td class="align-right"><span class="num">12 ms</span></td>
+                    <td class="nowrap faint">12-12 09:40</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="tool-detail.html" title="查看详情与测试"><span class="ic" data-ic="flask"></span></a>
+                      <a class="action-btn" href="tool-form.html?mode=edit" title="编辑工具" data-perm="tool:update"><span class="ic" data-ic="edit"></span></a>
+                      <button class="action-btn" type="button" title="禁用工具" data-toast="已禁用「计算器」" data-toast-type="info" data-perm="tool:update"><span class="ic" data-ic="pause"></span></button>
+                      <button class="action-btn amber" type="button" title="删除工具" data-confirm="删除工具「计算器」后，引用该工具的 Agent 配置将失效。" data-confirm-title="删除工具" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除工具 计算器" data-perm="tool:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-type="custom_function" data-f-status="enabled" data-search="代码执行器 run_code python 沙箱 自定义函数">
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="terminal"></span></span><div><a class="cell-title" href="tool-detail.html">代码执行器</a><div class="cell-sub">在隔离沙箱中运行 Python 片段并返回标准输出</div></div></div></td>
+                    <td><span class="tag tag-outline">自定义函数</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已启用</span></td>
+                    <td class="align-right"><span class="num strong">6,120</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill mid w-p-94-5"></span></span><span class="rate-val">94.5%</span></div></td>
+                    <td class="align-right"><span class="num">820 ms</span></td>
+                    <td class="nowrap faint">12-14 16:30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="tool-detail.html" title="查看详情与测试"><span class="ic" data-ic="flask"></span></a>
+                      <a class="action-btn" href="tool-form.html?mode=edit" title="编辑工具" data-perm="tool:update"><span class="ic" data-ic="edit"></span></a>
+                      <button class="action-btn" type="button" title="禁用工具" data-toast="已禁用「代码执行器」" data-toast-type="info" data-perm="tool:update"><span class="ic" data-ic="pause"></span></button>
+                      <button class="action-btn amber" type="button" title="删除工具" data-confirm="删除工具「代码执行器」后，引用该工具的 Agent 配置将失效。" data-confirm-title="删除工具" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除工具 代码执行器" data-perm="tool:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-type="http_api" data-f-status="enabled" data-search="天气查询 天气 openweather http">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="globe"></span></span><div><a class="cell-title" href="tool-detail.html">天气查询</a><div class="cell-sub">按城市查询实时天气与未来三日预报</div></div></div></td>
+                    <td><span class="tag tag-blue">HTTP API</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已启用</span></td>
+                    <td class="align-right"><span class="num strong">5,640</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-98-1"></span></span><span class="rate-val">98.1%</span></div></td>
+                    <td class="align-right"><span class="num">180 ms</span></td>
+                    <td class="nowrap faint">12-11 14:08</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="tool-detail.html" title="查看详情与测试"><span class="ic" data-ic="flask"></span></a>
+                      <a class="action-btn" href="tool-form.html?mode=edit" title="编辑工具" data-perm="tool:update"><span class="ic" data-ic="edit"></span></a>
+                      <button class="action-btn" type="button" title="禁用工具" data-toast="已禁用「天气查询」" data-toast-type="info" data-perm="tool:update"><span class="ic" data-ic="pause"></span></button>
+                      <button class="action-btn amber" type="button" title="删除工具" data-confirm="删除工具「天气查询」后，引用该工具的 Agent 配置将失效。" data-confirm-title="删除工具" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除工具 天气查询" data-perm="tool:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-type="http_api" data-f-status="enabled" data-search="数据库查询 sql 只读 报表">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="database"></span></span><div><a class="cell-title" href="tool-detail.html">数据库查询</a><div class="cell-sub">在只读从库执行受控 SELECT 查询并返回结果</div></div></div></td>
+                    <td><span class="tag tag-blue">HTTP API</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已启用</span></td>
+                    <td class="align-right"><span class="num strong">4,380</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-97-6"></span></span><span class="rate-val">97.6%</span></div></td>
+                    <td class="align-right"><span class="num">310 ms</span></td>
+                    <td class="nowrap faint">12-13 11:22</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="tool-detail.html" title="查看详情与测试"><span class="ic" data-ic="flask"></span></a>
+                      <a class="action-btn" href="tool-form.html?mode=edit" title="编辑工具" data-perm="tool:update"><span class="ic" data-ic="edit"></span></a>
+                      <button class="action-btn" type="button" title="禁用工具" data-toast="已禁用「数据库查询」" data-toast-type="info" data-perm="tool:update"><span class="ic" data-ic="pause"></span></button>
+                      <button class="action-btn amber" type="button" title="删除工具" data-confirm="删除工具「数据库查询」后，引用该工具的 Agent 配置将失效。" data-confirm-title="删除工具" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除工具 数据库查询" data-perm="tool:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-type="http_api" data-f-status="disabled" data-search="邮件发送 email smtp 通知">
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="send"></span></span><div><a class="cell-title" href="tool-detail.html">邮件发送</a><div class="cell-sub">通过企业邮件网关发送模板通知邮件</div></div></div></td>
+                    <td><span class="tag tag-blue">HTTP API</span></td>
+                    <td><span class="status-badge slate"><span class="dot"></span>已禁用</span></td>
+                    <td class="align-right"><span class="num strong">2,960</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-99"></span></span><span class="rate-val">99.0%</span></div></td>
+                    <td class="align-right"><span class="num">420 ms</span></td>
+                    <td class="nowrap faint">12-09 17:10</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="tool-detail.html" title="查看详情与测试"><span class="ic" data-ic="flask"></span></a>
+                      <a class="action-btn" href="tool-form.html?mode=edit" title="编辑工具" data-perm="tool:update"><span class="ic" data-ic="edit"></span></a>
+                      <button class="action-btn" type="button" title="启用工具" data-toast="已启用「邮件发送」" data-toast-type="success" data-perm="tool:update"><span class="ic" data-ic="play"></span></button>
+                      <button class="action-btn amber" type="button" title="删除工具" data-confirm="删除工具「邮件发送」后，引用该工具的 Agent 配置将失效。" data-confirm-title="删除工具" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除工具 邮件发送" data-perm="tool:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-type="custom_function" data-f-status="error" data-search="pdf 解析 文档 异常 error 自定义函数">
+                    <td><div class="cell-main"><span class="cell-icon amber"><span class="ic" data-ic="file-text"></span></span><div><a class="cell-title" href="tool-detail.html">PDF 解析</a><div class="cell-sub">提取 PDF 文本与表格结构 · 近期调用超时</div></div></div></td>
+                    <td><span class="tag tag-outline">自定义函数</span></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>异常</span></td>
+                    <td class="align-right"><span class="num strong">1,240</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill warn w-p-88-4"></span></span><span class="rate-val">88.4%</span></div></td>
+                    <td class="align-right"><span class="num">1,860 ms</span></td>
+                    <td class="nowrap faint">12-18 08:40</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="tool-detail.html" title="查看详情与测试"><span class="ic" data-ic="flask"></span></a>
+                      <a class="action-btn" href="tool-form.html?mode=edit" title="编辑工具" data-perm="tool:update"><span class="ic" data-ic="edit"></span></a>
+                      <button class="action-btn" type="button" title="禁用工具" data-toast="已禁用「PDF 解析」，异常告警已静默" data-toast-type="info" data-perm="tool:update"><span class="ic" data-ic="pause"></span></button>
+                      <button class="action-btn amber" type="button" title="删除工具" data-confirm="删除工具「PDF 解析」后，引用该工具的 Agent 配置将失效。" data-confirm-title="删除工具" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除工具 PDF 解析" data-perm="tool:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 <b class="c-text">12</b> 个工具 · 当前展示 8 条 · 成功率为近 7 天统计</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn" type="button" data-page-no="2">2</button>
+                <button class="page-btn" type="button" data-page-no="2" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

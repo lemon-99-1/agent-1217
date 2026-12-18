@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 新建 Prompt</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="prompt-form" data-nav="prompts" data-title="新建 Prompt" data-crumbs="Prompt 管理|prompts.html;新建 Prompt">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="prompts.html">Prompt 管理</a><span class="ic" data-ic="chevron-right"></span><span>新建 Prompt</span></div>
+              <h1 class="page-title" data-page-title data-edit-title="编辑 Prompt">新建 Prompt</h1>
+              <p class="page-sub">编写提示词正文并定义变量，右侧会实时展示变量替换后的预览效果。保存后可发布新版本。</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="prompts.html" data-back-link data-edit-href="prompts.html"><span class="ic" data-ic="arrow-left"></span>返回列表</a>
+            </div>
+          </div>
+
+          <form action="prompts.html" method="get" data-form data-edit-action="prompts.html">
+            <div class="editor-layout">
+              <div class="stack">
+
+                <section class="card form-card">
+                  <div class="form-section-head">
+                    <span class="step-dot">01</span>
+                    <div>
+                      <div class="form-section-title">基本信息</div>
+                      <div class="form-section-desc">用于在 Prompt 列表中检索与分类，标签便于按业务场景筛选。</div>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="prompt-name">名称 <span class="req">*</span></label>
+                      <input class="input" id="prompt-name" name="name" type="text" placeholder="例如：智能客服助手" data-edit-value="智能客服助手" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="prompt-category">分类 <span class="req">*</span></label>
+                      <select class="select" id="prompt-category" name="category" data-edit-value="customer">
+                        <option value="customer">客服</option>
+                        <option value="dev">研发</option>
+                        <option value="marketing">营销</option>
+                        <option value="general">通用</option>
+                        <option value="legal">法务</option>
+                        <option value="efficiency">效率</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="prompt-desc">描述 <span class="opt">选填</span></label>
+                      <input class="input" id="prompt-desc" name="description" type="text" placeholder="一句话说明模板用途" data-edit-value="面向电商售前售后的多轮对话提示词，含语气与兜底约束。" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="prompt-tags">标签 <span class="opt">逗号分隔</span></label>
+                      <input class="input" id="prompt-tags" name="tags" type="text" placeholder="客服, 多轮对话, 订单查询" value="客服, 多轮对话, 订单查询" data-edit-value="客服, 多轮对话, 订单查询" />
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card form-card">
+                  <div class="form-section-head">
+                    <span class="step-dot">02</span>
+                    <div>
+                      <div class="form-section-title">变量定义</div>
+                      <div class="form-section-desc">变量名需为字母、数字、下划线组合，且在正文中使用 <span class="code-inline">{{变量名}}</span> 引用。</div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm ml-auto" type="button" id="add-var"><span class="ic" data-ic="plus"></span>添加变量</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="var-table">
+                      <thead><tr><th class="w-p-18">变量名</th><th class="w-p-14">类型</th><th class="w-p-30">说明</th><th class="w-p-20">默认值</th><th class="align-center w-p-9">必填</th><th class="w-p-9"></th></tr></thead>
+                      <tbody id="var-table-body">
+                        <tr>
+                          <td><input class="input mono" type="text" value="question" /></td>
+                          <td><select class="select"><option>string</option><option>number</option><option>boolean</option><option>text</option></select></td>
+                          <td><input class="input" type="text" value="用户提出的问题" /></td>
+                          <td><input class="input" type="text" value="" placeholder="无" /></td>
+                          <td class="align-center"><input type="checkbox" checked aria-label="必填" /></td>
+                          <td class="align-center"><button class="action-btn" type="button" title="移除变量" data-toast="原型演示：移除变量行" data-toast-type="info"><span class="ic" data-ic="x"></span></button></td>
+                        </tr>
+                        <tr>
+                          <td><input class="input mono" type="text" value="tone" /></td>
+                          <td><select class="select"><option>string</option><option>number</option><option>boolean</option><option>text</option></select></td>
+                          <td><input class="input" type="text" value="回答语气，如友好专业" /></td>
+                          <td><input class="input" type="text" value="友好专业" /></td>
+                          <td class="align-center"><input type="checkbox" aria-label="必填" /></td>
+                          <td class="align-center"><button class="action-btn" type="button" title="移除变量" data-toast="原型演示：移除变量行" data-toast-type="info"><span class="ic" data-ic="x"></span></button></td>
+                        </tr>
+                        <tr>
+                          <td><input class="input mono" type="text" value="order_no" /></td>
+                          <td><select class="select"><option>string</option><option>number</option><option>boolean</option><option>text</option></select></td>
+                          <td><input class="input" type="text" value="订单编号（可留空）" /></td>
+                          <td><input class="input" type="text" value="" placeholder="无" /></td>
+                          <td class="align-center"><input type="checkbox" aria-label="必填" /></td>
+                          <td class="align-center"><button class="action-btn" type="button" title="移除变量" data-toast="原型演示：移除变量行" data-toast-type="info"><span class="ic" data-ic="x"></span></button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="card form-card">
+                  <div class="form-section-head">
+                    <span class="step-dot">03</span>
+                    <div>
+                      <div class="form-section-title">Prompt 正文</div>
+                      <div class="form-section-desc">支持 Markdown 与 {{变量}} 占位符；系统提示词越明确、约束越具体，输出越稳定。</div>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <textarea class="prompt-editor" id="prompt-content" name="content" rows="11" data-edit-value="你是辰光科技的智能客服助手，请以{{tone}}的语气回答用户问题。&#10;&#10;用户问题：{{question}}&#10;订单编号：{{order_no}}&#10;&#10;回答要求：&#10;1. 先给出明确结论，再补充必要说明；&#10;2. 涉及订单状态时，结合订单编号查询结果作答；&#10;3. 若知识库中没有依据，请如实说明并引导用户转人工客服；&#10;4. 输出控制在 180 字以内，避免使用夸张承诺。">你是辰光科技的智能客服助手，请以{{tone}}的语气回答用户问题。
+
+用户问题：{{question}}
+订单编号：{{order_no}}
+
+回答要求：
+1. 先给出明确结论，再补充必要说明；
+2. 涉及订单状态时，结合订单编号查询结果作答；
+3. 若知识库中没有依据，请如实说明并引导用户转人工客服；
+4. 输出控制在 180 字以内，避免使用夸张承诺。</textarea>
+                    <div class="row-between">
+                      <span class="hint">已引用变量：{{question}} · {{tone}} · {{order_no}}</span>
+                      <span class="hint">字符数 <b class="num">176</b></span>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="form-actions">
+                  <a class="btn btn-ghost" href="prompts.html" data-back-link data-edit-href="prompts.html">取消</a>
+                  <div class="form-actions-right">
+                    <button class="btn btn-secondary" type="button" data-toast="草稿已保存" data-toast-type="success"><span class="ic" data-ic="archive"></span>保存草稿</button>
+                    <button class="btn btn-primary" type="submit" data-submit-label data-edit-label="保存修改"><span class="ic" data-ic="check"></span><span>保存并发布</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="preview-pane">
+                <div class="preview-head">
+                  <b><span class="ic ic-sm" data-ic="eye"></span> 实时预览</b>
+                  <span class="status-badge sky">变量替换后</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-rendered" id="prompt-preview"></div>
+                </div>
+                <div class="preview-vars">
+                  <div class="field"><label class="label" for="pv-question">question</label><input class="input" id="pv-question" type="text" value="我的订单为什么还没发货？" data-var-input="question" /></div>
+                  <div class="field"><label class="label" for="pv-tone">tone</label><input class="input" id="pv-tone" type="text" value="友好专业" data-var-input="tone" /></div>
+                  <div class="field"><label class="label" for="pv-order">order_no</label><input class="input" id="pv-order" type="text" value="CG202612170086" data-var-input="order_no" /></div>
+                  <div class="field"><label class="label">预览控制</label><button class="btn btn-secondary btn-sm" type="button" data-toast="预览已按当前变量值刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新预览</button></div>
+                </div>
+                <div class="card-foot">
+                  <span class="dash-foot-note"><span class="ic" data-ic="info"></span>未定义的占位符会原样保留</span>
+                  <button class="link-btn" type="button" data-copy="你是辰光科技的智能客服助手，请以友好专业的语气回答用户问题。"><span class="ic ic-xs" data-ic="copy"></span>复制</button>
+                </div>
+              </aside>
+            </div>
+          </form>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

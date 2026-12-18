@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 费用分析</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="analytics-costs" data-nav="analytics" data-title="费用分析" data-crumbs="数据统计|analytics.html;费用分析">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="analytics.html">数据统计</a><span class="ic" data-ic="chevron-right"></span><span>费用分析</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="target"></span></span>费用分析</h1>
+              <p class="page-sub">按模型、Agent 与时间维度拆解 Token 费用，跟踪月度预算执行情况并发现成本优化空间。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-outline">演示数据 · 费用计算后端待接入</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <div class="segmented">
+                <button class="seg-btn" type="button" data-seg-toast="已切换至上月费用（原型演示）">上月</button>
+                <button class="seg-btn active" type="button" data-seg-toast="已切换至本月费用（原型演示）">本月</button>
+                <button class="seg-btn" type="button" data-seg-toast="已切换至本季度费用（原型演示）">本季度</button>
+              </div>
+              <button class="btn btn-secondary" type="button" data-toast="已导出费用明细（Excel）" data-toast-type="success"><span class="ic" data-ic="download"></span>导出明细</button>
+            </div>
+          </div>
+
+          <div class="analytics-head-row">
+            <div class="tabs">
+              <a class="tab" href="analytics.html"><span class="ic" data-ic="activity"></span>用量概览</a>
+              <a class="tab active" href="analytics-costs.html"><span class="ic" data-ic="target"></span>费用分析</a>
+              <a class="tab" href="analytics-evaluation.html"><span class="ic" data-ic="star"></span>效果评估</a>
+            </div>
+            <span class="faint fs-12">统计周期：2026-12-01 至 2026-12-18 · 费用为估算值</span>
+          </div>
+
+          <div class="kpi-inline">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">本月费用</span><span class="stat-icon"><span class="ic" data-ic="target"></span></span></div>
+              <div class="stat-value">¥18,642.50</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>6.4%</span>较上月同期</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">月度预算</span><span class="stat-icon"><span class="ic" data-ic="shield"></span></span></div>
+              <div class="stat-value">¥25,000</div>
+              <div class="stat-meta"><span class="delta">已用 74.6%</span>剩余 ¥6,357.50</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">日均费用</span><span class="stat-icon"><span class="ic" data-ic="calendar"></span></span></div>
+              <div class="stat-value">¥1,035.69</div>
+              <div class="stat-meta"><span class="delta down"><span class="ic" data-ic="arrow-up-right"></span>2.1%</span>较上周日均</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">单次对话成本</span><span class="stat-icon"><span class="ic" data-ic="message"></span></span></div>
+              <div class="stat-value">¥0.0116</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>4.8%</span>成本下降</div>
+            </div>
+          </div>
+
+          <div class="analytics-grid mt-0">
+            <section class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="activity"></span>费用趋势</h2>
+                  <p class="card-desc">12 月 1 日至 18 日每日费用（元）</p>
+                </div>
+                <div class="chart-legend legend-top">
+                  <span><i class="legend-dot bg-2c80ec"></i>每日费用</span>
+                  <span><i class="legend-dot bg-c58318"></i>预算日均线 ¥1,389</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart" data-chart="area" data-height="208" data-color="blue"
+                  data-values="820,910,980,1040,1120,1180,1040,1160,1010,1090,1140,990,1060,1130,1080,1040,1010,842.5"
+                  data-values2="1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389"
+                  data-labels="12-01,12-03,12-05,12-07,12-09,12-11,12-13,12-15,12-17"></div>
+                <div class="chart-legend mt-8">
+                  <span>最高 ¥1,180 · 12 月 6 日</span>
+                  <span>最低 ¥820 · 12 月 1 日</span>
+                  <span class="ml-auto">持续低于预算日均线</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card budget-card">
+              <div class="card-head p-0">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="shield"></span>预算执行</h2>
+                  <p class="card-desc">2026 年 12 月费用预算使用情况</p>
+                </div>
+                <span class="status-badge success"><span class="dot"></span>预算健康</span>
+              </div>
+              <div class="budget-top mt-16">
+                <b>¥18,642.50</b>
+                <span>/ ¥25,000 预算</span>
+              </div>
+              <div class="progress h-9"><span class="w-p-74-6"></span></div>
+              <div class="budget-meta"><span>已使用 74.6%</span><span>剩余 ¥6,357.50</span></div>
+              <div class="divider"></div>
+              <div class="health-item"><span><span class="ic" data-ic="calendar"></span>本月剩余天数</span><b>13 天</b></div>
+              <div class="health-item"><span><span class="ic" data-ic="target"></span>剩余日均可用</span><b>¥489</b></div>
+              <div class="health-item"><span><span class="ic" data-ic="activity"></span>预计本月总费用</span><b>¥21,340</b></div>
+              <div class="health-item"><span><span class="ic" data-ic="check-circle"></span>预算预警阈值</span><b>80% · ¥20,000</b></div>
+              <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">按当前消耗速率预计本月费用 ¥21,340，低于预算 ¥3,660。</span></div>
+            </section>
+          </div>
+
+          <section class="card table-card mt-16">
+            <div class="card-head with-border">
+              <div>
+                <h2 class="card-title"><span class="ic" data-ic="cpu"></span>按模型费用明细</h2>
+                <p class="card-desc">2026 年 12 月 · 按费用从高到低排序</p>
+              </div>
+              <div class="row">
+                <button class="btn btn-secondary btn-sm" type="button" data-toast="已按费用降序排列" data-toast-type="info"><span class="ic" data-ic="filter"></span>排序</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-toast="费用明细已刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>模型</th>
+                    <th>供应商</th>
+                    <th class="align-right">调用次数</th>
+                    <th class="align-right">输入 Token</th>
+                    <th class="align-right">输出 Token</th>
+                    <th class="align-right">费用（元）</th>
+                    <th>费用占比</th>
+                    <th class="align-right">环比</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="cell-main"><span class="cell-icon deep"><span class="ic" data-ic="sparkles"></span></span><div><div class="cell-title">DeepSeek-V3</div><div class="cell-sub mono">deepseek-v3</div></div></div></td>
+                    <td>DeepSeek</td>
+                    <td class="align-right"><span class="num">31,240</span></td>
+                    <td class="align-right"><span class="num">8,642,000</span></td>
+                    <td class="align-right"><span class="num">2,860,000</span></td>
+                    <td class="align-right"><span class="num strong">¥6,240.30</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill w-p-33-5"></span></span><span class="rate-val">33.5%</span></div></td>
+                    <td class="align-right"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>8.2%</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="sparkles"></span></span><div><div class="cell-title">GPT-4o</div><div class="cell-sub mono">gpt-4o</div></div></div></td>
+                    <td>OpenAI</td>
+                    <td class="align-right"><span class="num">14,860</span></td>
+                    <td class="align-right"><span class="num">2,980,000</span></td>
+                    <td class="align-right"><span class="num">1,420,000</span></td>
+                    <td class="align-right"><span class="num strong">¥4,980.60</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill w-p-26-7"></span></span><span class="rate-val">26.7%</span></div></td>
+                    <td class="align-right"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>3.1%</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cell-main"><span class="cell-icon amber"><span class="ic" data-ic="sparkles"></span></span><div><div class="cell-title">Claude Sonnet 4</div><div class="cell-sub mono">claude-sonnet-4</div></div></div></td>
+                    <td>Anthropic</td>
+                    <td class="align-right"><span class="num">8,120</span></td>
+                    <td class="align-right"><span class="num">1,640,000</span></td>
+                    <td class="align-right"><span class="num">620,000</span></td>
+                    <td class="align-right"><span class="num strong">¥2,860.40</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill mid w-p-15-3"></span></span><span class="rate-val">15.3%</span></div></td>
+                    <td class="align-right"><span class="delta down"><span class="ic" data-ic="arrow-up-right"></span>1.4%</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="cloud"></span></span><div><div class="cell-title">Qwen-Max</div><div class="cell-sub mono">qwen-max</div></div></div></td>
+                    <td>阿里云通义千问</td>
+                    <td class="align-right"><span class="num">9,640</span></td>
+                    <td class="align-right"><span class="num">1,880,000</span></td>
+                    <td class="align-right"><span class="num">740,000</span></td>
+                    <td class="align-right"><span class="num strong">¥2,240.80</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill mid w-p-12"></span></span><span class="rate-val">12.0%</span></div></td>
+                    <td class="align-right"><span class="delta down"><span class="ic" data-ic="arrow-up-right"></span>6.8%</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="sparkles"></span></span><div><div class="cell-title">GLM-4-Plus</div><div class="cell-sub mono">glm-4-plus</div></div></div></td>
+                    <td>智谱AI</td>
+                    <td class="align-right"><span class="num">5,320</span></td>
+                    <td class="align-right"><span class="num">920,000</span></td>
+                    <td class="align-right"><span class="num">410,000</span></td>
+                    <td class="align-right"><span class="num strong">¥1,120.20</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill mid w-p-6"></span></span><span class="rate-val">6.0%</span></div></td>
+                    <td class="align-right"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>2.6%</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="sparkles"></span></span><div><div class="cell-title">GPT-4o mini</div><div class="cell-sub mono">gpt-4o-mini</div></div></div></td>
+                    <td>OpenAI</td>
+                    <td class="align-right"><span class="num">6,280</span></td>
+                    <td class="align-right"><span class="num">860,000</span></td>
+                    <td class="align-right"><span class="num">390,000</span></td>
+                    <td class="align-right"><span class="num strong">¥680.40</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-3-6"></span></span><span class="rate-val">3.6%</span></div></td>
+                    <td class="align-right"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>12.4%</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cell-main"><span class="cell-icon teal"><span class="ic" data-ic="layers"></span></span><div><div class="cell-title">text-embedding-3-large</div><div class="cell-sub mono">text-embedding-3-large</div></div></div></td>
+                    <td>OpenAI</td>
+                    <td class="align-right"><span class="num">10,400</span></td>
+                    <td class="align-right"><span class="num">3,120,000</span></td>
+                    <td class="align-right"><span class="num faint">—</span></td>
+                    <td class="align-right"><span class="num strong">¥420.10</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-2-3"></span></span><span class="rate-val">2.3%</span></div></td>
+                    <td class="align-right"><span class="delta flat">0.4%</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="terminal"></span></span><div><div class="cell-title">Llama 3.1 70B</div><div class="cell-sub mono">llama-3.1-70b</div></div></div></td>
+                    <td>本地 Ollama</td>
+                    <td class="align-right"><span class="num">560</span></td>
+                    <td class="align-right"><span class="num">120,000</span></td>
+                    <td class="align-right"><span class="num">48,000</span></td>
+                    <td class="align-right"><span class="num strong">¥99.70</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-0-6"></span></span><span class="rate-val">0.6%</span></div></td>
+                    <td class="align-right"><span class="delta flat">—</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-foot">
+              <span>合计：86,420 次调用 · 费用 ¥18,642.50 · 费用按模型单价与 Token 用量估算</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn disabled" type="button" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </section>
+
+          <div class="analytics-grid">
+            <section class="card">
+              <div class="card-head with-border">
+                <div><h2 class="card-title"><span class="ic" data-ic="bot"></span>按 Agent 费用 Top 5</h2><p class="card-desc">本月累计费用（元）</p></div>
+                <a class="card-link" href="agents.html">全部 Agent<span class="ic" data-ic="chevron-right"></span></a>
+              </div>
+              <div class="card-body">
+                <div class="hbar-list">
+                  <div class="hbar-item"><span class="hbar-name">智能客服助手</span><div class="hbar-track"><div class="hbar-fill w-full"></div></div><span class="hbar-val">¥6,480</span></div>
+                  <div class="hbar-item"><span class="hbar-name">代码审查助手</span><div class="hbar-track"><div class="hbar-fill w-p-72"></div></div><span class="hbar-val">¥4,660</span></div>
+                  <div class="hbar-item"><span class="hbar-name">营销文案生成器</span><div class="hbar-track"><div class="hbar-fill w-p-48"></div></div><span class="hbar-val">¥3,120</span></div>
+                  <div class="hbar-item"><span class="hbar-name">合同审阅顾问</span><div class="hbar-track"><div class="hbar-fill teal w-p-31"></div></div><span class="hbar-val">¥2,010</span></div>
+                  <div class="hbar-item"><span class="hbar-name">数据分析助手</span><div class="hbar-track"><div class="hbar-fill teal w-p-20"></div></div><span class="hbar-val">¥1,280</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head with-border">
+                <div><h2 class="card-title"><span class="ic" data-ic="sparkles"></span>成本优化建议</h2><p class="card-desc">根据当前用量与单价自动生成</p></div>
+                <span class="tag tag-teal">预计节省 ¥1,860 / 月</span>
+              </div>
+              <div class="card-body">
+                <div class="alert-strip"><span class="ic" data-ic="info"></span><span class="grow"><b>营销文案生成器</b> 使用 GPT-4o 处理简单润色请求，可切换至 GPT-4o mini，约节省 ¥920 / 月。</span></div>
+                <div class="alert-strip mt-8"><span class="ic" data-ic="info"></span><span class="grow"><b>智能客服助手</b> 平均输出 486 tokens，压缩系统提示词与分段 Top K 可降低 12% Token 消耗。</span></div>
+                <div class="alert-strip mt-8"><span class="ic" data-ic="info"></span><span class="grow">为知识库检索结果开启缓存，重复问题命中缓存后可减少 Embedding 调用约 18%。</span></div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

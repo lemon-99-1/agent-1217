@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 版本管理</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="agent-versions" data-nav="agents" data-title="版本管理" data-crumbs="Agent 管理|agents.html;智能客服助手|agent-detail.html;版本管理">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="agent-detail.html">智能客服助手</a><span class="ic" data-ic="chevron-right"></span><span>版本管理</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="rotate"></span></span>版本管理</h1>
+              <p class="page-sub">每次发布都会生成不可变的配置快照，可查看历史版本配置并回滚到任意版本，历史记录不会被删除。</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="agent-detail.html"><span class="ic" data-ic="arrow-left"></span>返回详情</a>
+              <button class="btn btn-primary" type="button" data-modal-open="modal-publish" data-perm="agent:publish"><span class="ic" data-ic="rocket"></span>发布新版本</button>
+            </div>
+          </div>
+
+          <div class="versions-layout" data-version-scope>
+            <aside class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="list"></span>版本时间线</h2>
+                  <p class="card-desc">共 4 个版本 · 当前线上 v1.3</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="version-list">
+                  <button class="version-item" type="button" data-version-item data-v-version="v1.3" data-v-prompt="你是辰光科技的智能客服助手，负责解答售前咨询与售后问题。&#10;回答需准确、友好、简洁，优先参考知识库中的产品帮助中心内容。&#10;当用户需要查询订单状态时，请调用订单状态查询工具；必要时创建售后工单并引导用户转人工客服。&#10;输出格式：先给出结论，再补充必要说明；如有知识库引用，请在文末标记来源文档名称。" data-v-changelog="优化售后工单意图识别，补充退换货知识库分段" data-v-time="2026-12-16 14:20" data-v-author="林知远" data-v-model="DeepSeek-V3" data-v-temp="0.7" data-v-maxtokens="2048" data-v-changes="3">
+                    <div class="version-item-top"><span class="version-no">v1.3</span><span class="tag tag-teal">当前版本</span></div>
+                    <div class="version-changelog">优化售后工单意图识别，补充退换货知识库分段</div>
+                    <div class="version-meta"><span>林知远</span><span>2026-12-16 14:20</span></div>
+                  </button>
+                  <button class="version-item active" type="button" data-version-item data-v-version="v1.2" data-v-prompt="你是辰光科技的智能客服助手，负责解答售前咨询与售后问题。&#10;回答需准确、友好、简洁，优先参考知识库中的产品帮助中心内容。&#10;当用户需要查询订单状态时，请调用订单状态查询工具；查询失败时请致歉并引导用户稍后重试或转人工客服。&#10;输出格式：先给出结论，再补充必要说明；如有知识库引用，请在文末标记来源文档名称。" data-v-changelog="接入订单状态查询工具，调整失败兜底话术" data-v-time="2026-12-08 10:15" data-v-author="陈雨" data-v-model="DeepSeek-V3" data-v-temp="0.7" data-v-maxtokens="2048" data-v-changes="2">
+                    <div class="version-item-top"><span class="version-no">v1.2</span><span class="tag tag-outline">历史版本</span></div>
+                    <div class="version-changelog">接入订单状态查询工具，调整失败兜底话术</div>
+                    <div class="version-meta"><span>陈雨</span><span>2026-12-08 10:15</span></div>
+                  </button>
+                  <button class="version-item" type="button" data-version-item data-v-version="v1.1" data-v-prompt="你是辰光科技的智能客服助手，请友好、简洁地回答售前与售后问题。&#10;优先参考知识库内容，无法确认时请引导用户转人工客服；回答中请标注知识库来源。" data-v-changelog="调整系统提示词与欢迎语，增加引用溯源说明" data-v-time="2026-11-29 16:40" data-v-author="林知远" data-v-model="DeepSeek-V3" data-v-temp="0.8" data-v-maxtokens="2048" data-v-changes="1">
+                    <div class="version-item-top"><span class="version-no">v1.1</span><span class="tag tag-outline">历史版本</span></div>
+                    <div class="version-changelog">调整系统提示词与欢迎语，增加引用溯源说明</div>
+                    <div class="version-meta"><span>林知远</span><span>2026-11-29 16:40</span></div>
+                  </button>
+                  <button class="version-item" type="button" data-version-item data-v-version="v1.0" data-v-prompt="你是辰光科技的智能客服助手，请解答用户的售前与售后问题。" data-v-changelog="首次发布：智能客服助手基础配置" data-v-time="2026-11-18 09:30" data-v-author="林知远" data-v-model="DeepSeek-V3" data-v-temp="0.8" data-v-maxtokens="1536" data-v-changes="0">
+                    <div class="version-item-top"><span class="version-no">v1.0</span><span class="tag tag-outline">初始版本</span></div>
+                    <div class="version-changelog">首次发布：智能客服助手基础配置</div>
+                    <div class="version-meta"><span>林知远</span><span>2026-11-18 09:30</span></div>
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <section class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="file-text"></span>版本快照 <span class="tag tag-blue" id="ver-version">v1.2</span></h2>
+                  <p class="card-desc">快照内容为发布时的只读配置副本，用于审计与回滚</p>
+                </div>
+                <div class="row">
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="已复制当前版本配置快照" data-toast-type="success"><span class="ic" data-ic="copy"></span>复制配置</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-confirm="将把「智能客服助手」回滚到当前选中的版本（v1.2）。回滚会立即影响线上流量，且不会删除之后的版本记录。" data-confirm-title="回滚到历史版本" data-confirm-ok="确认回滚" data-confirm-done="已回滚至 v1.2，当前版本已恢复" data-perm="agent:rollback"><span class="ic" data-ic="rotate"></span>回滚到此版本</button>
+                </div>
+              </div>
+              <div class="card-body version-content">
+                <div class="alert-strip"><span class="ic" data-ic="info"></span><span class="grow">正在查看历史版本 <b id="ver-version-inline" data-ver="version">v1.2</b> 的只读快照，当前线上版本为 v1.3。回滚前请确认变更影响范围。</span></div>
+
+                <div class="snapshot-grid">
+                  <div class="snapshot-cell"><span>版本号</span><b id="ver-version-cell" data-ver="version">v1.2</b></div>
+                  <div class="snapshot-cell"><span>发布时间</span><b id="ver-time">2026-12-08 10:15</b></div>
+                  <div class="snapshot-cell"><span>发布人</span><b id="ver-author">陈雨</b></div>
+                  <div class="snapshot-cell"><span>变更说明</span><b id="ver-changelog">接入订单状态查询工具，调整失败兜底话术</b></div>
+                </div>
+
+                <div>
+                  <div class="section-label"><span class="ic" data-ic="cpu"></span>模型与推理参数</div>
+                  <div class="param-row">
+                    <span class="param-pill">基础模型 <b id="ver-model">DeepSeek-V3</b></span>
+                    <span class="param-pill">Temperature <b id="ver-temp">0.7</b></span>
+                    <span class="param-pill">Max Tokens <b id="ver-maxtokens">2048</b></span>
+                    <span class="param-pill">Top P <b>0.9</b></span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="section-label"><span class="ic" data-ic="file-text"></span>系统提示词快照</div>
+                  <div class="code-block light" id="ver-prompt">你是辰光科技的智能客服助手，负责解答售前咨询与售后问题。
+回答需准确、友好、简洁，优先参考知识库中的产品帮助中心内容。
+当用户需要查询订单状态时，请调用订单状态查询工具；查询失败时请致歉并引导用户稍后重试或转人工客服。
+输出格式：先给出结论，再补充必要说明；如有知识库引用，请在文末标记来源文档名称。</div>
+                </div>
+
+                <div class="snapshot-grid">
+                  <div class="snapshot-cell"><span>知识库</span><b>产品帮助中心 · 公司规章制度</b></div>
+                  <div class="snapshot-cell"><span>工具</span><b>订单状态查询 · 网络搜索</b></div>
+                  <div class="snapshot-cell"><span>RAG 参数</span><b>向量检索 · Top K 5 · 阈值 0.70</b></div>
+                  <div class="snapshot-cell"><span>相较上一版本</span><b id="ver-changes">2 项配置变更</b></div>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span class="dash-foot-note"><span class="ic" data-ic="shield"></span>回滚操作需要 <span class="code-inline">agent:rollback</span> 权限</span>
+                <a class="link-btn" href="agent-test.html">在测试环境验证此配置 <span class="ic ic-xs" data-ic="arrow-right"></span></a>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-publish" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="publish-title">发布新版本</div>
+          <p class="modal-desc">将把当前配置保存为 v1.4 快照，并立即对线上流量生效。</p>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="label" for="publish-changelog2">变更说明 <span class="opt">选填</span></label>
+          <textarea class="textarea" id="publish-changelog2" rows="3" placeholder="描述本次发布的主要变更"></textarea>
+        </div>
+        <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">发布后旧的当前版本将变为历史版本，可随时回滚。</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="已发布 v1.4，版本快照已生成" data-toast-type="success"><span class="ic" data-ic="rocket"></span>确认发布</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

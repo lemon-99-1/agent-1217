@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 订单状态查询</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="tool-detail" data-nav="tools" data-title="订单状态查询" data-crumbs="工具管理|tools.html;订单状态查询">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <section class="entity-hero">
+            <span class="entity-mark"><span class="ic" data-ic="link"></span></span>
+            <div class="entity-main">
+              <div class="entity-title">订单状态查询
+                <span class="tag teal"><span class="dot"></span>已启用</span>
+                <span class="tag">HTTP API</span>
+                <span class="tag slate">GET</span>
+              </div>
+              <p class="entity-sub">根据订单编号查询订单状态、物流信息与预计发货时间，供智能客服助手等 Agent 在对话中调用。</p>
+              <div class="entity-tags">
+                <span class="tag mono">query_order_status</span>
+                <span class="tag">最近更新 2026-12-17 15:20</span>
+                <span class="tag">负责人 林知远</span>
+              </div>
+            </div>
+            <div class="entity-actions">
+              <a class="btn btn-secondary btn-sm" href="tool-form.html?mode=edit" data-perm="tool:update"><span class="ic" data-ic="edit"></span>编辑</a>
+              <button class="btn btn-secondary btn-sm" type="button" data-toast="已禁用「订单状态查询」，Agent 将无法再调用" data-toast-type="info" data-perm="tool:update"><span class="ic" data-ic="pause"></span>禁用</button>
+              <button class="btn btn-primary btn-sm" type="button" data-toast="测试调用成功：耗时 238ms，HTTP 200" data-toast-type="success" data-perm="tool:test"><span class="ic" data-ic="flask"></span>测试调用</button>
+              <button class="icon-btn" type="button" title="删除工具" data-confirm="删除工具「订单状态查询」后，引用该工具的 Agent 配置将失效，相关调用会返回工具不存在。" data-confirm-title="删除工具" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除工具 订单状态查询" data-perm="tool:delete"><span class="ic" data-ic="trash"></span></button>
+            </div>
+          </section>
+
+          <div class="meta-strip mb-16">
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="zap"></span>近 7 天调用</div><div class="meta-value">18,420</div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="target"></span>成功率</div><div class="meta-value">99.2<small class="unit">%</small></div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="clock"></span>平均延迟</div><div class="meta-value">240<small class="unit">ms</small></div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="bot"></span>引用 Agent</div><div class="meta-value fs-16">2 个 · 智能客服助手 等</div></div>
+          </div>
+
+          <div data-tab-scope>
+            <div class="kb-tabs-bar">
+              <div class="tabs">
+                <button class="tab active" type="button" data-tab="test"><span class="ic" data-ic="flask"></span>测试调用</button>
+                <button class="tab" type="button" data-tab="config"><span class="ic" data-ic="sliders"></span>配置信息</button>
+                <button class="tab" type="button" data-tab="fc"><span class="ic" data-ic="code"></span>Function Calling 定义</button>
+              </div>
+              <span class="dash-foot-note"><span class="ic" data-ic="shield"></span>测试调用需要 <span class="code-inline">tool:test</span> 权限</span>
+            </div>
+
+            <!-- 测试调用 -->
+            <div class="tab-panel active" data-tab-panel="test">
+              <div class="split-even">
+                <section class="card play-card">
+                  <div class="play-head">
+                    <span class="play-title"><span class="ic" data-ic="terminal"></span>请求参数</span>
+                    <span class="status-badge blue">查询参数 JSON · GET</span>
+                  </div>
+                  <div class="play-body">
+                    <div class="alert-strip"><span class="ic" data-ic="link"></span><span class="grow"><span class="tag tag-sky h-20 mr-5">GET</span><span class="mono">https://api.chenguang.internal/v1/orders/{order_no}</span></span></div>
+                    <div class="field mt-16">
+                      <div class="row-between">
+                        <label class="label" for="tool-json-input">输入参数 <span class="req">*</span></label>
+                        <button class="link-btn" type="button" data-toast="JSON 格式校验通过" data-toast-type="success"><span class="ic ic-xs" data-ic="check"></span>格式化</button>
+                      </div>
+                      <textarea class="textarea mono json-area" id="tool-json-input" rows="8">{
+  "order_no": "CG202612170086"
+}</textarea>
+                      <div class="row-between"><span class="hint">参数需符合 Function Calling 定义中的 schema</span><span class="hint">1 个必填参数 · 已填写</span></div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="section-label"><span class="ic" data-ic="info"></span>调用说明</div>
+                    <div class="kv">
+                      <dt>超时设置</dt><dd>5000 ms</dd>
+                      <dt>失败重试</dt><dd>最多 1 次（仅网络错误重试）</dd>
+                      <dt>鉴权方式</dt><dd>Header · Bearer 密钥引用 <span class="code-inline">{{secret.ORDER_API_TOKEN}}</span></dd>
+                    </div>
+                  </div>
+                  <div class="play-foot">
+                    <span class="dash-foot-note"><span class="ic" data-ic="info"></span>测试调用会更新调用次数与成功率统计</span>
+                    <button class="btn btn-primary" type="button" data-toast="调用成功：HTTP 200，耗时 238ms" data-toast-type="success" data-perm="tool:test"><span class="ic" data-ic="send"></span>测试调用</button>
+                  </div>
+                </section>
+
+                <section class="card play-card">
+                  <div class="play-head">
+                    <span class="play-title"><span class="ic" data-ic="check-circle"></span>调用结果</span>
+                    <span class="row"><span class="test-success-badge"><span class="ic" data-ic="check"></span>调用成功 · 200</span><button class="action-btn" type="button" title="复制响应" data-copy='{"order_no":"CG202612170086","status":"packing","status_text":"仓库打包中","carrier":"顺丰速运","estimated_ship":"2026-12-18 18:00","trace_id":"tool_8f2a91"}'><span class="ic" data-ic="copy"></span></button></span>
+                  </div>
+                  <div class="play-body">
+                    <div class="result-metrics mb-10">
+                      <span>耗时 <b>238 ms</b></span>
+                      <span>调用时间 <b>09:40:12</b></span>
+                      <span>请求 ID <b>tool_8f2a91</b></span>
+                      <span>状态码 <b>200</b></span>
+                    </div>
+                    <pre class="response-box">{
+  <span class="k">"order_no"</span>: <span class="s">"CG202612170086"</span>,
+  <span class="k">"status"</span>: <span class="s">"packing"</span>,
+  <span class="k">"status_text"</span>: <span class="s">"仓库打包中"</span>,
+  <span class="k">"carrier"</span>: <span class="s">"顺丰速运"</span>,
+  <span class="k">"estimated_ship"</span>: <span class="s">"2026-12-18 18:00"</span>,
+  <span class="k">"items"</span>: [
+    { <span class="k">"sku"</span>: <span class="s">"CG-PRO-2026"</span>, <span class="k">"name"</span>: <span class="s">"辰光智能音箱 Pro"</span>, <span class="k">"qty"</span>: 1 }
+  ],
+  <span class="k">"trace_id"</span>: <span class="s">"tool_8f2a91"</span>
+}</pre>
+                    <div class="divider"></div>
+                    <div class="section-label"><span class="ic" data-ic="activity"></span>本次调用统计更新</div>
+                    <div class="grid grid-3">
+                      <div class="perf-stat"><span>近 7 天调用</span><b>18,421</b></div>
+                      <div class="perf-stat"><span>成功率</span><b>99.2%</b></div>
+                      <div class="perf-stat"><span>平均延迟</span><b>240 ms</b></div>
+                    </div>
+                    <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">响应中的 trace_id 可用于在对话日志中关联完整调用链路。</span></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <!-- 配置信息 -->
+            <div class="tab-panel" data-tab-panel="config">
+              <div class="split-main">
+                <section class="card">
+                  <div class="card-head with-border"><div><h2 class="card-title"><span class="ic" data-ic="sliders"></span>HTTP API 配置</h2><p class="card-desc">工具注册信息与请求配置（编辑时类型不可修改）</p></div><a class="card-link" href="tool-form.html?mode=edit" data-perm="tool:update">编辑<span class="ic" data-ic="chevron-right"></span></a></div>
+                  <div class="card-body">
+                    <dl class="kv">
+                      <dt>工具名称</dt><dd>订单状态查询</dd>
+                      <dt>Function 名称</dt><dd><span class="mono">query_order_status</span></dd>
+                      <dt>类型</dt><dd>HTTP API</dd>
+                      <dt>请求方法</dt><dd>GET</dd>
+                      <dt>请求地址</dt><dd><span class="mono">https://api.chenguang.internal/v1/orders/{order_no}</span></dd>
+                      <dt>超时时间</dt><dd>5000 ms</dd>
+                      <dt>失败重试</dt><dd>1 次（仅网络错误）</dd>
+                      <dt>请求头</dt><dd><span class="mono">Authorization: Bearer {{secret.ORDER_API_TOKEN}}</span> · <span class="mono">Content-Type: application/json</span></dd>
+                      <dt>创建人</dt><dd>林知远 · 2026-11-20 14:05</dd>
+                    </dl>
+                  </div>
+                </section>
+                <aside class="stack">
+                  <div class="alert-strip"><span class="ic" data-ic="shield"></span><span class="grow">密钥引用保存在平台密钥管理中，不会在配置中明文展示。</span></div>
+                  <section class="card"><div class="card-body"><div class="section-label"><span class="ic" data-ic="activity"></span>运行状态</div>
+                    <div class="health-item"><span>启用状态</span><span class="status-badge success"><span class="dot"></span>已启用</span></div>
+                    <div class="health-item"><span>最近调用</span><b>09:40:12 · 成功</b></div>
+                    <div class="health-item"><span>连续失败次数</span><b>0</b></div>
+                    <div class="health-item"><span>近 7 天调用</span><b>18,420</b></div>
+                  </div></section>
+                </aside>
+              </div>
+            </div>
+
+            <!-- Function Calling 定义 -->
+            <div class="tab-panel" data-tab-panel="fc">
+              <div class="split-main">
+                <section class="card">
+                  <div class="card-head with-border"><div><h2 class="card-title"><span class="ic" data-ic="code"></span>OpenAI Function Calling 定义</h2><p class="card-desc">由工具名称、描述与参数自动生成，Agent 配置工具时读取该定义</p></div><button class="btn btn-secondary btn-sm" type="button" data-copy="query_order_status" data-toast="已复制 Function Calling 定义" data-toast-type="success"><span class="ic" data-ic="copy"></span>复制定义</button></div>
+                  <div class="card-body">
+                    <pre class="code-block">{
+  "type": "function",
+  "function": {
+    "name": "query_order_status",
+    "description": "根据订单编号查询订单状态、物流信息与预计发货时间",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "order_no": {
+          "type": "string",
+          "description": "订单编号，例如 CG202612170086"
+        }
+      },
+      "required": ["order_no"]
+    }
+  }
+}</pre>
+                  </div>
+                </section>
+                <aside class="stack">
+                  <div class="alert-strip"><span class="ic" data-ic="info"></span><span class="grow">修改工具名称或参数后，定义会同步更新；已绑定的 Agent 在下一次请求时读取最新定义。</span></div>
+                </aside>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

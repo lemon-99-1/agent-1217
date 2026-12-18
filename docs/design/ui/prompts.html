@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - Prompt 管理</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="prompts" data-nav="prompts" data-title="Prompt 管理" data-crumbs="Prompt 管理">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="file-text"></span></span>Prompt 管理</h1>
+              <p class="page-sub">以工程化方式沉淀提示词模板，支持变量定义、实时预览、版本发布与一键回滚。</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="agents.html"><span class="ic" data-ic="bot"></span>查看使用方 Agent</a>
+              <a class="btn btn-primary" href="prompt-form.html" data-perm="prompt:create"><span class="ic" data-ic="plus"></span>新建 Prompt</a>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">Prompt 总数</span><span class="stat-icon"><span class="ic" data-ic="file-text"></span></span></div>
+              <div class="stat-value">24</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>+5</span>本月新增模板</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">已发布</span><span class="stat-icon"><span class="ic" data-ic="rocket"></span></span></div>
+              <div class="stat-value">18</div>
+              <div class="stat-meta"><span class="delta">75%</span>线上可用版本</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">草稿</span><span class="stat-icon"><span class="ic" data-ic="edit"></span></span></div>
+              <div class="stat-value">6</div>
+              <div class="stat-meta"><span class="delta flat">待发布</span>最近编辑于 12-17</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">近 7 天调用</span><span class="stat-icon"><span class="ic" data-ic="zap"></span></span></div>
+              <div class="stat-value">48.6k</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>11.2%</span>被 8 个 Agent 引用</div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索 Prompt 名称、标签或描述" data-filter="keyword" /></div>
+                  <select class="select select-sm" data-filter="category" aria-label="按分类筛选">
+                    <option value="">全部分类</option>
+                    <option value="customer">客服</option>
+                    <option value="dev">研发</option>
+                    <option value="marketing">营销</option>
+                    <option value="general">通用</option>
+                    <option value="legal">法务</option>
+                    <option value="efficiency">效率</option>
+                  </select>
+                  <select class="select select-sm" data-filter="status" aria-label="按状态筛选">
+                    <option value="">全部状态</option>
+                    <option value="published">已发布</option>
+                    <option value="draft">草稿</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">8</b> 条结果</span>
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="已按最近更新时间排序" data-toast-type="info"><span class="ic" data-ic="filter"></span>最近更新</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Prompt 模板</th>
+                    <th>分类</th>
+                    <th>标签</th>
+                    <th>当前版本</th>
+                    <th>状态</th>
+                    <th class="align-right">近 7 天调用</th>
+                    <th>最近更新</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-category="customer" data-f-status="published" data-search="智能客服助手 客服 多轮对话 订单查询">
+                    <td><div class="cell-main"><span class="cell-icon deep"><span class="ic" data-ic="message"></span></span><div><a class="cell-title" href="prompt-form.html?mode=edit" data-perm="prompt:update">智能客服助手</a><div class="cell-sub">面向电商售前售后的多轮对话提示词，含语气与兜底约束</div></div></div></td>
+                    <td><span class="tag tag-blue">客服</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">多轮对话</span><span class="tag tag-outline">订单查询</span></div></td>
+                    <td><span class="mono">v1.4</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已发布</span></td>
+                    <td class="align-right"><span class="num strong">18,420</span></td>
+                    <td class="nowrap faint">12-17 16:20</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="prompt-form.html?mode=edit" title="编辑 Prompt" data-perm="prompt:update"><span class="ic" data-ic="edit"></span></a>
+                      <a class="action-btn" href="prompt-versions.html" title="版本历史"><span class="ic" data-ic="rotate"></span></a>
+                      <button class="action-btn" type="button" title="发布新版本" data-modal-open="modal-prompt-publish" data-perm="prompt:publish"><span class="ic" data-ic="rocket"></span></button>
+                      <button class="action-btn amber" type="button" title="删除 Prompt" data-confirm="删除「智能客服助手」将同时移除其全部历史版本，且使用该模板的 Agent 需要重新选择 Prompt。" data-confirm-title="删除 Prompt" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除 Prompt 智能客服助手" data-perm="prompt:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-category="dev" data-f-status="published" data-search="代码审查专家 研发 代码质量 安全">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="code"></span></span><div><a class="cell-title" href="prompt-form.html?mode=edit" data-perm="prompt:update">代码审查专家</a><div class="cell-sub">按语言与安全规范审查代码，输出问题分级与修改建议</div></div></div></td>
+                    <td><span class="tag tag-sky">研发</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">代码质量</span><span class="tag tag-outline">安全</span></div></td>
+                    <td><span class="mono">v1.2</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已发布</span></td>
+                    <td class="align-right"><span class="num strong">9,860</span></td>
+                    <td class="nowrap faint">12-16 11:08</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="prompt-form.html?mode=edit" title="编辑 Prompt" data-perm="prompt:update"><span class="ic" data-ic="edit"></span></a>
+                      <a class="action-btn" href="prompt-versions.html" title="版本历史"><span class="ic" data-ic="rotate"></span></a>
+                      <button class="action-btn" type="button" title="发布新版本" data-modal-open="modal-prompt-publish" data-perm="prompt:publish"><span class="ic" data-ic="rocket"></span></button>
+                      <button class="action-btn amber" type="button" title="删除 Prompt" data-confirm="删除「代码审查专家」将同时移除其全部历史版本。" data-confirm-title="删除 Prompt" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除 Prompt 代码审查专家" data-perm="prompt:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-category="marketing" data-f-status="published" data-search="文案润色助手 营销 品牌 润色">
+                    <td><div class="cell-main"><span class="cell-icon amber"><span class="ic" data-ic="sparkles"></span></span><div><a class="cell-title" href="prompt-form.html?mode=edit" data-perm="prompt:update">文案润色助手</a><div class="cell-sub">在不改变原意的前提下优化表达，可控制字数与语气风格</div></div></div></td>
+                    <td><span class="tag tag-teal">营销</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">文案</span><span class="tag tag-outline">润色</span></div></td>
+                    <td><span class="mono">v1.1</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已发布</span></td>
+                    <td class="align-right"><span class="num strong">7,240</span></td>
+                    <td class="nowrap faint">12-15 09:42</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="prompt-form.html?mode=edit" title="编辑 Prompt" data-perm="prompt:update"><span class="ic" data-ic="edit"></span></a>
+                      <a class="action-btn" href="prompt-versions.html" title="版本历史"><span class="ic" data-ic="rotate"></span></a>
+                      <button class="action-btn" type="button" title="发布新版本" data-modal-open="modal-prompt-publish" data-perm="prompt:publish"><span class="ic" data-ic="rocket"></span></button>
+                      <button class="action-btn amber" type="button" title="删除 Prompt" data-confirm="删除「文案润色助手」将同时移除其全部历史版本。" data-confirm-title="删除 Prompt" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除 Prompt 文案润色助手" data-perm="prompt:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-category="general" data-f-status="published" data-search="多语言翻译 通用 翻译 多语言">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="globe"></span></span><div><a class="cell-title" href="prompt-form.html?mode=edit" data-perm="prompt:update">多语言翻译</a><div class="cell-sub">指定目标语言进行忠实翻译，保留专有名词与格式</div></div></div></td>
+                    <td><span class="tag tag-slate">通用</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">翻译</span><span class="tag tag-outline">多语言</span></div></td>
+                    <td><span class="mono">v1.0</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已发布</span></td>
+                    <td class="align-right"><span class="num strong">5,912</span></td>
+                    <td class="nowrap faint">12-12 14:30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="prompt-form.html?mode=edit" title="编辑 Prompt" data-perm="prompt:update"><span class="ic" data-ic="edit"></span></a>
+                      <a class="action-btn" href="prompt-versions.html" title="版本历史"><span class="ic" data-ic="rotate"></span></a>
+                      <button class="action-btn" type="button" title="发布新版本" data-modal-open="modal-prompt-publish" data-perm="prompt:publish"><span class="ic" data-ic="rocket"></span></button>
+                      <button class="action-btn amber" type="button" title="删除 Prompt" data-confirm="删除「多语言翻译」将同时移除其全部历史版本。" data-confirm-title="删除 Prompt" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除 Prompt 多语言翻译" data-perm="prompt:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-category="efficiency" data-f-status="published" data-search="会议纪要提炼 效率 会议 摘要 待办">
+                    <td><div class="cell-main"><span class="cell-icon teal"><span class="ic" data-ic="calendar"></span></span><div><a class="cell-title" href="prompt-form.html?mode=edit" data-perm="prompt:update">会议纪要提炼</a><div class="cell-sub">从会议转录文本中提炼议题、结论与待办事项</div></div></div></td>
+                    <td><span class="tag tag-outline">效率</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">会议</span><span class="tag tag-outline">摘要</span></div></td>
+                    <td><span class="mono">v1.3</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已发布</span></td>
+                    <td class="align-right"><span class="num strong">4,360</span></td>
+                    <td class="nowrap faint">12-11 17:05</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="prompt-form.html?mode=edit" title="编辑 Prompt" data-perm="prompt:update"><span class="ic" data-ic="edit"></span></a>
+                      <a class="action-btn" href="prompt-versions.html" title="版本历史"><span class="ic" data-ic="rotate"></span></a>
+                      <button class="action-btn" type="button" title="发布新版本" data-modal-open="modal-prompt-publish" data-perm="prompt:publish"><span class="ic" data-ic="rocket"></span></button>
+                      <button class="action-btn amber" type="button" title="删除 Prompt" data-confirm="删除「会议纪要提炼」将同时移除其全部历史版本。" data-confirm-title="删除 Prompt" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除 Prompt 会议纪要提炼" data-perm="prompt:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-category="dev" data-f-status="published" data-search="sql 生成助手 研发 数据库 查询">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="database"></span></span><div><a class="cell-title" href="prompt-form.html?mode=edit" data-perm="prompt:update">SQL 生成助手</a><div class="cell-sub">根据表结构与自然语言问题生成可读、安全的 SQL 查询</div></div></div></td>
+                    <td><span class="tag tag-sky">研发</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">数据库</span><span class="tag tag-outline">SQL</span></div></td>
+                    <td><span class="mono">v1.1</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已发布</span></td>
+                    <td class="align-right"><span class="num strong">3,460</span></td>
+                    <td class="nowrap faint">12-10 10:16</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="prompt-form.html?mode=edit" title="编辑 Prompt" data-perm="prompt:update"><span class="ic" data-ic="edit"></span></a>
+                      <a class="action-btn" href="prompt-versions.html" title="版本历史"><span class="ic" data-ic="rotate"></span></a>
+                      <button class="action-btn" type="button" title="发布新版本" data-modal-open="modal-prompt-publish" data-perm="prompt:publish"><span class="ic" data-ic="rocket"></span></button>
+                      <button class="action-btn amber" type="button" title="删除 Prompt" data-confirm="删除「SQL 生成助手」将同时移除其全部历史版本。" data-confirm-title="删除 Prompt" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除 Prompt SQL 生成助手" data-perm="prompt:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-category="legal" data-f-status="draft" data-search="合同条款审查 法务 风险识别 合规">
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="file-text"></span></span><div><a class="cell-title" href="prompt-form.html?mode=edit" data-perm="prompt:update">合同条款审查</a><div class="cell-sub">识别合同中的权责不对等、缺失条款与合规风险</div></div></div></td>
+                    <td><span class="tag tag-outline">法务</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">风险识别</span><span class="tag tag-outline">合规</span></div></td>
+                    <td><span class="mono">v0.9</span></td>
+                    <td><span class="status-badge sky"><span class="dot"></span>草稿</span></td>
+                    <td class="align-right"><span class="num strong">2,180</span></td>
+                    <td class="nowrap faint">12-17 14:52</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="prompt-form.html?mode=edit" title="编辑 Prompt" data-perm="prompt:update"><span class="ic" data-ic="edit"></span></a>
+                      <a class="action-btn" href="prompt-versions.html" title="版本历史"><span class="ic" data-ic="rotate"></span></a>
+                      <button class="action-btn" type="button" title="发布 Prompt" data-modal-open="modal-prompt-publish" data-perm="prompt:publish"><span class="ic" data-ic="rocket"></span></button>
+                      <button class="action-btn amber" type="button" title="删除 Prompt" data-confirm="删除「合同条款审查」将同时移除其全部历史版本。" data-confirm-title="删除 Prompt" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除 Prompt 合同条款审查" data-perm="prompt:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-category="marketing" data-f-status="draft" data-search="品牌故事编剧 营销 创作 品牌">
+                    <td><div class="cell-main"><span class="cell-icon amber"><span class="ic" data-ic="book"></span></span><div><a class="cell-title" href="prompt-form.html?mode=edit" data-perm="prompt:update">品牌故事编剧</a><div class="cell-sub">围绕品牌价值观与产品亮点生成叙事型营销内容</div></div></div></td>
+                    <td><span class="tag tag-teal">营销</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">创作</span><span class="tag tag-outline">品牌</span></div></td>
+                    <td><span class="mono">v0.4</span></td>
+                    <td><span class="status-badge sky"><span class="dot"></span>草稿</span></td>
+                    <td class="align-right"><span class="num faint">—</span></td>
+                    <td class="nowrap faint">12-17 11:24</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <a class="action-btn" href="prompt-form.html?mode=edit" title="编辑 Prompt" data-perm="prompt:update"><span class="ic" data-ic="edit"></span></a>
+                      <a class="action-btn" href="prompt-versions.html" title="版本历史"><span class="ic" data-ic="rotate"></span></a>
+                      <button class="action-btn" type="button" title="发布 Prompt" data-modal-open="modal-prompt-publish" data-perm="prompt:publish"><span class="ic" data-ic="rocket"></span></button>
+                      <button class="action-btn amber" type="button" title="删除 Prompt" data-confirm="删除「品牌故事编剧」将同时移除其全部历史版本。" data-confirm-title="删除 Prompt" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除 Prompt 品牌故事编剧" data-perm="prompt:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 <b class="c-text">24</b> 个 Prompt · 当前展示 8 条 · 发布版本时请填写变更说明</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn" type="button" data-page-no="2">2</button>
+                <button class="page-btn" type="button" data-page-no="2" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-prompt-publish" role="dialog" aria-modal="true" aria-labelledby="pp-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div><div class="modal-title" id="pp-title">发布 Prompt 新版本</div><p class="modal-desc">发布后将生成新的版本快照并更新当前版本号，历史版本保留并支持回滚。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="label" for="pp-changelog">变更说明 <span class="opt">选填</span></label>
+          <textarea class="textarea" id="pp-changelog" rows="3" placeholder="例如：补充订单查询场景与兜底话术"></textarea>
+        </div>
+        <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">发布仅保存正文内容快照，变量定义以主表当前配置为准。</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="新版本已发布，快照已生成" data-toast-type="success"><span class="ic" data-ic="rocket"></span>确认发布</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

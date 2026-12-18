@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 产品帮助中心</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="knowledge-detail" data-nav="knowledge" data-title="产品帮助中心" data-crumbs="知识库|knowledge.html;产品帮助中心">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="knowledge.html">知识库</a><span class="ic" data-ic="chevron-right"></span><span>产品帮助中心</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="book"></span></span>产品帮助中心</h1>
+              <p class="page-sub">产品使用手册、常见问题与功能发布说明，为智能客服助手与知识库问答员提供知识增强。</p>
+              <div class="page-head-meta">
+                <span class="status-badge success"><span class="dot"></span>就绪</span>
+                <span class="tag tag-blue">48 个文档</span>
+                <span class="tag tag-sky">1,286 个分段</span>
+                <span class="tag tag-outline mono">text-embedding-3-large</span>
+                <span class="welcome-date"><span class="ic" data-ic="clock"></span>更新于 12-18 09:10</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="knowledge-test.html" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span>检索测试</a>
+              <button class="btn btn-secondary" type="button" data-toast="配置已保存，新文档将按新策略分段" data-toast-type="success" data-perm="knowledge:update"><span class="ic" data-ic="edit"></span>编辑配置</button>
+              <button class="btn btn-primary" type="button" data-toast="已打开文件选择器（原型演示），支持 PDF / Word / Markdown / TXT" data-toast-type="info" data-perm="knowledge:upload"><span class="ic" data-ic="upload"></span>上传文档</button>
+            </div>
+          </div>
+
+          <div data-tab-scope>
+            <div class="kb-tabs-bar">
+              <div class="tabs">
+                <button class="tab active" type="button" data-tab="docs"><span class="ic" data-ic="file-text"></span>文档管理</button>
+                <button class="tab" type="button" data-tab="overview"><span class="ic" data-ic="activity"></span>概览</button>
+                <button class="tab" type="button" data-tab="config"><span class="ic" data-ic="sliders"></span>配置</button>
+              </div>
+              <div class="row">
+                <a class="btn btn-secondary btn-sm" href="knowledge-segments.html"><span class="ic" data-ic="layers"></span>分段管理</a>
+                <button class="btn btn-secondary btn-sm" type="button" data-toast="知识库状态与计数已刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新</button>
+              </div>
+            </div>
+
+            <!-- 文档管理 -->
+            <div class="tab-panel active" data-tab-panel="docs">
+              <div class="kb-layout" data-filter-root>
+                <section class="card table-card">
+                  <div class="card-body pb-12">
+                    <div class="doc-summary-grid">
+                      <div class="doc-summary teal"><span class="ic" data-ic="check-circle"></span><div><b>43</b><span>已完成解析</span></div></div>
+                      <div class="doc-summary"><span class="ic" data-ic="refresh"></span><div><b>4</b><span>处理中 / 待处理</span></div></div>
+                      <div class="doc-summary amber"><span class="ic" data-ic="alert"></span><div><b>1</b><span>解析失败</span></div></div>
+                    </div>
+                    <div class="upload-zone">
+                      <span class="ic" data-ic="upload"></span>
+                      <b>拖拽文档到此处，或点击按钮上传</b>
+                      <span>支持 PDF、Word、TXT、Markdown、HTML、CSV、Excel，单文件不超过 20MB</span>
+                      <button class="btn btn-secondary btn-sm" type="button" data-toast="已选择文件，开始上传并异步解析" data-toast-type="success" data-perm="knowledge:upload"><span class="ic" data-ic="plus"></span>选择文件</button>
+                    </div>
+                    <div class="row-between">
+                      <div class="row">
+                        <div class="search-box w-220"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索文档名称" data-filter="keyword" /></div>
+                        <select class="select select-sm" data-filter="status" aria-label="按文档状态筛选">
+                          <option value="">全部状态</option>
+                          <option value="completed">已完成</option>
+                          <option value="processing">处理中</option>
+                          <option value="pending">待处理</option>
+                          <option value="failed">失败</option>
+                        </select>
+                      </div>
+                      <span class="faint fs-12">共 <b data-result-count class="c-text">8</b> 条</span>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="table table-compact">
+                      <thead><tr><th>文档</th><th>状态</th><th class="align-right">分段数</th><th class="align-right">字数</th><th>处理时间</th><th class="actions-col">操作</th></tr></thead>
+                      <tbody>
+                        <tr data-filter-row data-f-status="completed" data-search="产品使用手册 v3.2.pdf pdf">
+                          <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="file-text"></span></span><div><div class="cell-title">产品使用手册 v3.2.pdf</div><div class="cell-sub">PDF · 4.2 MB · 林知远 上传</div></div></div></td>
+                          <td><span class="status-badge success"><span class="dot"></span>已完成</span></td>
+                          <td class="align-right"><span class="num strong">24</span></td>
+                          <td class="align-right"><span class="num">12,860</span></td>
+                          <td class="nowrap faint">12-18 09:10</td>
+                          <td class="actions-col"><div class="row-actions">
+                            <a class="action-btn" href="knowledge-segments.html" title="查看分段"><span class="ic" data-ic="eye"></span></a>
+                            <button class="action-btn amber" type="button" title="删除文档" data-confirm="删除文档「产品使用手册 v3.2.pdf」将同时删除其下 24 个分段，且不可恢复。" data-confirm-title="删除文档" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除文档及 24 个分段" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                          </div></td>
+                        </tr>
+                        <tr data-filter-row data-f-status="completed" data-search="常见问题 faq.md markdown">
+                          <td><div class="cell-main"><span class="cell-icon teal"><span class="ic" data-ic="message"></span></span><div><div class="cell-title">常见问题 FAQ.md</div><div class="cell-sub">Markdown · 186 KB · 陈雨 上传</div></div></div></td>
+                          <td><span class="status-badge success"><span class="dot"></span>已完成</span></td>
+                          <td class="align-right"><span class="num strong">18</span></td>
+                          <td class="align-right"><span class="num">6,420</span></td>
+                          <td class="nowrap faint">12-17 16:42</td>
+                          <td class="actions-col"><div class="row-actions">
+                            <a class="action-btn" href="knowledge-segments.html" title="查看分段"><span class="ic" data-ic="eye"></span></a>
+                            <button class="action-btn amber" type="button" title="删除文档" data-confirm="删除文档「常见问题 FAQ.md」将同时删除其下 18 个分段。" data-confirm-title="删除文档" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除文档及 18 个分段" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                          </div></td>
+                        </tr>
+                        <tr data-filter-row data-f-status="processing" data-search="接口接入指南.docx word">
+                          <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="file-text"></span></span><div><div class="cell-title">接口接入指南.docx</div><div class="cell-sub">DOCX · 1.8 MB · 陈雨 上传</div></div></div></td>
+                          <td><span class="status-badge blue"><span class="dot"></span>处理中</span></td>
+                          <td class="align-right"><span class="num faint">—</span></td>
+                          <td class="align-right"><span class="num faint">—</span></td>
+                          <td class="nowrap faint">12-18 09:26</td>
+                          <td class="actions-col"><div class="row-actions">
+                            <button class="action-btn" type="button" title="查看分段（处理中）" data-toast="文档仍在处理中，请稍后刷新" data-toast-type="info"><span class="ic" data-ic="eye"></span></button>
+                            <button class="action-btn amber" type="button" title="删除文档" data-confirm="删除文档「接口接入指南.docx」将取消当前解析任务。" data-confirm-title="删除文档" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除文档并取消解析任务" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                          </div></td>
+                        </tr>
+                        <tr data-filter-row data-f-status="completed" data-search="定价与套餐说明.pdf pricing">
+                          <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="file-text"></span></span><div><div class="cell-title">定价与套餐说明.pdf</div><div class="cell-sub">PDF · 2.1 MB · 林知远 上传</div></div></div></td>
+                          <td><span class="status-badge success"><span class="dot"></span>已完成</span></td>
+                          <td class="align-right"><span class="num strong">16</span></td>
+                          <td class="align-right"><span class="num">8,240</span></td>
+                          <td class="nowrap faint">12-16 14:18</td>
+                          <td class="actions-col"><div class="row-actions">
+                            <a class="action-btn" href="knowledge-segments.html" title="查看分段"><span class="ic" data-ic="eye"></span></a>
+                            <button class="action-btn amber" type="button" title="删除文档" data-confirm="删除文档「定价与套餐说明.pdf」将同时删除其下 16 个分段。" data-confirm-title="删除文档" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除文档及 16 个分段" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                          </div></td>
+                        </tr>
+                        <tr data-filter-row data-f-status="failed" data-search="故障排查手册.txt 失败 error">
+                          <td><div class="cell-main"><span class="cell-icon amber"><span class="ic" data-ic="alert"></span></span><div><div class="cell-title">故障排查手册.txt</div><div class="cell-sub">TXT · 640 KB · 错误：文档编码解析失败</div></div></div></td>
+                          <td><span class="status-badge amber"><span class="dot"></span>失败</span></td>
+                          <td class="align-right"><span class="num faint">0</span></td>
+                          <td class="align-right"><span class="num">4,120</span></td>
+                          <td class="nowrap faint">12-16 10:52</td>
+                          <td class="actions-col"><div class="row-actions">
+                            <button class="action-btn" type="button" title="重试解析" data-toast="已重新提交解析任务，状态重置为待处理" data-toast-type="success" data-perm="knowledge:update"><span class="ic" data-ic="rotate"></span></button>
+                            <button class="action-btn amber" type="button" title="删除文档" data-confirm="删除文档「故障排查手册.txt」后将同时清理其失败记录。" data-confirm-title="删除文档" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除文档 故障排查手册.txt" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                          </div></td>
+                        </tr>
+                        <tr data-filter-row data-f-status="completed" data-search="新功能发布说明.md release">
+                          <td><div class="cell-main"><span class="cell-icon teal"><span class="ic" data-ic="file-text"></span></span><div><div class="cell-title">新功能发布说明.md</div><div class="cell-sub">Markdown · 92 KB · 林知远 上传</div></div></div></td>
+                          <td><span class="status-badge success"><span class="dot"></span>已完成</span></td>
+                          <td class="align-right"><span class="num strong">9</span></td>
+                          <td class="align-right"><span class="num">3,860</span></td>
+                          <td class="nowrap faint">12-15 09:34</td>
+                          <td class="actions-col"><div class="row-actions">
+                            <a class="action-btn" href="knowledge-segments.html" title="查看分段"><span class="ic" data-ic="eye"></span></a>
+                            <button class="action-btn amber" type="button" title="删除文档" data-confirm="删除文档「新功能发布说明.md」将同时删除其下 9 个分段。" data-confirm-title="删除文档" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除文档及 9 个分段" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                          </div></td>
+                        </tr>
+                        <tr data-filter-row data-f-status="completed" data-search="隐私政策.html html">
+                          <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="shield"></span></span><div><div class="cell-title">隐私政策.html</div><div class="cell-sub">HTML · 128 KB · 陈雨 上传</div></div></div></td>
+                          <td><span class="status-badge success"><span class="dot"></span>已完成</span></td>
+                          <td class="align-right"><span class="num strong">12</span></td>
+                          <td class="align-right"><span class="num">5,640</span></td>
+                          <td class="nowrap faint">12-14 11:20</td>
+                          <td class="actions-col"><div class="row-actions">
+                            <a class="action-btn" href="knowledge-segments.html" title="查看分段"><span class="ic" data-ic="eye"></span></a>
+                            <button class="action-btn amber" type="button" title="删除文档" data-confirm="删除文档「隐私政策.html」将同时删除其下 12 个分段。" data-confirm-title="删除文档" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除文档及 12 个分段" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                          </div></td>
+                        </tr>
+                        <tr data-filter-row data-f-status="pending" data-search="服务等级协议.pdf sla pending">
+                          <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="clock"></span></span><div><div class="cell-title">服务等级协议.pdf</div><div class="cell-sub">PDF · 3.4 MB · 林知远 上传</div></div></div></td>
+                          <td><span class="status-badge slate"><span class="dot"></span>待处理</span></td>
+                          <td class="align-right"><span class="num faint">—</span></td>
+                          <td class="align-right"><span class="num faint">—</span></td>
+                          <td class="nowrap faint">12-18 09:28</td>
+                          <td class="actions-col"><div class="row-actions">
+                            <button class="action-btn" type="button" title="查看分段（待处理）" data-toast="文档等待解析，通常 1 分钟内开始处理" data-toast-type="info"><span class="ic" data-ic="eye"></span></button>
+                            <button class="action-btn amber" type="button" title="删除文档" data-confirm="删除文档「服务等级协议.pdf」将同时取消待处理任务。" data-confirm-title="删除文档" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除文档 服务等级协议.pdf" data-perm="knowledge:delete"><span class="ic" data-ic="trash"></span></button>
+                          </div></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="table-foot">
+                    <span>当前展示 8 / 48 个文档 · 支持按状态筛选</span>
+                    <div class="pagination">
+                      <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                      <button class="page-btn active" type="button" data-page-no="1">1</button>
+                      <button class="page-btn" type="button" data-page-no="2">2</button>
+                      <button class="page-btn" type="button" data-page-no="3">3</button>
+                      <button class="page-btn" type="button" data-page-no="2" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+                    </div>
+                  </div>
+                </section>
+
+                <aside class="stack">
+                  <section class="card">
+                    <div class="card-head with-border">
+                      <div><h2 class="card-title"><span class="ic" data-ic="target"></span>知识库健康度</h2><p class="card-desc">近 7 天检索与索引指标</p></div>
+                    </div>
+                    <div class="card-body">
+                      <div class="row-between mb-4"><span class="muted fs-12">索引覆盖率</span><b class="num">96%</b></div>
+                      <div class="progress"><span class="w-p-96"></span></div>
+                      <div class="row-between m-11-0-4"><span class="muted fs-12">检索命中率</span><b class="num">78%</b></div>
+                      <div class="progress teal"><span class="w-p-78"></span></div>
+                      <div class="row-between m-11-0-4"><span class="muted fs-12">分段利用率</span><b class="num">64%</b></div>
+                      <div class="progress"><span class="w-p-64"></span></div>
+                      <div class="divider"></div>
+                      <div class="health-item"><span><span class="ic" data-ic="layers"></span>分段策略</span><b>固定 500 / 50</b></div>
+                      <div class="health-item"><span><span class="ic" data-ic="search"></span>检索策略</span><b>混合 · Top K 5</b></div>
+                      <div class="health-item"><span><span class="ic" data-ic="target"></span>相似度阈值</span><b>0.70</b></div>
+                      <div class="health-item"><span><span class="ic" data-ic="clock"></span>平均检索响应</span><b>124 ms</b></div>
+                    </div>
+                  </section>
+
+                  <section class="card">
+                    <div class="card-head with-border">
+                      <div><h2 class="card-title"><span class="ic" data-ic="activity"></span>最近索引任务</h2><p class="card-desc">异步解析与向量化记录</p></div>
+                    </div>
+                    <div class="card-body">
+                      <div class="timeline">
+                        <div class="timeline-item current"><div class="timeline-title">接口接入指南.docx <span class="status-badge blue h-20 fs-10-5">处理中</span></div><div class="timeline-meta">09:26 开始 · 已解析 12 / 22 页</div></div>
+                        <div class="timeline-item"><div class="timeline-title">产品使用手册 v3.2.pdf <span class="tag tag-teal">已完成</span></div><div class="timeline-meta">09:10 完成 · 生成 24 个分段</div></div>
+                        <div class="timeline-item"><div class="timeline-title">故障排查手册.txt <span class="tag tag-amber">失败</span></div><div class="timeline-meta">12-16 10:52 · 文档编码解析失败</div></div>
+                      </div>
+                    </div>
+                    <div class="card-foot"><span class="dash-foot-note"><span class="ic" data-ic="info"></span>失败文档可在文档列表中重试</span><a class="link-btn" href="knowledge-segments.html">查看分段</a></div>
+                  </section>
+                </aside>
+              </div>
+            </div>
+
+            <!-- 概览 -->
+            <div class="tab-panel" data-tab-panel="overview">
+              <div class="kb-overview-grid">
+                <section class="card">
+                  <div class="card-head with-border"><div><h2 class="card-title"><span class="ic" data-ic="info"></span>知识库信息</h2><p class="card-desc">创建与最近更新记录</p></div></div>
+                  <div class="card-body">
+                    <dl class="kv">
+                      <dt>知识库名称</dt><dd>产品帮助中心</dd>
+                      <dt>描述</dt><dd>产品使用手册、常见问题与功能发布说明，为智能客服助手与知识库问答员提供知识增强。</dd>
+                      <dt>创建人</dt><dd>林知远 · 2026-10-21 10:30</dd>
+                      <dt>Embedding 模型</dt><dd><span class="mono">text-embedding-3-large</span> · 1536 维</dd>
+                      <dt>分段方式</dt><dd>固定长度 · 500 tokens · 重叠 50 tokens</dd>
+                      <dt>检索策略</dt><dd>混合检索（向量 + 全文）· Top K 5 · 阈值 0.70 · 重排已开启</dd>
+                      <dt>挂载 Agent</dt><dd><a class="link-btn" href="agent-detail.html">智能客服助手</a>、<a class="link-btn" href="agents.html">知识库问答员</a></dd>
+                    </dl>
+                  </div>
+                </section>
+                <div class="stack">
+                  <section class="card">
+                    <div class="card-head"><div><h2 class="card-title"><span class="ic" data-ic="layers"></span>文档类型分布</h2></div></div>
+                    <div class="card-body">
+                      <div class="hbar-list">
+                        <div class="hbar-item"><span class="hbar-name">PDF 文档</span><div class="hbar-track"><div class="hbar-fill w-p-46"></div></div><span class="hbar-val">22 个</span></div>
+                        <div class="hbar-item"><span class="hbar-name">Markdown</span><div class="hbar-track"><div class="hbar-fill w-p-29"></div></div><span class="hbar-val">14 个</span></div>
+                        <div class="hbar-item"><span class="hbar-name">Word 文档</span><div class="hbar-track"><div class="hbar-fill teal w-p-17"></div></div><span class="hbar-val">8 个</span></div>
+                        <div class="hbar-item"><span class="hbar-name">HTML / 其他</span><div class="hbar-track"><div class="hbar-fill w-p-8"></div></div><span class="hbar-val">4 个</span></div>
+                      </div>
+                    </div>
+                  </section>
+                  <section class="card">
+                    <div class="card-body">
+                      <div class="alert-strip"><span class="ic" data-ic="info"></span><span class="grow">「技术知识库」索引任务正在运行，可在知识库列表查看进度。</span></div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+
+            <!-- 配置 -->
+            <div class="tab-panel" data-tab-panel="config">
+              <div class="split-main">
+                <section class="card form-card">
+                  <div class="card-head with-border px-0 mb-14">
+                    <div><h2 class="card-title"><span class="ic" data-ic="sliders"></span>分段与检索配置</h2><p class="card-desc">修改后新文档按新策略处理，已有文档需重建索引后生效</p></div>
+                  </div>
+                  <div class="kb-config-grid">
+                    <div class="field"><label class="label" for="cfg-method">分段方式</label><select class="select" id="cfg-method"><option>固定长度（fixed）</option><option>按句子（sentence）</option><option>按段落（paragraph）</option></select></div>
+                    <div class="field"><label class="label" for="cfg-embedding">Embedding 模型</label><select class="select" id="cfg-embedding"><option>text-embedding-3-large</option><option>text-embedding-3-small</option><option>bge-large-zh-v1.5</option></select></div>
+                    <div class="field"><label class="label" for="cfg-size">分段大小（tokens）</label><input class="input" id="cfg-size" type="number" value="500" /></div>
+                    <div class="field"><label class="label" for="cfg-overlap">分段重叠（tokens）</label><input class="input" id="cfg-overlap" type="number" value="50" /></div>
+                    <div class="field"><label class="label" for="cfg-strategy">检索方式</label><select class="select" id="cfg-strategy"><option>混合检索（hybrid）</option><option>向量检索（vector）</option><option>全文检索（fulltext）</option></select></div>
+                    <div class="field"><label class="label" for="cfg-topk">Top K</label><input class="input" id="cfg-topk" type="number" value="5" min="1" max="20" /></div>
+                    <div class="field"><label class="label" for="cfg-threshold">相似度阈值</label><input class="input" id="cfg-threshold" type="number" step="0.05" value="0.70" min="0" max="1" /></div>
+                    <div class="field"><label class="label">结果重排</label><div class="row h-38"><label class="switch"><input type="checkbox" checked /><span class="track"></span></label><span class="hint">已开启</span></div></div>
+                  </div>
+                  <div class="form-actions">
+                    <span class="hint">保存配置需要 <span class="code-inline">knowledge:update</span> 权限</span>
+                    <div class="form-actions-right">
+                      <button class="btn btn-secondary" type="button">恢复默认</button>
+                      <button class="btn btn-primary" type="button" data-toast="知识库配置已保存" data-toast-type="success" data-perm="knowledge:update"><span class="ic" data-ic="check"></span>保存配置</button>
+                    </div>
+                  </div>
+                </section>
+                <aside class="stack">
+                  <div class="alert-strip"><span class="ic" data-ic="info"></span><span class="grow">修改 Embedding 模型或分段大小会改变向量空间，需要重新为全部文档建立索引。</span></div>
+                  <section class="card">
+                    <div class="card-body">
+                      <div class="section-label"><span class="ic" data-ic="shield"></span>当前生效配置</div>
+                      <div class="health-item"><span>分段策略</span><b>fixed · 500 / 50</b></div>
+                      <div class="health-item"><span>检索策略</span><b>hybrid · Top K 5</b></div>
+                      <div class="health-item"><span>相似度阈值</span><b>0.70</b></div>
+                      <div class="health-item"><span>Embedding</span><b>text-embedding-3-large</b></div>
+                    </div>
+                  </section>
+                </aside>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

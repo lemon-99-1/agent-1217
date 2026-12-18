@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 供应商管理</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="providers" data-nav="models" data-title="供应商管理" data-crumbs="模型管理;供应商管理">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="models.html" data-perm="model:list">模型管理</a><span class="ic" data-ic="chevron-right"></span><span>供应商管理</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="globe"></span></span>供应商管理</h1>
+              <p class="page-sub">维护模型供应商的端点地址、API 密钥与连接状态。删除供应商将级联删除其下所有模型。</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="models.html" data-perm="model:list"><span class="ic" data-ic="cpu"></span>返回模型管理</a>
+              <button class="btn btn-primary" type="button" data-modal-open="modal-provider" data-perm="provider:create"><span class="ic" data-ic="plus"></span>新建供应商</button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">供应商总数</span><span class="stat-icon"><span class="ic" data-ic="globe"></span></span></div>
+              <div class="stat-value">7</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>+1</span>本季度新增</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">已连接</span><span class="stat-icon"><span class="ic" data-ic="check-circle"></span></span></div>
+              <div class="stat-value">5</div>
+              <div class="stat-meta"><span class="delta">连接正常</span>最近检测 09:30</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">未连接</span><span class="stat-icon"><span class="ic" data-ic="link"></span></span></div>
+              <div class="stat-value">1</div>
+              <div class="stat-meta"><span class="delta flat">Azure OpenAI</span>待配置密钥</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">连接异常</span><span class="stat-icon"><span class="ic" data-ic="alert"></span></span></div>
+              <div class="stat-value">1</div>
+              <div class="stat-meta"><span class="delta down">本地 Ollama</span>服务未启动</div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索供应商名称或端点" data-filter="keyword" /></div>
+                  <select class="select select-sm" data-filter="status" aria-label="按连接状态筛选">
+                    <option value="">全部状态</option>
+                    <option value="connected">已连接</option>
+                    <option value="disconnected">未连接</option>
+                    <option value="error">连接异常</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">7</b> 条结果</span>
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="已对 7 个供应商发起连接检测，预计 20 秒完成" data-toast-type="info"><span class="ic" data-ic="activity"></span>全部检测</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>供应商</th>
+                    <th>类型</th>
+                    <th>状态</th>
+                    <th>端点地址</th>
+                    <th class="align-right">模型数</th>
+                    <th>最近检测</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-status="connected" data-search="openai api.openai.com/v1">
+                    <td><div class="cell-main"><span class="cell-icon deep"><span class="ic" data-ic="sparkles"></span></span><div><div class="cell-title">OpenAI</div><div class="cell-sub">GPT-4o / GPT-4o mini / Embedding 系列</div></div></div></td>
+                    <td><span class="tag tag-blue mono">openai</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已连接</span></td>
+                    <td><span class="mono faint">https://api.openai.com/v1</span></td>
+                    <td class="align-right"><span class="num strong">4</span></td>
+                    <td class="nowrap faint">12-18 09:30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="测试连接" data-toast="OpenAI 连接正常，延迟 420ms" data-toast-type="success" data-perm="provider:test"><span class="ic" data-ic="flask"></span></button>
+                      <button class="action-btn" type="button" title="编辑供应商" data-modal-open="modal-provider" data-perm="provider:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除供应商" data-confirm="删除供应商「OpenAI」将级联删除其下 4 个模型，关联 Agent 将解除模型绑定。该操作不可恢复。" data-confirm-title="删除供应商" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除供应商 OpenAI 及其 4 个模型" data-perm="provider:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="connected" data-search="anthropic api.anthropic.com">
+                    <td><div class="cell-main"><span class="cell-icon amber"><span class="ic" data-ic="sparkles"></span></span><div><div class="cell-title">Anthropic</div><div class="cell-sub">Claude Sonnet 4 / Claude Haiku 3.5</div></div></div></td>
+                    <td><span class="tag tag-sky mono">anthropic</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已连接</span></td>
+                    <td><span class="mono faint">https://api.anthropic.com</span></td>
+                    <td class="align-right"><span class="num strong">2</span></td>
+                    <td class="nowrap faint">12-18 09:30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="测试连接" data-toast="Anthropic 连接正常，延迟 510ms" data-toast-type="success" data-perm="provider:test"><span class="ic" data-ic="flask"></span></button>
+                      <button class="action-btn" type="button" title="编辑供应商" data-modal-open="modal-provider" data-perm="provider:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除供应商" data-confirm="删除供应商「Anthropic」将级联删除其下 2 个模型，关联 Agent 将解除模型绑定。该操作不可恢复。" data-confirm-title="删除供应商" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除供应商 Anthropic 及其 2 个模型" data-perm="provider:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="connected" data-search="阿里云通义千问 dashscope.aliyuncs.com qwen">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="cloud"></span></span><div><div class="cell-title">阿里云通义千问</div><div class="cell-sub">Qwen-Max / Qwen-Plus / Embedding</div></div></div></td>
+                    <td><span class="tag tag-blue mono">aliyun</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已连接</span></td>
+                    <td><span class="mono faint">https://dashscope.aliyuncs.com/compatible-mode/v1</span></td>
+                    <td class="align-right"><span class="num strong">2</span></td>
+                    <td class="nowrap faint">12-18 09:30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="测试连接" data-toast="阿里云通义千问连接正常，延迟 380ms" data-toast-type="success" data-perm="provider:test"><span class="ic" data-ic="flask"></span></button>
+                      <button class="action-btn" type="button" title="编辑供应商" data-modal-open="modal-provider" data-perm="provider:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除供应商" data-confirm="删除供应商「阿里云通义千问」将级联删除其下 2 个模型，关联 Agent 将解除模型绑定。该操作不可恢复。" data-confirm-title="删除供应商" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除供应商 阿里云通义千问 及其 2 个模型" data-perm="provider:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="connected" data-search="智谱ai open.bigmodel.cn glm">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="sparkles"></span></span><div><div class="cell-title">智谱AI</div><div class="cell-sub">GLM-4-Plus / GLM-4-Flash</div></div></div></td>
+                    <td><span class="tag tag-slate mono">custom</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已连接</span></td>
+                    <td><span class="mono faint">https://open.bigmodel.cn/api/paas/v4</span></td>
+                    <td class="align-right"><span class="num strong">1</span></td>
+                    <td class="nowrap faint">12-18 09:30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="测试连接" data-toast="智谱AI 连接正常，延迟 460ms" data-toast-type="success" data-perm="provider:test"><span class="ic" data-ic="flask"></span></button>
+                      <button class="action-btn" type="button" title="编辑供应商" data-modal-open="modal-provider" data-perm="provider:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除供应商" data-confirm="删除供应商「智谱AI」将级联删除其下 1 个模型，关联 Agent 将解除模型绑定。该操作不可恢复。" data-confirm-title="删除供应商" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除供应商 智谱AI 及其 1 个模型" data-perm="provider:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="connected" data-search="deepseek api.deepseek.com">
+                    <td><div class="cell-main"><span class="cell-icon teal"><span class="ic" data-ic="sparkles"></span></span><div><div class="cell-title">DeepSeek</div><div class="cell-sub">DeepSeek-V3 / DeepSeek-R1</div></div></div></td>
+                    <td><span class="tag tag-blue mono">openai</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>已连接</span></td>
+                    <td><span class="mono faint">https://api.deepseek.com/v1</span></td>
+                    <td class="align-right"><span class="num strong">2</span></td>
+                    <td class="nowrap faint">12-18 09:30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="测试连接" data-toast="DeepSeek 连接正常，延迟 310ms" data-toast-type="success" data-perm="provider:test"><span class="ic" data-ic="flask"></span></button>
+                      <button class="action-btn" type="button" title="编辑供应商" data-modal-open="modal-provider" data-perm="provider:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除供应商" data-confirm="删除供应商「DeepSeek」将级联删除其下 2 个模型，关联 Agent 将解除模型绑定。该操作不可恢复。" data-confirm-title="删除供应商" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除供应商 DeepSeek 及其 2 个模型" data-perm="provider:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="disconnected" data-search="azure openai chenguang.openai.azure.com">
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="cloud"></span></span><div><div class="cell-title">Azure OpenAI</div><div class="cell-sub">企业专属部署 · 待配置密钥</div></div></div></td>
+                    <td><span class="tag tag-slate mono">azure</span></td>
+                    <td><span class="status-badge slate"><span class="dot"></span>未连接</span></td>
+                    <td><span class="mono faint">https://chenguang.openai.azure.com</span></td>
+                    <td class="align-right"><span class="num faint">0</span></td>
+                    <td class="nowrap faint">—</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="测试连接" data-toast="连接失败：尚未配置 API Key，请先编辑供应商" data-toast-type="warn" data-perm="provider:test"><span class="ic" data-ic="flask"></span></button>
+                      <button class="action-btn" type="button" title="编辑供应商" data-modal-open="modal-provider" data-perm="provider:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除供应商" data-confirm="删除供应商「Azure OpenAI」将级联删除其下 0 个模型。该操作不可恢复。" data-confirm-title="删除供应商" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除供应商 Azure OpenAI" data-perm="provider:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="error" data-search="本地 ollama 127.0.0.1 llama 自托管">
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="terminal"></span></span><div><div class="cell-title">本地 Ollama</div><div class="cell-sub">内网自托管模型 · 服务未启动</div></div></div></td>
+                    <td><span class="tag tag-slate mono">local</span></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>连接异常</span></td>
+                    <td><span class="mono faint">http://127.0.0.1:11434/v1</span></td>
+                    <td class="align-right"><span class="num strong">1</span></td>
+                    <td class="nowrap faint">12-18 09:12</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="测试连接" data-toast="连接失败：Connection refused（127.0.0.1:11434）" data-toast-type="warn" data-perm="provider:test"><span class="ic" data-ic="flask"></span></button>
+                      <button class="action-btn" type="button" title="编辑供应商" data-modal-open="modal-provider" data-perm="provider:update"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="删除供应商" data-confirm="删除供应商「本地 Ollama」将级联删除其下 1 个模型，关联 Agent 将解除模型绑定。该操作不可恢复。" data-confirm-title="删除供应商" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除供应商 本地 Ollama 及其 1 个模型" data-perm="provider:delete"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 7 个供应商 · API Key 不在列表展示，编辑时留空表示不修改原密钥</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn disabled" type="button" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-provider" role="dialog" aria-modal="true" aria-labelledby="provider-modal-title">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div><div class="modal-title" id="provider-modal-title">新建供应商</div><p class="modal-desc">配置供应商的接入类型、端点地址与密钥。保存后可立即测试连接。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="pv-name">供应商名称 <span class="req">*</span></label>
+            <input class="input" id="pv-name" type="text" placeholder="例如：DeepSeek" />
+          </div>
+          <div class="field">
+            <label class="label" for="pv-type">供应商类型 <span class="req">*</span></label>
+            <select class="select" id="pv-type">
+              <option>OpenAI 兼容（openai）</option>
+              <option>Anthropic（anthropic）</option>
+              <option>阿里云（aliyun）</option>
+              <option>Azure（azure）</option>
+              <option>本地部署（local）</option>
+              <option>自定义（custom）</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label class="label" for="pv-endpoint">端点地址 <span class="req">*</span></label>
+            <input class="input mono" id="pv-endpoint" type="url" placeholder="https://api.example.com/v1" />
+            <span class="hint">需以 http:// 或 https:// 开头。</span>
+          </div>
+          <div class="field span-2">
+            <label class="label" for="pv-key">API Key <span class="opt">编辑时留空表示不修改</span></label>
+            <input class="input mono" id="pv-key" type="password" placeholder="sk-••••••••••••" />
+          </div>
+          <div class="field span-2">
+            <label class="label" for="pv-desc">描述 <span class="opt">选填</span></label>
+            <textarea class="textarea" id="pv-desc" rows="2" placeholder="备注供应商用途或计费账号"></textarea>
+          </div>
+        </div>
+        <div class="alert-strip mt-12"><span class="ic" data-ic="shield"></span><span class="grow">密钥仅用于服务端调用供应商接口，列表与详情接口不会回显明文。</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="供应商已保存，连接状态：已连接" data-toast-type="success"><span class="ic" data-ic="check"></span>保存供应商</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

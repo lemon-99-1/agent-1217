@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 运行监控</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="agent-monitor" data-nav="agents" data-title="运行监控" data-crumbs="Agent 管理|agents.html;智能客服助手|agent-detail.html;运行监控">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="agent-detail.html">智能客服助手</a><span class="ic" data-ic="chevron-right"></span><span>运行监控</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="activity"></span></span>运行监控</h1>
+              <p class="page-sub">实时观察 Agent 的调用量、成功率、延迟与错误分布，快速定位异常请求。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-teal"><span class="dot"></span>运行中</span>
+                <span class="tag tag-slate">v1.3</span>
+                <span class="tag tag-blue">DeepSeek-V3</span>
+                <span class="welcome-date"><span class="ic" data-ic="clock"></span>数据更新于 09:38:20</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <div class="segmented">
+                <button class="seg-btn" type="button" data-seg-toast="已切换至近 7 天监控视图">近 7 天</button>
+                <button class="seg-btn" type="button" data-seg-toast="已切换至近 30 天监控视图">近 30 天</button>
+                <button class="seg-btn active" type="button" data-seg-toast="已切换至近 24 小时监控视图">近 24 小时</button>
+              </div>
+              <a class="btn btn-secondary" href="agent-detail.html"><span class="ic" data-ic="arrow-left"></span>返回详情</a>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">近 24 小时调用</span><span class="stat-icon"><span class="ic" data-ic="zap"></span></span></div>
+              <div class="stat-value">1,842</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>9.6%</span>较昨日同期</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">成功率</span><span class="stat-icon"><span class="ic" data-ic="target"></span></span></div>
+              <div class="stat-value">98.5<small>%</small></div>
+              <div class="stat-meta"><span class="delta">0.4%</span>较昨日 · 27 次失败</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">P95 延迟</span><span class="stat-icon"><span class="ic" data-ic="clock"></span></span></div>
+              <div class="stat-value">1.86<small>s</small></div>
+              <div class="stat-meta"><span class="delta down"><span class="ic" data-ic="arrow-up-right"></span>0.12s</span>较昨日略升</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">Token 消耗</span><span class="stat-icon"><span class="ic" data-ic="layers"></span></span></div>
+              <div class="stat-value">892k</div>
+              <div class="stat-meta"><span class="delta">62%</span>输入 · 38% 输出</div>
+            </div>
+          </div>
+
+          <div class="analytics-grid mt-0">
+            <section class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="activity"></span>调用量趋势</h2>
+                  <p class="card-desc">近 24 小时每小时调用次数与失败次数</p>
+                </div>
+                <div class="chart-legend legend-top">
+                  <span><i class="legend-dot bg-2c80ec"></i>调用次数</span>
+                  <span><i class="legend-dot bg-9cc3e6"></i>失败次数</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart" data-chart="area" data-height="196"
+                  data-values="34,26,21,18,22,42,66,85,104,95,113,101,90,100,121,125,109,106,115,102,85,69,53,40"
+                  data-values2="0,0,0,0,0,1,2,2,3,2,2,1,1,2,3,2,2,1,1,1,1,1,0,0"
+                  data-labels="00,02,04,06,08,10,12,14,16,18,20,22"></div>
+                <div class="chart-legend mt-8">
+                  <span>峰值 125 次 · 15:00</span>
+                  <span>累计 1,842 次</span>
+                  <span class="ml-auto">失败 27 次 · 主要集中在 08:00–15:00</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card donut-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="alert"></span>错误类型分布</h2>
+                  <p class="card-desc">近 24 小时共 27 次失败请求</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="donut-wrap">
+                  <div class="chart" data-chart="donut" data-center="27" data-center-label="失败请求"
+                    data-segments='[{"label":"模型超时","value":11,"color":"#1A69DC"},{"label":"参数校验失败","value":7,"color":"#4BA3EF"},{"label":"知识库未命中","value":5,"color":"#7FD0F2"},{"label":"工具调用异常","value":4,"color":"#C58318"}]'></div>
+                  <div class="legend-list">
+                    <div class="legend-row"><i class="legend-dot bg-1a69dc"></i><span class="grow">模型超时</span><b>11</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-4ba3ef"></i><span class="grow">参数校验失败</span><b>7</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-7fd0f2"></i><span class="grow">知识库未命中</span><b>5</b></div>
+                    <div class="legend-row"><i class="legend-dot bg-c58318"></i><span class="grow">工具调用异常</span><b>4</b></div>
+                  </div>
+                </div>
+                <div class="alert-strip amber mt-12"><span class="ic" data-ic="alert"></span><span class="grow">09:00–10:00 模型超时集中在 Qwen-Max 网关波动期间，已自动重试成功 8 次。</span></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="dash-bottom-grid mt-16">
+            <section class="card table-card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="list"></span>最近调用记录</h2>
+                  <p class="card-desc">展示最近 6 条线上请求，点击请求 ID 可查看完整链路</p>
+                </div>
+                <a class="card-link" href="conversations.html">全部对话<span class="ic" data-ic="chevron-right"></span></a>
+              </div>
+              <div class="table-wrap">
+                <table class="table table-compact">
+                  <thead><tr><th>时间</th><th>请求 ID</th><th>状态</th><th>延迟</th><th class="align-right">Token</th><th>来源</th></tr></thead>
+                  <tbody>
+                    <tr><td class="nowrap faint">09:38:02</td><td><a class="link-btn mono" href="conversation-detail.html">req_8f2a91</a></td><td><span class="status-badge success"><span class="dot"></span>成功</span></td><td><span class="num">1.12s</span></td><td class="align-right num">462</td><td>网页客服</td></tr>
+                    <tr><td class="nowrap faint">09:37:48</td><td><a class="link-btn mono" href="conversation-detail.html">req_7c1e04</a></td><td><span class="status-badge success"><span class="dot"></span>成功</span></td><td><span class="num">1.24s</span></td><td class="align-right num">518</td><td>网页客服</td></tr>
+                    <tr><td class="nowrap faint">09:37:30</td><td><a class="link-btn mono" href="conversation-detail.html">req_5b9d63</a></td><td><span class="status-badge success"><span class="dot"></span>成功</span></td><td><span class="num">0.98s</span></td><td class="align-right num">384</td><td>企业微信</td></tr>
+                    <tr><td class="nowrap faint">09:36:55</td><td><a class="link-btn mono" href="conversation-detail.html">req_2a4f18</a></td><td><span class="status-badge amber"><span class="dot"></span>超时重试</span></td><td><span class="num">3.42s</span></td><td class="align-right num">496</td><td>网页客服</td></tr>
+                    <tr><td class="nowrap faint">09:36:12</td><td><a class="link-btn mono" href="conversation-detail.html">req_9e6c7d</a></td><td><span class="status-badge success"><span class="dot"></span>成功</span></td><td><span class="num">1.18s</span></td><td class="align-right num">486</td><td>APP 内嵌</td></tr>
+                    <tr><td class="nowrap faint">09:35:44</td><td><a class="link-btn mono" href="conversation-detail.html">req_4d0b22</a></td><td><span class="status-badge success"><span class="dot"></span>成功</span></td><td><span class="num">1.06s</span></td><td class="align-right num">402</td><td>网页客服</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-foot"><span>仅展示最近 6 条 · 全量记录请前往对话日志</span><a class="link-btn" href="conversations.html">查看全部</a></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="shield"></span>健康检查</h2>
+                  <p class="card-desc">依赖服务与运行指标状态</p>
+                </div>
+                <span class="status-badge success"><span class="dot"></span>整体健康</span>
+              </div>
+              <div class="card-body">
+                <div class="health-item"><span><span class="ic" data-ic="cpu"></span>模型服务连通性</span><span class="status-badge success">正常 · 1.24s</span></div>
+                <div class="health-item"><span><span class="ic" data-ic="database"></span>知识库检索服务</span><span class="status-badge success">正常 · 124ms</span></div>
+                <div class="health-item"><span><span class="ic" data-ic="wrench"></span>工具调用网关</span><span class="status-badge success">正常 · 240ms</span></div>
+                <div class="health-item"><span><span class="ic" data-ic="zap"></span>并发配额使用率</span><span class="status-badge blue">42% · 6 / 14</span></div>
+                <div class="mt-12">
+                  <div class="progress-row d-flex justify-between fs-12 c-text-2 mb-6"><span>延迟分布</span><span class="faint">P50 0.92s · P95 1.86s</span></div>
+                  <div class="hbar-list">
+                    <div class="hbar-item"><span class="hbar-name">0 – 1s</span><div class="hbar-track"><div class="hbar-fill w-p-62"></div></div><span class="hbar-val">62%</span></div>
+                    <div class="hbar-item"><span class="hbar-name">1 – 2s</span><div class="hbar-track"><div class="hbar-fill w-p-29"></div></div><span class="hbar-val">29%</span></div>
+                    <div class="hbar-item"><span class="hbar-name">2 – 3s</span><div class="hbar-track"><div class="hbar-fill teal w-p-7"></div></div><span class="hbar-val">7%</span></div>
+                    <div class="hbar-item"><span class="hbar-name">&gt; 3s</span><div class="hbar-track"><div class="hbar-fill w-p-3 bg-c58318"></div></div><span class="hbar-val">2%</span></div>
+                  </div>
+                </div>
+                <div class="alert-strip mt-16"><span class="ic" data-ic="alert"></span><span class="grow">近 24 小时有 1 条告警触发：模型网关超时率超过 2% 阈值，已恢复。</span><a class="link-btn amber" href="system-alerts.html">查看</a></div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 智能客服助手</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="agent-detail" data-nav="agents" data-title="智能客服助手" data-crumbs="Agent 管理|agents.html;智能客服助手">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <section class="entity-hero">
+            <span class="entity-mark"><span class="ic" data-ic="bot"></span></span>
+            <div class="entity-main">
+              <div class="entity-title">智能客服助手
+                <span class="tag teal"><span class="dot"></span>运行中</span>
+                <span class="tag">对话型</span>
+                <span class="tag slate">v1.3</span>
+              </div>
+              <p class="entity-sub">电商售前售后智能应答与工单流转，支持订单查询、退换货政策解答与人工客服转接，服务时间 7×24 小时。</p>
+              <div class="entity-tags">
+                <span class="tag">DeepSeek-V3</span>
+                <span class="tag">产品帮助中心</span>
+                <span class="tag">最近发布 2026-12-16 14:20</span>
+              </div>
+            </div>
+            <div class="entity-actions">
+              <a class="btn btn-secondary btn-sm" href="agent-test.html"><span class="ic" data-ic="flask"></span>在线测试</a>
+              <a class="btn btn-secondary btn-sm" href="agent-monitor.html"><span class="ic" data-ic="activity"></span>运行监控</a>
+              <a class="btn btn-secondary btn-sm" href="agent-form.html?mode=edit" data-perm="agent:update"><span class="ic" data-ic="edit"></span>编辑</a>
+              <button class="btn btn-secondary btn-sm" type="button" data-toast="已停止「智能客服助手」，可在列表页重新启动" data-toast-type="info" data-perm="agent:stop"><span class="ic" data-ic="pause"></span>停止</button>
+              <button class="btn btn-primary btn-sm" type="button" data-modal-open="modal-publish" data-perm="agent:publish"><span class="ic" data-ic="rocket"></span>发布新版本</button>
+              <button class="icon-btn" type="button" title="删除 Agent" data-confirm="删除「智能客服助手」后将同时移除其全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除「智能客服助手」" data-perm="agent:delete"><span class="ic" data-ic="trash"></span></button>
+            </div>
+          </section>
+
+          <div class="meta-strip mb-16">
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="flag"></span>当前版本</div><div class="meta-value">v1.3</div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="cpu"></span>关联模型</div><div class="meta-value fs-16">DeepSeek-V3</div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="clock"></span>最近发布</div><div class="meta-value fs-16">2026-12-16 14:20</div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="user"></span>负责人</div><div class="meta-value fs-16">产品运营组 · 林知远</div></div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="stack">
+              <section class="card">
+                <div class="card-head with-border">
+                  <div>
+                    <h2 class="card-title"><span class="ic" data-ic="sliders"></span>配置摘要</h2>
+                    <p class="card-desc">当前生效版本的全部运行配置，修改配置会创建新的草稿状态</p>
+                  </div>
+                  <a class="card-link" href="agent-form.html?mode=edit" data-perm="agent:update">编辑配置<span class="ic" data-ic="chevron-right"></span></a>
+                </div>
+                <div class="card-body">
+
+                  <div class="config-block">
+                    <div class="config-label"><span class="ic" data-ic="cpu"></span>模型与推理参数</div>
+                    <div class="param-row">
+                      <span class="param-pill">基础模型 <b>DeepSeek-V3</b></span>
+                      <span class="param-pill">Temperature <b>0.7</b></span>
+                      <span class="param-pill">Max Tokens <b>2048</b></span>
+                      <span class="param-pill">Top P <b>0.9</b></span>
+                    </div>
+                  </div>
+
+                  <div class="config-block">
+                    <div class="config-label"><span class="ic" data-ic="file-text"></span>系统提示词</div>
+                    <div class="prompt-quote">你是辰光科技的智能客服助手，负责解答售前咨询与售后问题。<br/>回答需准确、友好、简洁，优先参考知识库中的产品帮助中心内容。当用户需要查询订单状态时，请调用订单查询工具；无法确认的问题请引导用户转人工客服。<br/>输出格式：先给出结论，再补充必要说明；如有知识库引用，请在文末标记来源文档名称。</div>
+                  </div>
+
+                  <div class="config-block">
+                    <div class="config-label"><span class="ic" data-ic="database"></span>知识库检索（RAG）</div>
+                    <div class="param-row">
+                      <span class="tag tag-blue">产品帮助中心</span>
+                      <span class="tag tag-sky">公司规章制度</span>
+                      <span class="param-pill">向量检索 <b>Top K = 5</b></span>
+                      <span class="param-pill">相似度阈值 <b>0.70</b></span>
+                      <span class="param-pill">分段大小 <b>500 tokens</b></span>
+                    </div>
+                  </div>
+
+                  <div class="config-block">
+                    <div class="config-label"><span class="ic" data-ic="wrench"></span>已启用工具</div>
+                    <div class="param-row">
+                      <span class="tag tag-teal">订单状态查询</span>
+                      <span class="tag tag-teal">网络搜索</span>
+                      <span class="tag tag-outline">工单创建</span>
+                      <span class="muted fs-11-5 ml-2">共 3 个工具 · 函数调用模式</span>
+                    </div>
+                  </div>
+
+                  <div class="config-block">
+                    <div class="config-label"><span class="ic" data-ic="message"></span>对话体验</div>
+                    <div class="kv">
+                      <dt>欢迎语</dt><dd>您好，我是辰光智能客服，请问有什么可以帮您？</dd>
+                      <dt>建议问题</dt><dd>如何查询我的订单物流？ · 商品支持七天无理由退换吗？ · 如何申请开具发票？</dd>
+                      <dt>其他</dt><dd>会话超时 300 秒 · 开启引用溯源 · 命中拦截词时转人工</dd>
+                    </div>
+                  </div>
+
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head with-border">
+                  <div>
+                    <h2 class="card-title"><span class="ic" data-ic="activity"></span>版本历史</h2>
+                    <p class="card-desc">最近 3 次发布记录，完整版本与回滚操作请进入版本管理</p>
+                  </div>
+                  <a class="card-link" href="agent-versions.html">全部版本<span class="ic" data-ic="chevron-right"></span></a>
+                </div>
+                <div class="card-body">
+                  <div class="timeline">
+                    <div class="timeline-item current">
+                      <div class="timeline-title">v1.3 <span class="tag tag-teal">当前版本</span></div>
+                      <div class="timeline-meta">2026-12-16 14:20 · 林知远 发布 · 优化售后工单意图识别，补充退换货知识库分段</div>
+                    </div>
+                    <div class="timeline-item">
+                      <div class="timeline-title">v1.2</div>
+                      <div class="timeline-meta">2026-12-08 10:15 · 陈雨 发布 · 接入订单状态查询工具，调整失败兜底话术</div>
+                    </div>
+                    <div class="timeline-item">
+                      <div class="timeline-title">v1.1</div>
+                      <div class="timeline-meta">2026-11-29 16:40 · 林知远 发布 · 调整系统提示词与欢迎语</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="stack">
+              <section class="card perf-card">
+                <div class="card-head p-0 text-left">
+                  <div>
+                    <h2 class="card-title"><span class="ic" data-ic="target"></span>运行表现</h2>
+                    <p class="card-desc">近 7 天线上调用统计</p>
+                  </div>
+                  <a class="card-link" href="agent-monitor.html">监控<span class="ic" data-ic="chevron-right"></span></a>
+                </div>
+                <div class="ring-wrap">
+                  <svg viewBox="0 0 132 132" aria-hidden="true">
+                    <circle cx="66" cy="66" r="54" fill="none" stroke="#E4EEF7" stroke-width="11"/>
+                    <circle cx="66" cy="66" r="54" fill="none" stroke="#1EA391" stroke-width="11" stroke-linecap="round" stroke-dasharray="334.1 339.3"/>
+                  </svg>
+                  <div class="ring-center"><b>98.5%</b><span>成功率</span></div>
+                </div>
+                <div class="perf-stats">
+                  <div class="perf-stat"><span>近 7 天调用</span><b>12,847</b></div>
+                  <div class="perf-stat"><span>平均延迟</span><b>1.24s</b></div>
+                  <div class="perf-stat"><span>平均 Token</span><b>486</b></div>
+                  <div class="perf-stat"><span>单次成本</span><b>¥0.0042</b></div>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title"><span class="ic" data-ic="zap"></span>快捷操作</h2>
+                  </div>
+                </div>
+                <div class="card-body d-flex flex-col gap-8">
+                  <a class="btn btn-secondary btn-block" href="agent-test.html"><span class="ic" data-ic="flask"></span>进入在线测试</a>
+                  <a class="btn btn-secondary btn-block" href="agent-versions.html"><span class="ic" data-ic="rotate"></span>管理版本与回滚</a>
+                  <a class="btn btn-secondary btn-block" href="conversations.html"><span class="ic" data-ic="message"></span>查看对话日志</a>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-body">
+                  <div class="section-label"><span class="ic" data-ic="shield"></span>权限与状态</div>
+                  <div class="health-item"><span>运行状态</span><span class="status-badge success"><span class="dot"></span>运行中</span></div>
+                  <div class="health-item"><span>当前版本</span><b>v1.3</b></div>
+                  <div class="health-item"><span>模型绑定</span><span class="status-badge success">正常</span></div>
+                  <div class="health-item"><span>知识库</span><span class="status-badge amber">1 个库索引中</span></div>
+                  <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">发布新版本会生成配置快照，旧版本可随时回滚；回滚不会删除历史记录。</span></div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-publish" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="publish-title">发布新版本</div>
+          <p class="modal-desc">将把当前配置保存为快照并生成新版本。发布后立即对线上流量生效，可在版本管理中回滚。</p>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="label" for="publish-changelog">变更说明 <span class="opt">选填</span></label>
+          <textarea class="textarea" id="publish-changelog" rows="3" placeholder="例如：优化售后工单意图识别，补充退换货政策分段"></textarea>
+          <span class="hint">建议写明本次变更内容，便于后续回滚时识别版本。</span>
+        </div>
+        <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">当前版本 v1.3，发布后将生成 v1.4 版本快照。</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="已发布 v1.4，版本快照已生成" data-toast-type="success"><span class="ic" data-ic="rocket"></span>确认发布</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

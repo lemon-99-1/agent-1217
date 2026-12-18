@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 告警规则</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="system-alerts" data-nav="system-alerts" data-parent="system-alerts" data-title="告警规则" data-crumbs="系统管理;告警规则">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="bell"></span></span>告警规则</h1>
+              <p class="page-sub">配置模型延迟、调用失败率、知识库索引异常与密钥到期的监控阈值，触发后通过站内与邮件通知负责人。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-outline">演示数据 · 后端告警模块待接入 · 本页仅需登录</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="告警规则已刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新</button>
+              <button class="btn btn-primary" type="button" data-modal-open="modal-create-alert"><span class="ic" data-ic="plus"></span>新建规则</button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">规则总数</span><span class="stat-icon"><span class="ic" data-ic="bell"></span></span></div>
+              <div class="stat-value">8</div>
+              <div class="stat-meta"><span class="delta">6 项已启用</span>2 项已暂停</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">当前触发中</span><span class="stat-icon"><span class="ic" data-ic="alert"></span></span></div>
+              <div class="stat-value">2</div>
+              <div class="stat-meta"><span class="delta down">需处理</span>延迟升高 · 调用失败率</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">近 24 小时告警</span><span class="stat-icon"><span class="ic" data-ic="activity"></span></span></div>
+              <div class="stat-value">5</div>
+              <div class="stat-meta"><span class="delta">已恢复 3 条</span>未恢复 2 条</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">通知渠道</span><span class="stat-icon"><span class="ic" data-ic="send"></span></span></div>
+              <div class="stat-value fs-20">站内 · 邮件</div>
+              <div class="stat-meta"><span class="delta flat">负责人组</span>值班表已配置</div>
+            </div>
+          </div>
+
+          <div class="split-main">
+            <section class="stack">
+              <div class="card">
+                <div class="card-head with-border">
+                  <div><h2 class="card-title"><span class="ic" data-ic="alert"></span>触发中的告警</h2><p class="card-desc">需尽快处理的活跃事件</p></div>
+                  <span class="status-badge amber"><span class="dot"></span>2 条未恢复</span>
+                </div>
+                <div class="card-body">
+                  <div class="alert-rule">
+                    <span class="alert-rule-ic"><span class="ic" data-ic="clock"></span></span>
+                    <div class="alert-rule-main">
+                      <div class="alert-rule-title">模型 Qwen-Max 响应延迟升高 <span class="tag tag-amber">P2 警告</span></div>
+                      <div class="alert-rule-desc">平均延迟 2.8s，超过阈值 2.0s，持续 8 分钟 · 影响 2 个 Agent · 触发于 09:30</div>
+                    </div>
+                    <a class="btn btn-secondary btn-sm" href="analytics.html">查看指标</a>
+                    <button class="btn btn-secondary btn-sm" type="button" data-toast="已确认告警，并指派给值班负责人" data-toast-type="success">确认</button>
+                  </div>
+                  <div class="alert-rule">
+                    <span class="alert-rule-ic"><span class="ic" data-ic="activity"></span></span>
+                    <div class="alert-rule-main">
+                      <div class="alert-rule-title">Agent「数据分析助手」调用失败率上升 <span class="tag tag-amber">P2 警告</span></div>
+                      <div class="alert-rule-desc">近 15 分钟失败率 4.2%，超过阈值 3%，持续 12 分钟 · 主要错误：模型超时 · 触发于 09:26</div>
+                    </div>
+                    <a class="btn btn-secondary btn-sm" href="agent-monitor.html">查看监控</a>
+                    <button class="btn btn-secondary btn-sm" type="button" data-toast="已确认告警" data-toast-type="success">确认</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head with-border">
+                  <div><h2 class="card-title"><span class="ic" data-ic="list"></span>全部告警规则</h2><p class="card-desc">按模块分组的阈值与通知配置</p></div>
+                  <div class="segmented">
+                    <button class="seg-btn active" type="button" data-seg-toast="显示全部规则">全部</button>
+                    <button class="seg-btn" type="button" data-seg-toast="已筛选：仅显示运行类规则（原型演示）">运行</button>
+                    <button class="seg-btn" type="button" data-seg-toast="已筛选：仅显示安全类规则（原型演示）">安全</button>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="alert-rule">
+                    <span class="alert-rule-ic"><span class="ic" data-ic="cpu"></span></span>
+                    <div class="alert-rule-main">
+                      <div class="alert-rule-title">模型延迟超过阈值 <span class="tag tag-amber">触发中</span></div>
+                      <div class="alert-rule-desc">条件：平均响应延迟 &gt; 2.0s 持续 5 分钟 · 范围：全部模型 · 通知：站内 + 邮件</div>
+                    </div>
+                    <span class="status-badge success">已启用</span>
+                    <label class="switch" aria-label="启用状态"><input type="checkbox" checked data-switch-toast="规则已启用" data-switch-off-toast="规则已禁用" /><span class="track"></span></label>
+                  </div>
+                  <div class="alert-rule">
+                    <span class="alert-rule-ic"><span class="ic" data-ic="activity"></span></span>
+                    <div class="alert-rule-main">
+                      <div class="alert-rule-title">Agent 调用失败率升高 <span class="tag tag-amber">触发中</span></div>
+                      <div class="alert-rule-desc">条件：15 分钟失败率 &gt; 3% 持续 10 分钟 · 范围：全部 Agent · 通知：站内</div>
+                    </div>
+                    <span class="status-badge success">已启用</span>
+                    <label class="switch" aria-label="启用状态"><input type="checkbox" checked data-switch-toast="规则已启用" data-switch-off-toast="规则已禁用" /><span class="track"></span></label>
+                  </div>
+                  <div class="alert-rule">
+                    <span class="alert-rule-ic blue"><span class="ic" data-ic="database"></span></span>
+                    <div class="alert-rule-main">
+                      <div class="alert-rule-title">知识库索引失败</div>
+                      <div class="alert-rule-desc">条件：文档解析状态变为 failed 立即触发 · 范围：全部知识库 · 通知：站内 + 邮件</div>
+                    </div>
+                    <span class="status-badge success">已启用</span>
+                    <label class="switch" aria-label="启用状态"><input type="checkbox" checked data-switch-toast="规则已启用" data-switch-off-toast="规则已禁用" /><span class="track"></span></label>
+                  </div>
+                  <div class="alert-rule">
+                    <span class="alert-rule-ic teal"><span class="ic" data-ic="key"></span></span>
+                    <div class="alert-rule-main">
+                      <div class="alert-rule-title">API 密钥即将到期</div>
+                      <div class="alert-rule-desc">条件：距到期时间 ≤ 14 天每天 09:00 检查 · 范围：全部启用密钥 · 通知：站内 + 邮件</div>
+                    </div>
+                    <span class="status-badge success">已启用</span>
+                    <label class="switch" aria-label="启用状态"><input type="checkbox" checked data-switch-toast="规则已启用" data-switch-off-toast="规则已禁用" /><span class="track"></span></label>
+                  </div>
+                  <div class="alert-rule">
+                    <span class="alert-rule-ic blue"><span class="ic" data-ic="target"></span></span>
+                    <div class="alert-rule-main">
+                      <div class="alert-rule-title">月度费用达到预算 80%</div>
+                      <div class="alert-rule-desc">条件：本月累计费用 ≥ 预算 × 80% · 范围：全局 · 通知：站内 + 邮件 · 本月尚未触发（74.6%）</div>
+                    </div>
+                    <span class="status-badge success">已启用</span>
+                    <label class="switch" aria-label="启用状态"><input type="checkbox" checked data-switch-toast="规则已启用" data-switch-off-toast="规则已禁用" /><span class="track"></span></label>
+                  </div>
+                  <div class="alert-rule">
+                    <span class="alert-rule-ic"><span class="ic" data-ic="shield"></span></span>
+                    <div class="alert-rule-main">
+                      <div class="alert-rule-title">高频无权限访问（403）</div>
+                      <div class="alert-rule-desc">条件：同一用户 5 分钟内 403 次数 ≥ 10 · 范围：全局 · 通知：站内 · 近 24 小时未触发</div>
+                    </div>
+                    <span class="status-badge success">已启用</span>
+                    <label class="switch" aria-label="启用状态"><input type="checkbox" checked data-switch-toast="规则已启用" data-switch-off-toast="规则已禁用" /><span class="track"></span></label>
+                  </div>
+                  <div class="alert-rule">
+                    <span class="alert-rule-ic"><span class="ic" data-ic="clock"></span></span>
+                    <div class="alert-rule-main">
+                      <div class="alert-rule-title">单次请求 P95 延迟超过 5s</div>
+                      <div class="alert-rule-desc">条件：P95 延迟 &gt; 5s 持续 15 分钟 · 范围：全部 Agent · 通知：站内</div>
+                    </div>
+                    <span class="status-badge slate">已暂停</span>
+                    <label class="switch" aria-label="启用状态"><input type="checkbox" data-switch-toast="规则已启用" data-switch-off-toast="规则已禁用" /><span class="track"></span></label>
+                  </div>
+                </div>
+                <div class="card-foot">
+                  <span class="dash-foot-note"><span class="ic" data-ic="info"></span>告警规则由前端 Mock 展示，后端告警模块尚未实现</span>
+                  <span class="faint fs-11-5">共 8 条 · 展示 7 条</span>
+                </div>
+              </div>
+            </section>
+
+            <aside class="stack">
+              <div class="side-preview-dark">
+                <div class="pd-title"><span class="ic" data-ic="bell"></span>告警通知预览</div>
+                <div class="pd-sub">触发后推送至站内消息与负责人邮箱</div>
+                <div class="preview-chat">
+                  <div class="preview-bubble bot maxw-full">
+                    <b class="c-white">【P2 警告】模型 Qwen-Max 响应延迟升高</b><br/>
+                    平均延迟 2.8s，超过阈值 2.0s，持续 8 分钟。影响 2 个 Agent。<br/>
+                    <span class="c-ice-70 fs-11">09:30:12 · 规则：模型延迟超过阈值</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-body">
+                  <div class="section-label"><span class="ic" data-ic="send"></span>通知渠道</div>
+                  <div class="toggle-row"><div><div class="toggle-title">站内消息</div><div class="toggle-desc">推送至右上角通知中心</div></div><label class="switch"><input type="checkbox" checked /><span class="track"></span></label></div>
+                  <div class="toggle-row"><div><div class="toggle-title">邮件通知</div><div class="toggle-desc">发送至值班负责人邮箱</div></div><label class="switch"><input type="checkbox" checked /><span class="track"></span></label></div>
+                  <div class="toggle-row"><div><div class="toggle-title">静默时段</div><div class="toggle-desc">22:00 – 08:00 仅 P1 告警通知</div></div><label class="switch"><input type="checkbox" /><span class="track"></span></label></div>
+                  <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">SMTP 服务器可在「系统配置 → 通知设置」中维护。</span></div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-body">
+                  <div class="section-label"><span class="ic" data-ic="clock"></span>最近告警记录</div>
+                  <div class="timeline">
+                    <div class="timeline-item current"><div class="timeline-title">Qwen-Max 延迟升高 <span class="tag tag-amber">未恢复</span></div><div class="timeline-meta">09:30 触发 · 当前 2.8s / 阈值 2.0s</div></div>
+                    <div class="timeline-item current"><div class="timeline-title">数据分析助手失败率上升 <span class="tag tag-amber">未恢复</span></div><div class="timeline-meta">09:26 触发 · 当前 4.2% / 阈值 3%</div></div>
+                    <div class="timeline-item"><div class="timeline-title">API 密钥即将到期 <span class="tag tag-teal">已确认</span></div><div class="timeline-meta">08:00 触发 · 12 天后到期 · 已指派轮换</div></div>
+                    <div class="timeline-item"><div class="timeline-title">模型网关超时率超过 2% <span class="tag tag-teal">已恢复</span></div><div class="timeline-meta">07:42 触发 · 07:58 恢复 · 持续 16 分钟</div></div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-create-alert" role="dialog" aria-modal="true" aria-labelledby="ca-title">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div><div class="modal-title" id="ca-title">新建告警规则</div><p class="modal-desc">设置监控指标、比较条件、阈值与持续时长，命中后触发通知。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field span-2"><label class="label" for="ca-name">规则名称 <span class="req">*</span></label><input class="input" id="ca-name" type="text" placeholder="例如：模型延迟超过阈值" /></div>
+          <div class="field"><label class="label" for="ca-metric">监控指标</label><select class="select" id="ca-metric"><option>平均响应延迟（ms）</option><option>调用失败率（%）</option><option>P95 延迟（ms）</option><option>Token 用量（万）</option><option>月度费用占比（%）</option></select></div>
+          <div class="field"><label class="label" for="ca-op">比较条件</label><select class="select" id="ca-op"><option>&gt; 大于</option><option>≥ 大于等于</option><option>&lt; 小于</option><option>≤ 小于等于</option></select></div>
+          <div class="field"><label class="label" for="ca-threshold">阈值 <span class="req">*</span></label><input class="input" id="ca-threshold" type="number" value="2000" /></div>
+          <div class="field"><label class="label" for="ca-duration">持续时长</label><select class="select" id="ca-duration"><option>立即触发</option><option>持续 5 分钟</option><option selected>持续 10 分钟</option><option>持续 15 分钟</option></select></div>
+          <div class="field"><label class="label" for="ca-scope">监控范围</label><select class="select" id="ca-scope"><option>全部模型</option><option>全部 Agent</option><option>全部知识库</option><option>全局</option></select></div>
+          <div class="field"><label class="label" for="ca-level">告警级别</label><select class="select" id="ca-level"><option>P1 严重</option><option selected>P2 警告</option><option>P3 提示</option></select></div>
+          <div class="field span-2">
+            <label class="label">通知渠道</label>
+            <div class="radio-row">
+              <label class="check"><input type="checkbox" checked /> 站内消息</label>
+              <label class="check"><input type="checkbox" checked /> 邮件通知</label>
+              <label class="check"><input type="checkbox" /> 企业微信机器人</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="告警规则已创建并生效" data-toast-type="success"><span class="ic" data-ic="check"></span>创建规则</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

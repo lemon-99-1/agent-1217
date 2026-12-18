@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 效果评估</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="analytics-evaluation" data-nav="analytics" data-title="效果评估" data-crumbs="数据统计|analytics.html;效果评估">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="analytics.html">数据统计</a><span class="ic" data-ic="chevron-right"></span><span>效果评估</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="star"></span></span>效果评估</h1>
+              <p class="page-sub">结合用户满意度评分、自动评估指标与人工标注，持续衡量 Agent 回答质量并沉淀问题对话。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-outline">演示数据 · 评估后端待接入</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <div class="segmented">
+                <button class="seg-btn" type="button" data-seg-toast="已切换至上周评估数据（原型演示）">上周</button>
+                <button class="seg-btn active" type="button" data-seg-toast="已切换至本周评估数据（原型演示）">本周</button>
+                <button class="seg-btn" type="button" data-seg-toast="已切换至本月评估数据（原型演示）">本月</button>
+              </div>
+              <a class="btn btn-secondary" href="conversations.html"><span class="ic" data-ic="message"></span>查看问题对话</a>
+            </div>
+          </div>
+
+          <div class="analytics-head-row">
+            <div class="tabs">
+              <a class="tab" href="analytics.html"><span class="ic" data-ic="activity"></span>用量概览</a>
+              <a class="tab" href="analytics-costs.html"><span class="ic" data-ic="target"></span>费用分析</a>
+              <a class="tab active" href="analytics-evaluation.html"><span class="ic" data-ic="star"></span>效果评估</a>
+            </div>
+            <span class="faint fs-12">评估周期：2026-12-12 至 2026-12-18 · 有效样本 3,142 条</span>
+          </div>
+
+          <div class="kpi-inline">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">平均满意度</span><span class="stat-icon"><span class="ic" data-ic="star"></span></span></div>
+              <div class="stat-value">4.6<small>/ 5.0</small></div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>0.2</span>较上周期</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">好评率</span><span class="stat-icon"><span class="ic" data-ic="check-circle"></span></span></div>
+              <div class="stat-value">91.2<small>%</small></div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>1.8%</span>4 分及以上占比</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">未解决率</span><span class="stat-icon"><span class="ic" data-ic="alert"></span></span></div>
+              <div class="stat-value">1.8<small>%</small></div>
+              <div class="stat-meta"><span class="delta down">-0.4%</span>较上周期下降</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">人工介入率</span><span class="stat-icon"><span class="ic" data-ic="users"></span></span></div>
+              <div class="stat-value">4.2<small>%</small></div>
+              <div class="stat-meta"><span class="delta flat">132 次</span>转人工客服</div>
+            </div>
+          </div>
+
+          <div class="eval-grid mt-0">
+            <section class="card">
+              <div class="card-head with-border">
+                <div><h2 class="card-title"><span class="ic" data-ic="star"></span>满意度分布</h2><p class="card-desc">近 7 天用户评分分布，共 3,142 条有效评价</p></div>
+                <span class="tag tag-teal">平均 4.6 / 5.0</span>
+              </div>
+              <div class="card-body">
+                <div class="dist-row"><span class="dist-label"><span class="ic ic-xs" data-ic="star"></span>5 星</span><div class="progress teal"><span class="w-p-68-4"></span></div><span class="dist-count">2,150</span></div>
+                <div class="dist-row"><span class="dist-label"><span class="ic ic-xs" data-ic="star"></span>4 星</span><div class="progress"><span class="w-p-22-8"></span></div><span class="dist-count">716</span></div>
+                <div class="dist-row"><span class="dist-label"><span class="ic ic-xs" data-ic="star"></span>3 星</span><div class="progress"><span class="w-p-6 bg-grad-sky"></span></div><span class="dist-count">190</span></div>
+                <div class="dist-row"><span class="dist-label"><span class="ic ic-xs" data-ic="star"></span>2 星</span><div class="progress amber"><span class="w-p-1-8"></span></div><span class="dist-count">58</span></div>
+                <div class="dist-row"><span class="dist-label"><span class="ic ic-xs" data-ic="star"></span>1 星</span><div class="progress amber"><span class="w-p-0-9"></span></div><span class="dist-count">28</span></div>
+                <div class="divider"></div>
+                <div class="health-item"><span><span class="ic" data-ic="bot"></span>智能客服助手</span><b>4.8 / 5.0</b></div>
+                <div class="health-item"><span><span class="ic" data-ic="code"></span>代码审查助手</span><b>4.7 / 5.0</b></div>
+                <div class="health-item"><span><span class="ic" data-ic="chart"></span>数据分析助手</span><b>3.9 / 5.0</b></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head with-border">
+                <div><h2 class="card-title"><span class="ic" data-ic="target"></span>自动评估指标</h2><p class="card-desc">基于规则与模型评审的抽样评估得分</p></div>
+                <span class="status-badge success"><span class="dot"></span>整体良好</span>
+              </div>
+              <div class="card-body">
+                <div class="radar-bars">
+                  <div><div class="row-between mb-5"><span class="muted fs-12-5">回答准确性</span><b class="num">94.2</b></div><div class="progress teal"><span class="w-p-94-2"></span></div></div>
+                  <div><div class="row-between mb-5"><span class="muted fs-12-5">相关性</span><b class="num">92.8</b></div><div class="progress teal"><span class="w-p-92-8"></span></div></div>
+                  <div><div class="row-between mb-5"><span class="muted fs-12-5">完整性</span><b class="num">89.5</b></div><div class="progress"><span class="w-p-89-5"></span></div></div>
+                  <div><div class="row-between mb-5"><span class="muted fs-12-5">引用准确性</span><b class="num">91.6</b></div><div class="progress teal"><span class="w-p-91-6"></span></div></div>
+                  <div><div class="row-between mb-5"><span class="muted fs-12-5">语气友好度</span><b class="num">96.4</b></div><div class="progress teal"><span class="w-p-96-4"></span></div></div>
+                  <div><div class="row-between mb-5"><span class="muted fs-12-5">安全性</span><b class="num">99.1</b></div><div class="progress teal"><span class="w-p-99-1"></span></div></div>
+                </div>
+                <div class="alert-strip mt-16"><span class="ic" data-ic="info"></span><span class="grow">完整性得分相对偏低，主要问题是多步骤问题遗漏后续操作指引。</span></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="analytics-grid">
+            <section class="card table-card">
+              <div class="card-head with-border">
+                <div><h2 class="card-title"><span class="ic" data-ic="alert"></span>问题对话列表</h2><p class="card-desc">评分低于 3.5 分或标记为未解决的对话</p></div>
+                <a class="card-link" href="conversations.html">全部对话<span class="ic" data-ic="chevron-right"></span></a>
+              </div>
+              <div class="table-wrap">
+                <table class="table table-compact">
+                  <thead><tr><th>对话 ID</th><th>Agent</th><th>问题分类</th><th>满意度</th><th>原因摘要</th><th class="actions-col">操作</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><a class="link-btn mono" href="conversation-detail.html">CV-20261218-0018</a></td>
+                      <td><span class="tag tag-slate">数据分析助手</span></td>
+                      <td>数据口径</td>
+                      <td><span class="status-badge amber"><span class="dot"></span>2.5</span></td>
+                      <td class="muted">指标口径理解偏差，未确认时间范围</td>
+                      <td class="actions-col"><a class="action-btn" href="conversation-detail.html" title="查看对话"><span class="ic" data-ic="eye"></span></a></td>
+                    </tr>
+                    <tr>
+                      <td><a class="link-btn mono" href="conversation-detail.html">CV-20261217-0129</a></td>
+                      <td><span class="tag tag-blue">智能客服助手</span></td>
+                      <td>支付异常</td>
+                      <td><span class="status-badge amber"><span class="dot"></span>3.0</span></td>
+                      <td class="muted">知识库缺少支付异常处理说明，未命中分段</td>
+                      <td class="actions-col"><a class="action-btn" href="conversation-detail.html" title="查看对话"><span class="ic" data-ic="eye"></span></a></td>
+                    </tr>
+                    <tr>
+                      <td><a class="link-btn mono" href="conversation-detail.html">CV-20261217-0116</a></td>
+                      <td><span class="tag tag-sky">代码审查助手</span></td>
+                      <td>性能建议</td>
+                      <td><span class="status-badge amber"><span class="dot"></span>2.0</span></td>
+                      <td class="muted">误报 N+1 查询，工具未检索 ORM 预加载配置</td>
+                      <td class="actions-col"><a class="action-btn" href="conversation-detail.html" title="查看对话"><span class="ic" data-ic="eye"></span></a></td>
+                    </tr>
+                    <tr>
+                      <td><a class="link-btn mono" href="conversation-detail.html">CV-20261216-0092</a></td>
+                      <td><span class="tag tag-blue">营销文案生成器</span></td>
+                      <td>文案合规</td>
+                      <td><span class="status-badge amber"><span class="dot"></span>2.5</span></td>
+                      <td class="muted">输出包含绝对化用语，未触发合规约束</td>
+                      <td class="actions-col"><a class="action-btn" href="conversation-detail.html" title="查看对话"><span class="ic" data-ic="eye"></span></a></td>
+                    </tr>
+                    <tr>
+                      <td><a class="link-btn mono" href="conversation-detail.html">CV-20261216-0071</a></td>
+                      <td><span class="tag tag-outline">合同审阅顾问</span></td>
+                      <td>条款遗漏</td>
+                      <td><span class="status-badge amber"><span class="dot"></span>3.0</span></td>
+                      <td class="muted">未识别违约金上限条款，分段召回不完整</td>
+                      <td class="actions-col"><a class="action-btn" href="conversation-detail.html" title="查看对话"><span class="ic" data-ic="eye"></span></a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head with-border">
+                <div><h2 class="card-title"><span class="ic" data-ic="sparkles"></span>改进建议</h2><p class="card-desc">根据问题对话自动归纳</p></div>
+              </div>
+              <div class="card-body">
+                <div class="alert-strip"><span class="ic" data-ic="info"></span><span class="grow"><b>补齐知识库：</b>为「产品帮助中心」补充支付异常与发票开具说明，可减少约 35% 的未命中对话。</span></div>
+                <div class="alert-strip mt-8"><span class="ic" data-ic="info"></span><span class="grow"><b>完善提示词约束：</b>在营销文案提示词中加入禁用绝对化用语清单，并增加合规检查步骤。</span></div>
+                <div class="alert-strip mt-8"><span class="ic" data-ic="info"></span><span class="grow"><b>调优检索参数：</b>合同审阅顾问当前 Top K 为 3，建议提高至 5 并开启结果重排。</span></div>
+                <div class="divider"></div>
+                <div class="section-label"><span class="ic" data-ic="list"></span>评估样本构成</div>
+                <dl class="kv">
+                  <dt>用户主动评分</dt><dd>1,286 条 · 40.9%</dd>
+                  <dt>模型自动评估</dt><dd>1,420 条 · 45.2%</dd>
+                  <dt>人工抽检标注</dt><dd>436 条 · 13.9%</dd>
+                  <dt>下次评估时间</dt><dd>2026-12-19 00:00</dd>
+                </dl>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

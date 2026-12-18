@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 在线测试</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="agent-test" data-nav="agents" data-title="在线测试" data-crumbs="Agent 管理|agents.html;智能客服助手|agent-detail.html;在线测试">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="agent-detail.html">智能客服助手</a><span class="ic" data-ic="chevron-right"></span><span>在线测试</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="flask"></span></span>在线测试</h1>
+              <p class="page-sub">在隔离的测试环境中验证提示词、知识库检索与工具调用效果，测试对话不会计入线上调用统计。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-blue">对话型</span>
+                <span class="tag tag-slate">DeepSeek-V3</span>
+                <span class="tag tag-amber"><span class="dot"></span>草稿测试环境</span>
+                <span class="tag tag-outline">配置 v1.3 · 未发布变更</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="已清空测试对话" data-toast-type="info"><span class="ic" data-ic="trash"></span>清空对话</button>
+              <a class="btn btn-secondary" href="agent-detail.html"><span class="ic" data-ic="arrow-left"></span>返回详情</a>
+            </div>
+          </div>
+
+          <div class="playground">
+            <section class="card play-card">
+              <div class="play-head">
+                <span class="play-title"><span class="ic" data-ic="edit"></span>测试输入</span>
+                <span class="status-badge sky">用户消息</span>
+              </div>
+              <div class="play-body">
+                <div class="field">
+                  <label class="label" for="test-input">输入一条用户消息</label>
+                  <textarea class="textarea" id="test-input" rows="5">你好，我昨天下的订单一直显示待发货，可以帮我查一下物流吗？订单号是 CG202612170086。</textarea>
+                  <div class="row-between">
+                    <span class="hint">已自动携带当前 Agent 配置与系统提示词</span>
+                    <span class="hint"><b id="char-count" class="c-text ff-display">39</b> / 2000</span>
+                  </div>
+                </div>
+                <div class="prompt-chip-row">
+                  <span class="hint mr-2">快捷用例</span>
+                  <button class="prompt-chip" type="button" data-toast="已填入测试用例：退换货政策咨询" data-toast-type="info">退换货政策咨询</button>
+                  <button class="prompt-chip" type="button" data-toast="已填入测试用例：发票开具流程" data-toast-type="info">发票开具流程</button>
+                  <button class="prompt-chip" type="button" data-toast="已填入测试用例：转人工客服" data-toast-type="info">转人工客服</button>
+                  <button class="prompt-chip" type="button" data-toast="已填入测试用例：超纲问题拒答" data-toast-type="info">超纲问题拒答</button>
+                </div>
+
+                <div class="divider"></div>
+                <div class="section-label"><span class="ic" data-ic="sliders"></span>本次调用参数</div>
+                <div class="param-row">
+                  <span class="param-pill">Model <b>DeepSeek-V3</b></span>
+                  <span class="param-pill">Temperature <b>0.7</b></span>
+                  <span class="param-pill">Max Tokens <b>2048</b></span>
+                  <span class="param-pill">RAG <b>Top K 5 · 0.70</b></span>
+                  <span class="param-pill">Tools <b>3 个已启用</b></span>
+                </div>
+
+                <div class="alert-strip mt-16"><span class="ic" data-ic="info"></span><span class="grow">测试环境将实时读取知识库最新索引；若知识库正在重建索引，可能命中旧分段。</span></div>
+              </div>
+              <div class="play-foot">
+                <span class="dash-foot-note"><span class="ic" data-ic="lock"></span>仅当前登录用户可见，不写入对话日志</span>
+                <button class="btn btn-primary" type="button" data-toast="已发送至测试环境，正在生成回复…" data-toast-type="info"><span class="ic" data-ic="send"></span>发送测试</button>
+              </div>
+            </section>
+
+            <section class="card play-card">
+              <div class="play-head">
+                <span class="play-title"><span class="ic" data-ic="message"></span>响应结果</span>
+                <span class="row"><span class="status-badge success"><span class="dot"></span>生成成功</span><button class="action-btn" type="button" title="复制回复" data-copy="您好，我已为您查询订单 CG202612170086：包裹正在仓库打包，预计今日 18:00 前发出。发出后可在「我的订单」中查看物流单号。"><span class="ic" data-ic="copy"></span></button></span>
+              </div>
+              <div class="play-body">
+                <div class="chat-thread">
+                  <div class="bubble-row user">
+                    <span class="bubble-avatar">用</span>
+                    <div>
+                      <div class="bubble">你好，我昨天下的订单一直显示待发货，可以帮我查一下物流吗？订单号是 CG202612170086。</div>
+                      <div class="bubble-meta justify-end">09:36:12 · 27 tokens</div>
+                    </div>
+                  </div>
+                  <div class="bubble-row bot">
+                    <span class="bubble-avatar">辰</span>
+                    <div>
+                      <div class="bubble">您好，我已为您查询订单 <b>CG202612170086</b>：包裹正在仓库打包，预计今日 18:00 前发出。发出后可在「我的订单」中查看物流单号。<br/><br/>根据《产品帮助中心 · 配送时效说明》，普通地区发货后 2–4 天送达；如明日 18:00 仍未更新物流，请回复「转人工」，我将为您升级工单。</div>
+                      <div class="bubble-meta">09:36:13 · 198 tokens · 1.18s</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="trace-strip">
+                  <span class="ic" data-ic="database"></span>知识库命中 <b>3</b> 段
+                  <span class="sep"></span>
+                  <span class="ic" data-ic="wrench"></span>工具调用 <b>1</b> 次
+                  <span class="sep"></span>
+                  <span class="ic" data-ic="cpu"></span>DeepSeek-V3
+                  <span class="sep"></span>
+                  <span class="ic" data-ic="clock"></span>首字延迟 <b>0.42s</b>
+                  <span class="sep"></span>
+                  总计 <b>486</b> tokens
+                </div>
+
+                <div class="divider"></div>
+                <div class="section-label"><span class="ic" data-ic="activity"></span>本次调用链路</div>
+                <div class="trace-steps">
+                  <div class="trace-step">
+                    <span class="trace-step-ic"><span class="ic" data-ic="send"></span></span>
+                    <div class="trace-step-main">
+                      <div class="trace-step-head">意图识别与参数抽取 <span>86 ms</span></div>
+                      <div class="trace-step-desc">识别意图：order_logistics_query；抽取订单号 CG202612170086</div>
+                    </div>
+                  </div>
+                  <div class="trace-step">
+                    <span class="trace-step-ic"><span class="ic" data-ic="database"></span></span>
+                    <div class="trace-step-main">
+                      <div class="trace-step-head">知识库向量检索 <span>124 ms</span></div>
+                      <div class="trace-step-desc">命中 3 个分段 · 最高相似度 0.86 · 来源：产品帮助中心 / 配送时效说明</div>
+                    </div>
+                  </div>
+                  <div class="trace-step">
+                    <span class="trace-step-ic teal"><span class="ic" data-ic="wrench"></span></span>
+                    <div class="trace-step-main">
+                      <div class="trace-step-head">工具调用 · 订单状态查询 <span>240 ms</span></div>
+                      <div class="trace-step-desc">POST /internal/orders/CG202612170086 · 返回状态：打包中</div>
+                    </div>
+                  </div>
+                  <div class="trace-step">
+                    <span class="trace-step-ic"><span class="ic" data-ic="sparkles"></span></span>
+                    <div class="trace-step-main">
+                      <div class="trace-step-head">模型生成与响应组装 <span>730 ms</span></div>
+                      <div class="trace-step-desc">输入 288 tokens · 输出 198 tokens · 结束原因 stop</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

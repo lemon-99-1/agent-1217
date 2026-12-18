@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - RBAC 权限态演示</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="auth-states" data-nav="" data-title="RBAC 权限态演示" data-crumbs="系统管理;RBAC 权限态演示">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="shield"></span></span>RBAC 权限态演示</h1>
+              <p class="page-sub">切换演示角色，实时观察侧边栏菜单、页面操作按钮与路由权限的裁剪效果。对应 PRD V3 第 6.4 节、附录 A 与验收项 AC10 / AC11。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-blue">菜单控制</span>
+                <span class="tag tag-sky">路由守卫</span>
+                <span class="tag tag-teal">按钮级权限</span>
+                <span class="tag tag-outline">403 / 401 区分</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="dashboard.html"><span class="ic" data-ic="home"></span>返回工作台</a>
+            </div>
+          </div>
+
+          <div class="role-switch-bar">
+            <div class="role-switch-info">
+              <span class="ic" data-ic="user"></span>
+              <span>当前演示角色：<b id="demo-role-label">只读运营</b> · <span id="demo-role-desc">运营人员，仅拥有各模块查看权限</span> · <span id="demo-perm-count">9 项权限</span></span>
+            </div>
+            <div class="chips">
+              <button class="chip" type="button" data-demo-role="admin"><span class="ic ic-xs" data-ic="shield"></span>管理员</button>
+              <button class="chip" type="button" data-demo-role="operator"><span class="ic ic-xs" data-ic="eye"></span>只读运营</button>
+              <button class="chip" type="button" data-demo-role="provider"><span class="ic ic-xs" data-ic="globe"></span>仅供应商</button>
+            </div>
+          </div>
+
+          <div class="demo-strip">
+            <section class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="bot"></span>操作按钮权限态</h2>
+                  <p class="card-desc">以 Agent 列表与用户管理中的操作为例：无权限的操作按钮不渲染，而不是置灰</p>
+                </div>
+                <span class="tag tag-outline">按钮级权限</span>
+              </div>
+              <div class="card-body">
+                <div class="alert-strip" data-role-show="admin"><span class="ic" data-ic="check-circle"></span><span class="grow">管理员（is_superuser = true）：跳过权限码校验，下方全部操作按钮可见。</span></div>
+                <div class="alert-strip" data-role-show="operator"><span class="ic" data-ic="info"></span><span class="grow">只读运营：仅保留查看类按钮；新建 / 编辑 / 启停 / 发布 / 回滚 / 删除 / 分配等写操作按钮不渲染。</span></div>
+                <div class="alert-strip amber" data-role-show="provider"><span class="ic" data-ic="info"></span><span class="grow">仅供应商（仅 provider:list）：没有 Agent 与用户权限，下列按钮全部不渲染；左侧菜单也相应隐藏。</span></div>
+
+                <div class="section-label mt-16"><span class="ic" data-ic="bot"></span>Agent 管理 · 行操作与主操作</div>
+                <div class="row wrap gap-8">
+                  <button class="btn btn-primary btn-sm" type="button" data-perm="agent:create" data-toast="新建 Agent（需要 agent:create）" data-toast-type="info"><span class="ic" data-ic="plus"></span>新建 Agent</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="agent:list" data-toast="查看详情（需要 agent:list）" data-toast-type="info"><span class="ic" data-ic="eye"></span>查看详情</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="agent:update"><span class="ic" data-ic="edit"></span>编辑</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="agent:start"><span class="ic" data-ic="play"></span>启动</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="agent:stop"><span class="ic" data-ic="pause"></span>停止</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="agent:publish"><span class="ic" data-ic="rocket"></span>发布</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="agent:rollback"><span class="ic" data-ic="rotate"></span>回滚</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="agent:delete"><span class="ic" data-ic="trash"></span>删除</button>
+                </div>
+
+                <div class="section-label mt-16"><span class="ic" data-ic="users"></span>系统管理 · 用户 / 角色 / 权限</div>
+                <div class="row wrap gap-8">
+                  <button class="btn btn-primary btn-sm" type="button" data-perm="user:create"><span class="ic" data-ic="plus"></span>新建用户</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="user:list" data-toast="查看用户列表（需要 user:list）" data-toast-type="info"><span class="ic" data-ic="eye"></span>查看用户</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="user:delete"><span class="ic" data-ic="trash"></span>删除用户</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="role:assign"><span class="ic" data-ic="shield"></span>分配角色</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="role:assign-permission"><span class="ic" data-ic="lock"></span>分配权限</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="role:create"><span class="ic" data-ic="plus"></span>新建角色</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="permission:delete"><span class="ic" data-ic="trash"></span>删除权限</button>
+                </div>
+
+                <div class="section-label mt-16"><span class="ic" data-ic="wrench"></span>业务模块写操作</div>
+                <div class="row wrap gap-8">
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="prompt:publish"><span class="ic" data-ic="rocket"></span>发布 Prompt</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="knowledge:upload"><span class="ic" data-ic="upload"></span>上传文档</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="knowledge:test"><span class="ic" data-ic="flask"></span>检索测试</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="tool:create"><span class="ic" data-ic="plus"></span>注册工具</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="provider:test"><span class="ic" data-ic="flask"></span>测试连接</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-perm="model:create"><span class="ic" data-ic="plus"></span>添加模型</button>
+                </div>
+
+                <div class="divider"></div>
+                <div class="row wrap">
+                  <button class="btn btn-quiet-danger btn-sm" type="button" data-toast="无权限执行该操作（业务码 403），停留在当前页" data-toast-type="warn"><span class="ic" data-ic="lock"></span>模拟无权限调用（403 提示）</button>
+                  <span class="hint">模拟绕过前端直接调用接口：后端仍会返回业务码 403，前端仅提示、不跳转登录。</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="list"></span>菜单与路由权限矩阵</h2>
+                  <p class="card-desc">实时按当前角色的权限码计算；「仅需登录」的菜单对所有已登录用户始终可见</p>
+                </div>
+                <span class="status-badge blue"><span class="dot"></span>实时计算</span>
+              </div>
+              <div class="card-body">
+                <table class="perm-matrix-table">
+                  <thead><tr><th>菜单 / 路由</th><th>所需权限</th><th class="text-right">当前结果</th></tr></thead>
+                  <tbody>
+                    <tr><td>工作台 <span class="faint">/</span></td><td><span class="hint">仅需登录</span></td><td class="text-right"><span class="matrix-state yes" data-has-perm="">可见</span></td></tr>
+                    <tr><td>Agent 管理 <span class="faint">/agents</span></td><td><span class="code-inline">agent:list</span></td><td class="text-right"><span class="matrix-state" data-has-perm="agent:list">可见</span></td></tr>
+                    <tr><td>模型管理 <span class="faint">/models</span></td><td><span class="code-inline">model:list</span> 或 <span class="code-inline">provider:list</span></td><td class="text-right"><span class="matrix-state" data-has-any="model:list,provider:list">可见</span></td></tr>
+                    <tr><td>Prompt 管理 <span class="faint">/prompts</span></td><td><span class="code-inline">prompt:list</span></td><td class="text-right"><span class="matrix-state" data-has-perm="prompt:list">可见</span></td></tr>
+                    <tr><td>知识库 <span class="faint">/knowledge</span></td><td><span class="code-inline">knowledge:list</span></td><td class="text-right"><span class="matrix-state" data-has-perm="knowledge:list">可见</span></td></tr>
+                    <tr><td>工具管理 <span class="faint">/tools</span></td><td><span class="code-inline">tool:list</span></td><td class="text-right"><span class="matrix-state" data-has-perm="tool:list">可见</span></td></tr>
+                    <tr><td>对话日志 / 数据统计</td><td><span class="hint">仅需登录（后端未实现）</span></td><td class="text-right"><span class="matrix-state yes" data-has-perm="">可见</span></td></tr>
+                    <tr><td>用户管理 <span class="faint">/system/users</span></td><td><span class="code-inline">user:list</span></td><td class="text-right"><span class="matrix-state" data-has-perm="user:list">可见</span></td></tr>
+                    <tr><td>角色管理 <span class="faint">/system/roles</span></td><td><span class="code-inline">role:list</span></td><td class="text-right"><span class="matrix-state" data-has-perm="role:list">可见</span></td></tr>
+                    <tr><td>权限管理 <span class="faint">/system/permissions</span></td><td><span class="code-inline">permission:list</span></td><td class="text-right"><span class="matrix-state" data-has-perm="permission:list">可见</span></td></tr>
+                    <tr><td>API 密钥 / 审计 / 告警 / 配置</td><td><span class="hint">仅需登录（后端未实现）</span></td><td class="text-right"><span class="matrix-state yes" data-has-perm="">可见</span></td></tr>
+                  </tbody>
+                </table>
+                <div class="alert-strip mt-12"><span class="ic" data-ic="cpu"></span><span class="grow">模型管理入口分支：<b id="model-entry-note">→ /models/providers（直接进入供应商管理）</b></span></div>
+                <div class="alert-strip mt-8"><span class="ic" data-ic="info"></span><span class="grow">「系统管理」父级菜单始终显示：其下的 API 密钥、审计日志、告警规则、系统配置仅需登录，对所有已登录用户可见。</span></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="grid grid-2 mt-16">
+            <section class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="lock"></span>无权限访问页预览</h2>
+                  <p class="card-desc">直接访问无权限路由时展示提示页，不渲染业务内容，也不自动重定向</p>
+                </div>
+                <span class="tag tag-outline">PermissionRoute</span>
+              </div>
+              <div class="card-body">
+                <div class="no-access-card">
+                  <div class="no-access-ic"><span class="ic" data-ic="lock"></span></div>
+                  <h3>无权限访问</h3>
+                  <p>你当前的角色没有访问「创建 Agent」页面所需的 <span class="code-inline">agent:create</span> 权限。如需访问，请联系管理员为你的角色分配对应权限。<br/><span class="faint">示例路由：/agents/create · 路由守卫只校验该路由自身权限码</span></p>
+                  <div class="row justify-center">
+                    <button class="btn btn-secondary" type="button" data-toast="已提交权限申请，等待管理员审批（原型演示）" data-toast-type="info"><span class="ic" data-ic="send"></span>申请权限</button>
+                    <a class="btn btn-primary" href="dashboard.html"><span class="ic" data-ic="home"></span>返回工作台</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head with-border">
+                <div>
+                  <h2 class="card-title"><span class="ic" data-ic="info"></span>401 / 403 错误处理</h2>
+                  <p class="card-desc">业务码严格区分：403 仅提示无权限，不跳转登录</p>
+                </div>
+                <span class="tag tag-amber">AC7 · AC11</span>
+              </div>
+              <div class="card-body">
+                <div class="toast-preview">
+                  <span class="toast-ic"><span class="ic" data-ic="alert"></span></span>
+                  <div class="grow"><b>无权限执行该操作</b><div class="hint" id="toast-role-text">只读运营：已按权限裁剪菜单与操作按钮</div></div>
+                  <span class="tag tag-slate">业务码 403</span>
+                </div>
+                <div class="alert-strip mt-12"><span class="ic" data-ic="shield"></span><span class="grow"><b>403 已登录无权限：</b>HTTP 200 + 业务码 403，停留在当前页并提示「无权限执行该操作」，不清除 token。</span></div>
+                <div class="alert-strip mt-8"><span class="ic" data-ic="logout"></span><span class="grow"><b>401 未登录 / token 过期 / 账号禁用：</b>清除本地 token 并跳转 <span class="code-inline">/login</span>。</span></div>
+                <div class="demo-actions-grid mt-12">
+                  <button class="btn btn-quiet-danger" type="button" data-toast="无权限执行该操作（业务码 403），未清除登录态" data-toast-type="warn"><span class="ic" data-ic="alert"></span>触发 403 提示</button>
+                  <a class="btn btn-secondary" href="login.html"><span class="ic" data-ic="logout"></span>模拟 401 跳转登录</a>
+                </div>
+                <div class="alert-strip mt-12"><span class="ic" data-ic="clock"></span><span class="grow">权限变更生效：后端每次请求实时鉴权，角色/权限调整后下一次接口请求立即生效；前端菜单与按钮在刷新页面重新拉取 <span class="code-inline">/users/me</span> 后更新。</span></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="card mt-16">
+            <div class="card-head with-border">
+              <div>
+                <h2 class="card-title"><span class="ic" data-ic="users"></span>三种演示角色</h2>
+                <p class="card-desc">点击「切换到此角色」或直接打开带 <span class="code-inline">?role=</span> 参数的业务页面，整套原型都会按该角色裁剪菜单与按钮</p>
+              </div>
+              <span class="faint fs-12">数据来源：init_data.py 种子权限码目录</span>
+            </div>
+            <div class="card-body">
+              <div class="grid grid-3">
+                <div class="role-card" data-demo-card="admin">
+                  <div class="role-card-head">
+                    <div><div class="role-name">管理员 <span class="tag tag-teal ml-4">超级管理员</span></div><span class="role-code">admin · is_superuser = true</span></div>
+                    <span class="badge-count">48 项</span>
+                  </div>
+                  <div class="role-desc">跳过全部权限码校验，全部菜单、路由与操作按钮可见；/users/me 返回数据库中全部 48 项权限码。</div>
+                  <div class="perm-cloud mb-10">
+                    <span class="tag tag-blue">全部菜单</span><span class="tag tag-sky">全部按钮</span><span class="tag tag-teal">任意受保护接口</span>
+                  </div>
+                  <div class="role-foot">
+                    <button class="btn btn-secondary btn-sm" type="button" data-demo-role="admin">切换到此角色</button>
+                    <a class="link-btn" href="agents.html?role=admin" data-no-role>打开示例页面 <span class="ic ic-xs" data-ic="arrow-right"></span></a>
+                  </div>
+                </div>
+
+                <div class="role-card" data-demo-card="operator">
+                  <div class="role-card-head">
+                    <div><div class="role-name">只读运营 <span class="tag tag-sky ml-4">默认只读</span></div><span class="role-code">operator · 9 项查看权限</span></div>
+                    <span class="badge-count">9 项</span>
+                  </div>
+                  <div class="role-desc">可见工作台、Agent / Prompt / 知识库 / 工具 / 模型查看页、用户 / 角色 / 权限查看页，以及全部「仅需登录」页面；创建类路由显示无权限访问提示。</div>
+                  <div class="perm-cloud mb-10">
+                    <span class="tag tag-blue">所有查看菜单</span><span class="tag tag-amber">写按钮隐藏</span><span class="tag tag-outline">仅登录页可见</span>
+                  </div>
+                  <div class="role-foot">
+                    <button class="btn btn-secondary btn-sm" type="button" data-demo-role="operator">切换到此角色</button>
+                    <a class="link-btn" href="agents.html?role=operator" data-no-role>打开只读示例 <span class="ic ic-xs" data-ic="arrow-right"></span></a>
+                  </div>
+                </div>
+
+                <div class="role-card" data-demo-card="provider">
+                  <div class="role-card-head">
+                    <div><div class="role-name">仅供应商 <span class="tag tag-amber ml-4">单权限</span></div><span class="role-code">provider:list</span></div>
+                    <span class="badge-count">1 项</span>
+                  </div>
+                  <div class="role-desc">仅「模型管理」菜单可见并直接进入 <span class="mono">/models/providers</span>；Agent、Prompt、知识库、工具、用户、角色、权限菜单全部隐藏；工作台与仅需登录页面仍可见。</div>
+                  <div class="perm-cloud mb-10">
+                    <span class="tag tag-blue">模型管理直达供应商</span><span class="tag tag-amber">其余业务菜单隐藏</span>
+                  </div>
+                  <div class="role-foot">
+                    <button class="btn btn-secondary btn-sm" type="button" data-demo-role="provider">切换到此角色</button>
+                    <a class="link-btn" href="providers.html?role=provider" data-no-role>打开供应商示例 <span class="ic ic-xs" data-ic="arrow-right"></span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

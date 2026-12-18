@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - Agent 管理</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="agents" data-nav="agents" data-title="Agent 管理" data-crumbs="Agent 管理">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="bot"></span></span>Agent 管理</h1>
+              <p class="page-sub">统一管理智能体的模型、提示词、知识库与工具配置，完成启停、发布与版本回滚。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="列表已刷新，数据更新于 09:32" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新</button>
+              <a class="btn btn-primary" href="agent-form.html" data-perm="agent:create"><span class="ic" data-ic="plus"></span>新建 Agent</a>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">Agent 总数</span><span class="stat-icon"><span class="ic" data-ic="bot"></span></span></div>
+              <div class="stat-value">12</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>+2</span>本月新增</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">运行中</span><span class="stat-icon"><span class="ic" data-ic="zap"></span></span></div>
+              <div class="stat-value">8</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>66.7%</span>占全部 Agent</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">草稿</span><span class="stat-icon"><span class="ic" data-ic="edit"></span></span></div>
+              <div class="stat-value">3</div>
+              <div class="stat-meta"><span class="delta flat">待发布</span>最近更新于 12-17</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">异常</span><span class="stat-icon"><span class="ic" data-ic="alert"></span></span></div>
+              <div class="stat-value">1</div>
+              <div class="stat-meta"><span class="delta down">需关注</span>模型调用超时</div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索 Agent 名称或描述" data-filter="keyword" /></div>
+                  <select class="select select-sm" data-filter="type" aria-label="按类型筛选">
+                    <option value="">全部类型</option>
+                    <option value="conversation">对话型</option>
+                    <option value="tool">工具型</option>
+                    <option value="analysis">分析型</option>
+                    <option value="creative">创作型</option>
+                    <option value="workflow">工作流</option>
+                  </select>
+                  <select class="select select-sm" data-filter="status" aria-label="按状态筛选">
+                    <option value="">全部状态</option>
+                    <option value="active">运行中</option>
+                    <option value="inactive">已停止</option>
+                    <option value="draft">草稿</option>
+                    <option value="error">异常</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">8</b> 条结果</span>
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="已按最近更新时间排序" data-toast-type="info"><span class="ic" data-ic="filter"></span>筛选与排序</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Agent</th>
+                    <th>类型</th>
+                    <th>状态</th>
+                    <th>关联模型</th>
+                    <th>版本</th>
+                    <th class="align-right">近 7 天调用</th>
+                    <th>成功率</th>
+                    <th>最近更新</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-type="conversation" data-f-status="active" data-search="智能客服助手 电商售前售后 对话型 deepseek-v3">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon deep"><span class="ic" data-ic="bot"></span></span>
+                        <div><a class="cell-title" href="agent-detail.html">智能客服助手</a><div class="cell-sub">电商售前售后智能应答与工单流转</div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-blue">对话型</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>运行中</span></td>
+                    <td>DeepSeek-V3</td>
+                    <td><span class="mono">v1.3</span></td>
+                    <td class="align-right"><span class="num strong">12,847</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-98-5"></span></span><span class="rate-val">98.5%</span></div></td>
+                    <td class="nowrap faint">12-18 09:20</td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="agent-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                        <a class="action-btn" href="agent-form.html?mode=edit" title="编辑 Agent" data-perm="agent:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn" type="button" title="停止 Agent" data-toast="已停止「智能客服助手」" data-toast-type="info" data-perm="agent:stop"><span class="ic" data-ic="pause"></span></button>
+                        <button class="action-btn amber" type="button" title="删除 Agent" data-confirm="删除「智能客服助手」后将同时移除其全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除「智能客服助手」" data-perm="agent:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-type="tool" data-f-status="active" data-search="代码审查助手 研发团队 工具型 claude sonnet 4">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon"><span class="ic" data-ic="code"></span></span>
+                        <div><a class="cell-title" href="agent-detail.html">代码审查助手</a><div class="cell-sub">合并请求静态检查、安全扫描与修改建议</div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-sky">工具型</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>运行中</span></td>
+                    <td>Claude Sonnet 4</td>
+                    <td><span class="mono">v1.2</span></td>
+                    <td class="align-right"><span class="num strong">8,234</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-97-1"></span></span><span class="rate-val">97.1%</span></div></td>
+                    <td class="nowrap faint">12-17 18:42</td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="agent-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                        <a class="action-btn" href="agent-form.html?mode=edit" title="编辑 Agent" data-perm="agent:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn" type="button" title="停止 Agent" data-toast="已停止「代码审查助手」" data-toast-type="info" data-perm="agent:stop"><span class="ic" data-ic="pause"></span></button>
+                        <button class="action-btn amber" type="button" title="删除 Agent" data-confirm="删除「代码审查助手」后将同时移除其全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除「代码审查助手」" data-perm="agent:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-type="creative" data-f-status="draft" data-search="营销文案生成器 品牌营销 创作型 gpt-4o">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon amber"><span class="ic" data-ic="sparkles"></span></span>
+                        <div><a class="cell-title" href="agent-detail.html">营销文案生成器</a><div class="cell-sub">多平台营销文案与活动脚本批量生成</div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-blue">创作型</span></td>
+                    <td><span class="status-badge sky"><span class="dot"></span>草稿</span></td>
+                    <td>GPT-4o</td>
+                    <td><span class="mono">v1.1</span></td>
+                    <td class="align-right"><span class="num strong">5,632</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill mid w-p-95-2"></span></span><span class="rate-val">95.2%</span></div></td>
+                    <td class="nowrap faint">12-16 15:10</td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="agent-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                        <a class="action-btn" href="agent-form.html?mode=edit" title="编辑 Agent" data-perm="agent:update"><span class="ic" data-ic="edit"></span></a>
+                        <a class="action-btn" href="agent-versions.html" title="查看版本"><span class="ic" data-ic="rotate"></span></a>
+                        <button class="action-btn amber" type="button" title="删除 Agent" data-confirm="删除「营销文案生成器」后将同时移除其全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除「营销文案生成器」" data-perm="agent:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-type="analysis" data-f-status="error" data-search="数据分析助手 经营报表 分析型 qwen-max">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon slate"><span class="ic" data-ic="chart"></span></span>
+                        <div><a class="cell-title" href="agent-detail.html">数据分析助手</a><div class="cell-sub">自然语言查询经营数据并生成分析结论</div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-slate">分析型</span></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>异常</span></td>
+                    <td>Qwen-Max</td>
+                    <td><span class="mono">v1.0</span></td>
+                    <td class="align-right"><span class="num strong">4,521</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill warn w-p-91-8"></span></span><span class="rate-val">91.8%</span></div></td>
+                    <td class="nowrap faint">12-18 08:56</td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="agent-monitor.html" title="查看监控"><span class="ic" data-ic="activity"></span></a>
+                        <a class="action-btn" href="agent-form.html?mode=edit" title="编辑 Agent" data-perm="agent:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn" type="button" title="重启 Agent" data-toast="正在重启「数据分析助手」…" data-toast-type="info" data-perm="agent:start"><span class="ic" data-ic="refresh"></span></button>
+                        <button class="action-btn amber" type="button" title="删除 Agent" data-confirm="删除「数据分析助手」后将同时移除其全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除「数据分析助手」" data-perm="agent:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-type="workflow" data-f-status="active" data-search="合同审阅顾问 法务 工作流 deepseek-v3">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon teal"><span class="ic" data-ic="file-text"></span></span>
+                        <div><a class="cell-title" href="agent-detail.html">合同审阅顾问</a><div class="cell-sub">合同条款风险识别、比对与修订建议</div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-outline">工作流</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>运行中</span></td>
+                    <td>DeepSeek-V3</td>
+                    <td><span class="mono">v2.0</span></td>
+                    <td class="align-right"><span class="num strong">3,976</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-96-4"></span></span><span class="rate-val">96.4%</span></div></td>
+                    <td class="nowrap faint">12-17 11:05</td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="agent-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                        <a class="action-btn" href="agent-form.html?mode=edit" title="编辑 Agent" data-perm="agent:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn" type="button" title="停止 Agent" data-toast="已停止「合同审阅顾问」" data-toast-type="info" data-perm="agent:stop"><span class="ic" data-ic="pause"></span></button>
+                        <button class="action-btn amber" type="button" title="删除 Agent" data-confirm="删除「合同审阅顾问」后将同时移除其全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除「合同审阅顾问」" data-perm="agent:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-type="conversation" data-f-status="draft" data-search="知识库问答员 内部知识检索 对话型 未绑定模型">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon"><span class="ic" data-ic="database"></span></span>
+                        <div><a class="cell-title" href="agent-detail.html">知识库问答员</a><div class="cell-sub">基于内部知识库的问答与引用溯源</div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-blue">对话型</span></td>
+                    <td><span class="status-badge sky"><span class="dot"></span>草稿</span></td>
+                    <td class="faint">未绑定模型</td>
+                    <td><span class="mono">v0.4</span></td>
+                    <td class="align-right"><span class="num faint">—</span></td>
+                    <td><span class="faint">—</span></td>
+                    <td class="nowrap faint">12-17 16:30</td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="agent-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                        <a class="action-btn" href="agent-form.html?mode=edit" title="编辑 Agent" data-perm="agent:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn amber" type="button" title="删除 Agent" data-confirm="删除「知识库问答员」后将同时移除其全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除「知识库问答员」" data-perm="agent:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-type="workflow" data-f-status="active" data-search="会议纪要助理 语音转写 工作流 gpt-4o mini">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon"><span class="ic" data-ic="message"></span></span>
+                        <div><a class="cell-title" href="agent-detail.html">会议纪要助理</a><div class="cell-sub">录音转写、议题提炼与待办事项拆解</div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-outline">工作流</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>运行中</span></td>
+                    <td>GPT-4o mini</td>
+                    <td><span class="mono">v1.4</span></td>
+                    <td class="align-right"><span class="num strong">3,102</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill good w-p-97-8"></span></span><span class="rate-val">97.8%</span></div></td>
+                    <td class="nowrap faint">12-15 10:22</td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="agent-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                        <a class="action-btn" href="agent-form.html?mode=edit" title="编辑 Agent" data-perm="agent:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn" type="button" title="停止 Agent" data-toast="已停止「会议纪要助理」" data-toast-type="info" data-perm="agent:stop"><span class="ic" data-ic="pause"></span></button>
+                        <button class="action-btn amber" type="button" title="删除 Agent" data-confirm="删除「会议纪要助理」后将同时移除其全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除「会议纪要助理」" data-perm="agent:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-type="analysis" data-f-status="draft" data-search="招聘筛选助手 人力资源 分析型 qwen-max">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon slate"><span class="ic" data-ic="users"></span></span>
+                        <div><a class="cell-title" href="agent-detail.html">招聘筛选助手</a><div class="cell-sub">简历要点提取与岗位匹配度初筛</div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-slate">分析型</span></td>
+                    <td><span class="status-badge sky"><span class="dot"></span>草稿</span></td>
+                    <td>Qwen-Max</td>
+                    <td><span class="mono">v1.0</span></td>
+                    <td class="align-right"><span class="num strong">2,186</span></td>
+                    <td><div class="rate-bar"><span class="rate-track"><span class="rate-fill mid w-p-94-6"></span></span><span class="rate-val">94.6%</span></div></td>
+                    <td class="nowrap faint">12-12 14:08</td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="agent-detail.html" title="查看详情"><span class="ic" data-ic="eye"></span></a>
+                        <a class="action-btn" href="agent-form.html?mode=edit" title="编辑 Agent" data-perm="agent:update"><span class="ic" data-ic="edit"></span></a>
+                        <a class="action-btn" href="agent-versions.html" title="查看版本"><span class="ic" data-ic="rotate"></span></a>
+                        <button class="action-btn amber" type="button" title="删除 Agent" data-confirm="删除「招聘筛选助手」后将同时移除其全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除「招聘筛选助手」" data-perm="agent:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 <b class="c-text">12</b> 个 Agent · 当前展示 8 条 · 数据更新于 09:32</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn" type="button" data-page-no="2">2</button>
+                <button class="page-btn" type="button" data-page-no="2" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

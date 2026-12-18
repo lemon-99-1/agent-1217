@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - UI 原型总览</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body class="gallery-body" data-page="gallery">
+  <div class="gallery-wrap">
+
+    <header class="gallery-top">
+      <a class="auth-brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="idx-logo-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3E97F3"/><stop offset="0.55" stop-color="#1A69DC"/><stop offset="1" stop-color="#0E4E9E"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#idx-logo-bg)"/>
+          <rect x="1" y="1" width="38" height="38" rx="11" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+          <path d="M10.5 25.5a9.5 9.5 0 0 1 19 0M8 25.5h24" stroke="#EAF8FF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20 8.5v3M29.5 11.6l-2 2.1M10.5 11.6l2 2.1" stroke="#D7F2FF" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="20" cy="18.6" r="3" fill="#F4FCFF"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">辰光<em>Agent</em></span>
+          <span class="brand-sub">UI 原型 · Glacier Dawn / 冰川晨光</span>
+        </span>
+      </a>
+      <nav class="gallery-nav" aria-label="总览导航">
+        <a href="#sec-auth">登录与权限</a>
+        <a href="#sec-build">智能构建</a>
+        <a href="#sec-insight">洞察</a>
+        <a href="#sec-system">系统管理</a>
+        <a class="btn btn-primary btn-sm" href="login.html">打开登录页 <span class="ic" data-ic="arrow-right"></span></a>
+      </nav>
+    </header>
+
+    <section class="gallery-hero">
+      <div class="gallery-hero-grid">
+        <div>
+          <span class="auth-kicker"><i></i>辰光 Agent 平台 · 高保真静态 UI 原型 V3.0</span>
+          <h1>企业级智能体平台，<span>一套克制而明亮的淡蓝设计系统。</span></h1>
+          <p>基于《产品需求文档 V3》与 11 份模块实施计划书设计，覆盖登录、工作台、Agent、模型与供应商、Prompt、知识库、工具、对话日志、数据统计、系统管理与 RBAC 权限态演示，共 39 个 HTML 页面（38 个业务与状态页面 + 总览索引）与 41 张 2× 高清 PNG（整页截图 + 封面）。</p>
+          <div class="gallery-meta">
+            <div class="gallery-meta-item"><span>HTML 页面</span><b>39 个</b></div>
+            <div class="gallery-meta-item"><span>高清截图</span><b>41 张 · 2×</b></div>
+            <div class="gallery-meta-item"><span>页面跳转</span><b>全部可点击</b></div>
+            <div class="gallery-meta-item"><span>数据</span><b>中文模拟数据</b></div>
+          </div>
+          <div class="gallery-subnav">
+            <a href="login.html">登录页</a>
+            <a href="dashboard.html">工作台</a>
+            <a href="agents.html">Agent 管理</a>
+            <a href="auth-states.html?role=operator">RBAC 权限态演示</a>
+            <a href="README.md">原型说明</a>
+          </div>
+        </div>
+        <div class="gallery-hero-art">
+          <img src="screenshots/agents.png" alt="Agent 管理页面截图" />
+          <span class="art-tag">Agent 管理 · 列表页（1600px 视口 / 2× 输出）</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="gallery-sec-head">
+        <h2>设计系统 · Glacier Dawn</h2>
+        <span>淡蓝商业科技主题：深墨蓝侧栏 + 冰川蓝主色 + 晨光层叠光晕；不使用红 / 粉 / 高饱和异色，失败与告警统一采用琥珀色</span>
+      </div>
+      <div class="grid grid-4">
+        <div class="card"><div class="card-body">
+          <div class="section-label"><span class="ic" data-ic="sparkles"></span>核心色板</div>
+          <div class="palette-row mb-10">
+            <span class="swatch sw-ink" title="#0A213B"></span>
+            <span class="swatch sw-blue" title="#1A69DC"></span>
+            <span class="swatch sw-sky" title="#68C8EE"></span>
+            <span class="swatch sw-ice" title="#E6F4FC"></span>
+            <span class="swatch sw-canvas" title="#F1F7FC"></span>
+            <span class="swatch sw-teal" title="#0B9784"></span>
+            <span class="swatch sw-amber" title="#BE780B"></span>
+          </div>
+          <div class="hint">#0A213B · #1A69DC · #68C8EE · #E6F4FC · #F1F7FC · #0B9784 · #BE780B</div>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <div class="section-label"><span class="ic" data-ic="file-text"></span>字体层级</div>
+          <div class="fs-24 fw-700 c-ink-900 lh-125">页面标题 25px</div>
+          <div class="num fs-26 c-ink-900 mt-4">12,487 <span class="fs-12 ff-sans c-text-3">Bahnschrift 数字</span></div>
+          <div class="hint mt-4">中文：Microsoft YaHei UI / PingFang SC · 代码：Cascadia Code</div>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <div class="section-label"><span class="ic" data-ic="layers"></span>布局骨架</div>
+          <div class="hint lh-18">侧边栏 252px 固定 · 顶栏 64px 毛玻璃 · 内容区最大 1380px 居中 · 卡片圆角 14px · 8px 间距体系 · 仅面向 PC（≥1280px 最佳）</div>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <div class="section-label"><span class="ic" data-ic="shield"></span>权限演示</div>
+          <div class="hint lh-18">任意页面加 <span class="code-inline">?role=operator</span> 或 <span class="code-inline">?role=provider</span> 即可观察菜单与按钮裁剪；<a class="link-btn" href="auth-states.html?role=operator">进入权限态演示</a></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="sec-auth">
+      <div class="gallery-sec-head">
+        <h2>登录、权限与个人</h2>
+        <span>05 个页面 · 公开 / 仅需登录</span>
+      </div>
+      <div class="gallery-grid">
+        <a class="shot-card" href="login.html">
+          <div class="shot-thumb"><img src="screenshots/login.png" alt="登录页" /></div>
+          <div class="shot-meta"><div><div class="shot-title">登录</div><div class="shot-path">/login · 公开</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="dashboard.html">
+          <div class="shot-thumb"><img src="screenshots/dashboard.png" alt="工作台" /></div>
+          <div class="shot-meta"><div><div class="shot-title">工作台</div><div class="shot-path">/ · 仅需登录</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="auth-states.html?role=operator">
+          <div class="shot-thumb"><img src="screenshots/auth-states.png" alt="RBAC 权限态演示" /></div>
+          <div class="shot-meta"><div><div class="shot-title">RBAC 权限态演示</div><div class="shot-path">/auth-states · 角色切换 / 403 / 无权限页</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="profile.html">
+          <div class="shot-thumb"><img src="screenshots/profile.png" alt="个人中心" /></div>
+          <div class="shot-meta"><div><div class="shot-title">个人中心</div><div class="shot-path">/profile · 仅需登录</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="settings.html">
+          <div class="shot-thumb"><img src="screenshots/settings.png" alt="个人设置" /></div>
+          <div class="shot-meta"><div><div class="shot-title">个人设置</div><div class="shot-path">/settings · 仅需登录</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="sec-build">
+      <div class="gallery-sec-head">
+        <h2>智能构建 · Agent / 模型 / Prompt / 知识库 / 工具</h2>
+        <span>22 个页面 · 对应 agent:* / model:* / provider:* / prompt:* / knowledge:* / tool:* 权限</span>
+      </div>
+      <div class="gallery-grid">
+        <a class="shot-card" href="agents.html">
+          <div class="shot-thumb"><img src="screenshots/agents.png" alt="Agent 管理" /></div>
+          <div class="shot-meta"><div><div class="shot-title">Agent 管理</div><div class="shot-path">/agents · agent:list</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="agent-form.html">
+          <div class="shot-thumb"><img src="screenshots/agent-form.png" alt="新建 Agent" /></div>
+          <div class="shot-meta"><div><div class="shot-title">新建 / 编辑 Agent</div><div class="shot-path">/agents/create · agent:create / update</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="agent-detail.html">
+          <div class="shot-thumb"><img src="screenshots/agent-detail.png" alt="Agent 详情" /></div>
+          <div class="shot-meta"><div><div class="shot-title">Agent 详情</div><div class="shot-path">/agents/:id · 配置摘要与发布</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="agent-test.html">
+          <div class="shot-thumb"><img src="screenshots/agent-test.png" alt="Agent 在线测试" /></div>
+          <div class="shot-meta"><div><div class="shot-title">Agent 在线测试</div><div class="shot-path">/agents/:id/test · 对话与调用链路</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="agent-versions.html">
+          <div class="shot-thumb"><img src="screenshots/agent-versions.png" alt="Agent 版本管理" /></div>
+          <div class="shot-meta"><div><div class="shot-title">Agent 版本管理</div><div class="shot-path">/agents/:id/versions · 快照与回滚</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="agent-monitor.html">
+          <div class="shot-thumb"><img src="screenshots/agent-monitor.png" alt="Agent 运行监控" /></div>
+          <div class="shot-meta"><div><div class="shot-title">Agent 运行监控</div><div class="shot-path">/agents/:id/monitor · 延迟与错误分布</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="models.html">
+          <div class="shot-thumb"><img src="screenshots/models.png" alt="模型管理" /></div>
+          <div class="shot-meta"><div><div class="shot-title">模型管理</div><div class="shot-path">/models · model:list</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="model-form.html">
+          <div class="shot-thumb"><img src="screenshots/model-form.png" alt="添加模型" /></div>
+          <div class="shot-meta"><div><div class="shot-title">添加 / 编辑模型</div><div class="shot-path">/models/create · model:create / update</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="model-test.html">
+          <div class="shot-thumb"><img src="screenshots/model-test.png" alt="模型测试" /></div>
+          <div class="shot-meta"><div><div class="shot-title">模型测试</div><div class="shot-path">/models/:id/test · 对话 Playground</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="providers.html">
+          <div class="shot-thumb"><img src="screenshots/providers.png" alt="供应商管理" /></div>
+          <div class="shot-meta"><div><div class="shot-title">供应商管理</div><div class="shot-path">/models/providers · provider:list</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="prompts.html">
+          <div class="shot-thumb"><img src="screenshots/prompts.png" alt="Prompt 管理" /></div>
+          <div class="shot-meta"><div><div class="shot-title">Prompt 管理</div><div class="shot-path">/prompts · prompt:list</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="prompt-form.html">
+          <div class="shot-thumb"><img src="screenshots/prompt-form.png" alt="新建 Prompt" /></div>
+          <div class="shot-meta"><div><div class="shot-title">新建 / 编辑 Prompt</div><div class="shot-path">/prompts/create · 变量定义与实时预览</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="prompt-versions.html">
+          <div class="shot-thumb"><img src="screenshots/prompt-versions.png" alt="Prompt 版本历史" /></div>
+          <div class="shot-meta"><div><div class="shot-title">Prompt 版本历史</div><div class="shot-path">/prompts/:id/versions · 正文快照与回滚</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="knowledge.html">
+          <div class="shot-thumb"><img src="screenshots/knowledge.png" alt="知识库" /></div>
+          <div class="shot-meta"><div><div class="shot-title">知识库</div><div class="shot-path">/knowledge · knowledge:list</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="knowledge-form.html">
+          <div class="shot-thumb"><img src="screenshots/knowledge-form.png" alt="新建知识库" /></div>
+          <div class="shot-meta"><div><div class="shot-title">新建知识库</div><div class="shot-path">/knowledge/create · 分段与检索策略</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="knowledge-detail.html">
+          <div class="shot-thumb"><img src="screenshots/knowledge-detail.png" alt="知识库详情" /></div>
+          <div class="shot-meta"><div><div class="shot-title">知识库详情</div><div class="shot-path">/knowledge/:id · 文档 / 概览 / 配置</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="knowledge-segments.html">
+          <div class="shot-thumb"><img src="screenshots/knowledge-segments.png" alt="分段管理" /></div>
+          <div class="shot-meta"><div><div class="shot-title">分段管理</div><div class="shot-path">/knowledge/:id/segments · 编辑与重试</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="knowledge-test.html">
+          <div class="shot-thumb"><img src="screenshots/knowledge-test.png" alt="检索测试" /></div>
+          <div class="shot-meta"><div><div class="shot-title">检索测试</div><div class="shot-path">/knowledge/:id/test · 命中分段与相似度</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="tools.html">
+          <div class="shot-thumb"><img src="screenshots/tools.png" alt="工具管理" /></div>
+          <div class="shot-meta"><div><div class="shot-title">工具管理</div><div class="shot-path">/tools · tool:list</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="tool-form.html">
+          <div class="shot-thumb"><img src="screenshots/tool-form.png" alt="注册工具" /></div>
+          <div class="shot-meta"><div><div class="shot-title">注册 / 编辑工具</div><div class="shot-path">/tools/create · Function Calling 定义</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="tool-detail.html">
+          <div class="shot-thumb"><img src="screenshots/tool-detail.png" alt="工具详情" /></div>
+          <div class="shot-meta"><div><div class="shot-title">工具详情与测试</div><div class="shot-path">/tools/:id · 测试调用 JSON</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="sec-insight">
+      <div class="gallery-sec-head">
+        <h2>洞察 · 对话日志与数据统计</h2>
+        <span>05 个页面 · 仅需登录（后端模块待实现，页面为演示数据）</span>
+      </div>
+      <div class="gallery-grid">
+        <a class="shot-card" href="conversations.html">
+          <div class="shot-thumb"><img src="screenshots/conversations.png" alt="对话日志" /></div>
+          <div class="shot-meta"><div><div class="shot-title">对话日志</div><div class="shot-path">/conversations · 筛选与满意度</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="conversation-detail.html">
+          <div class="shot-thumb"><img src="screenshots/conversation-detail.png" alt="对话详情" /></div>
+          <div class="shot-meta"><div><div class="shot-title">对话详情</div><div class="shot-path">/conversations/:id · 轮次与链路追踪</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="analytics.html">
+          <div class="shot-thumb"><img src="screenshots/analytics.png" alt="数据统计" /></div>
+          <div class="shot-meta"><div><div class="shot-title">用量概览</div><div class="shot-path">/analytics · 趋势与模型分布</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="analytics-costs.html">
+          <div class="shot-thumb"><img src="screenshots/analytics-costs.png" alt="费用分析" /></div>
+          <div class="shot-meta"><div><div class="shot-title">费用分析</div><div class="shot-path">/analytics/costs · 预算与模型明细</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="analytics-evaluation.html">
+          <div class="shot-thumb"><img src="screenshots/analytics-evaluation.png" alt="效果评估" /></div>
+          <div class="shot-meta"><div><div class="shot-title">效果评估</div><div class="shot-path">/analytics/evaluation · 满意度与问题对话</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="sec-system">
+      <div class="gallery-sec-head">
+        <h2>系统管理 · RBAC 与平台配置</h2>
+        <span>07 个页面 · 用户 / 角色 / 权限受权限码保护，扩展页仅需登录</span>
+      </div>
+      <div class="gallery-grid">
+        <a class="shot-card" href="system-users.html">
+          <div class="shot-thumb"><img src="screenshots/system-users.png" alt="用户管理" /></div>
+          <div class="shot-meta"><div><div class="shot-title">用户管理</div><div class="shot-path">/system/users · 分配角色</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="system-roles.html">
+          <div class="shot-thumb"><img src="screenshots/system-roles.png" alt="角色管理" /></div>
+          <div class="shot-meta"><div><div class="shot-title">角色管理</div><div class="shot-path">/system/roles · 按模块分配权限</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="system-permissions.html">
+          <div class="shot-thumb"><img src="screenshots/system-permissions.png" alt="权限管理" /></div>
+          <div class="shot-meta"><div><div class="shot-title">权限管理</div><div class="shot-path">/system/permissions · 48 个权限码</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="system-api-keys.html">
+          <div class="shot-thumb"><img src="screenshots/system-api-keys.png" alt="API 密钥" /></div>
+          <div class="shot-meta"><div><div class="shot-title">API 密钥</div><div class="shot-path">/system/api-keys · 脱敏与轮换</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="system-audit.html">
+          <div class="shot-thumb"><img src="screenshots/system-audit.png" alt="审计日志" /></div>
+          <div class="shot-meta"><div><div class="shot-title">审计日志</div><div class="shot-path">/system/audit · 含 403 拒绝记录</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="system-alerts.html">
+          <div class="shot-thumb"><img src="screenshots/system-alerts.png" alt="告警规则" /></div>
+          <div class="shot-meta"><div><div class="shot-title">告警规则</div><div class="shot-path">/system/alerts · 阈值与通知渠道</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+        <a class="shot-card" href="system-settings.html">
+          <div class="shot-thumb"><img src="screenshots/system-settings.png" alt="系统配置" /></div>
+          <div class="shot-meta"><div><div class="shot-title">系统配置</div><div class="shot-path">/system/settings · 模型默认与安全策略</div></div><span class="shot-arrow"><span class="ic" data-ic="arrow-up-right"></span></span></div>
+        </a>
+      </div>
+    </section>
+
+    <p class="gallery-foot">辰光 Agent 平台 UI 原型 V3.0 · 静态 HTML / CSS / JavaScript · 无构建依赖、无外部资源 · 页面与截图均由本地原型生成</p>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

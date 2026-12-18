@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 对话详情</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="conversation-detail" data-nav="conversations" data-title="对话详情" data-crumbs="对话日志|conversations.html;CV-20261218-0042">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="conversations.html">对话日志</a><span class="ic" data-ic="chevron-right"></span><span>CV-20261218-0042</span></div>
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="message"></span></span>对话详情 <span class="mono fs-13 fw-500 c-text-3">CV-20261218-0042</span></h1>
+              <p class="page-sub">用户周女士通过网页客服发起咨询，智能客服助手完成订单物流查询、配送时效解答与发票申请指引。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-blue">智能客服助手</span>
+                <span class="status-badge success"><span class="dot"></span>已解决</span>
+                <span class="tag tag-outline">4 轮对话</span>
+                <span class="tag tag-outline">满意度 5.0</span>
+                <span class="welcome-date"><span class="ic" data-ic="clock"></span>2026-12-18 09:38:02</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="已导出该对话的完整链路（JSON）" data-toast-type="success"><span class="ic" data-ic="download"></span>导出对话</button>
+              <a class="btn btn-secondary" href="conversations.html"><span class="ic" data-ic="arrow-left"></span>返回列表</a>
+            </div>
+          </div>
+
+          <div class="meta-strip mb-16">
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="layers"></span>总 Token</div><div class="meta-value">1,286</div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="target"></span>总费用</div><div class="meta-value">¥0.0124</div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="clock"></span>总耗时</div><div class="meta-value">6.42<small class="unit">s</small></div></div>
+            <div class="meta-cell"><div class="meta-label"><span class="ic" data-ic="user"></span>用户</div><div class="meta-value fs-16">周女士 · 网页客服</div></div>
+          </div>
+
+          <div class="conv-layout">
+            <section class="card chat-pane">
+              <div class="play-head">
+                <span class="play-title"><span class="ic" data-ic="message"></span>对话记录</span>
+                <span class="row"><span class="tag tag-outline">4 轮 · 8 条消息</span><button class="action-btn" type="button" title="复制完整对话" data-copy="周女士：你好，我昨天下的订单一直显示待发货，可以帮我查一下物流吗？"><span class="ic" data-ic="copy"></span></button></span>
+              </div>
+              <div class="chat-scroll">
+                <div class="turn-divider">第 1 轮 · 09:38:02</div>
+                <div class="bubble-row user">
+                  <span class="bubble-avatar">周</span>
+                  <div>
+                    <div class="bubble">你好，我昨天下的订单一直显示待发货，可以帮我查一下物流吗？订单号是 CG202612170086。</div>
+                    <div class="bubble-meta justify-end">27 tokens</div>
+                  </div>
+                </div>
+                <div class="bubble-row bot">
+                  <span class="bubble-avatar">辰</span>
+                  <div>
+                    <div class="bubble">您好，我已为您查询订单 <b>CG202612170086</b>：包裹正在仓库打包，预计今日 18:00 前发出。发出后可在「我的订单」中查看物流单号。<br/><br/>根据《产品帮助中心 · 配送时效说明》，普通地区发货后 2–4 天送达；如明日 18:00 仍未更新物流，请回复「转人工」，我将为您升级工单。</div>
+                    <div class="bubble-meta">09:38:03 · 198 tokens · 1.18s · 命中知识库 3 段</div>
+                  </div>
+                </div>
+
+                <div class="turn-divider">第 2 轮 · 09:38:28</div>
+                <div class="bubble-row user">
+                  <span class="bubble-avatar">周</span>
+                  <div>
+                    <div class="bubble">好的，那大概什么时候能到？我在杭州。</div>
+                    <div class="bubble-meta justify-end">16 tokens</div>
+                  </div>
+                </div>
+                <div class="bubble-row bot">
+                  <span class="bubble-avatar">辰</span>
+                  <div>
+                    <div class="bubble">杭州属于普通配送地区，按当前预计发货时间计算，包裹将在 <b>12 月 20 日至 22 日</b> 之间送达。发货后您会收到短信通知，也可以随时在「我的订单」中查看物流轨迹。</div>
+                    <div class="bubble-meta">09:38:29 · 142 tokens · 1.06s · 命中知识库 2 段</div>
+                  </div>
+                </div>
+
+                <div class="turn-divider">第 3 轮 · 09:39:05</div>
+                <div class="bubble-row user">
+                  <span class="bubble-avatar">周</span>
+                  <div>
+                    <div class="bubble">可以帮我开一张电子发票吗？抬头是杭州辰星科技有限公司。</div>
+                    <div class="bubble-meta justify-end">24 tokens</div>
+                  </div>
+                </div>
+                <div class="bubble-row bot">
+                  <span class="bubble-avatar">辰</span>
+                  <div>
+                    <div class="bubble">可以的。订单确认收货后，您可在「我的订单 → 申请发票」中填写抬头「杭州辰星科技有限公司」与税号，系统会在 24 小时内将电子发票发送至您的预留邮箱。<br/><br/>如需修改已提交的发票信息，请在开票前联系人工客服处理。</div>
+                    <div class="bubble-meta">09:39:06 · 168 tokens · 1.24s · 命中知识库 2 段</div>
+                  </div>
+                </div>
+
+                <div class="turn-divider">第 4 轮 · 09:39:40</div>
+                <div class="bubble-row user">
+                  <span class="bubble-avatar">周</span>
+                  <div>
+                    <div class="bubble">明白了，谢谢！</div>
+                    <div class="bubble-meta justify-end">8 tokens</div>
+                  </div>
+                </div>
+                <div class="bubble-row bot">
+                  <span class="bubble-avatar">辰</span>
+                  <div>
+                    <div class="bubble">不客气，很高兴能帮到您。后续有任何订单或产品问题，欢迎随时联系我们。祝您生活愉快！</div>
+                    <div class="bubble-meta">09:39:41 · 46 tokens · 0.92s</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span class="dash-foot-note"><span class="ic" data-ic="info"></span>用户可在对话结束后对回答进行满意度评价</span>
+                <button class="btn btn-secondary btn-sm" type="button" data-toast="已标记为「已解决」，并同步至效果评估" data-toast-type="success"><span class="ic" data-ic="check"></span>标记为已解决</button>
+              </div>
+            </section>
+
+            <aside class="stack">
+              <section class="card trace-pane">
+                <div class="play-head">
+                  <span class="play-title"><span class="ic" data-ic="activity"></span>链路追踪</span>
+                  <div class="segmented">
+                    <button class="seg-btn active" type="button" data-seg-toast="正在查看第 1 轮链路">第 1 轮</button>
+                    <button class="seg-btn" type="button" data-seg-toast="正在查看第 2 轮链路（原型演示）">第 2 轮</button>
+                    <button class="seg-btn" type="button" data-seg-toast="正在查看第 3 轮链路（原型演示）">第 3 轮</button>
+                    <button class="seg-btn" type="button" data-seg-toast="正在查看第 4 轮链路（原型演示）">第 4 轮</button>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="trace-strip mt-0 mb-12">
+                    <span class="ic" data-ic="clock"></span>第 1 轮总耗时 <b>1.18s</b>
+                    <span class="sep"></span>
+                    输入 <b>288</b> · 输出 <b>198</b> tokens
+                    <span class="sep"></span>
+                    费用 <b>¥0.0042</b>
+                  </div>
+                  <div class="trace-steps">
+                    <div class="trace-step">
+                      <span class="trace-step-ic"><span class="ic" data-ic="send"></span></span>
+                      <div class="trace-step-main">
+                        <div class="trace-step-head">接收请求与意图识别 <span>12 ms</span></div>
+                        <div class="trace-step-desc">意图：order_logistics_query · 抽取订单号 CG202612170086</div>
+                      </div>
+                    </div>
+                    <div class="trace-step">
+                      <span class="trace-step-ic"><span class="ic" data-ic="database"></span></span>
+                      <div class="trace-step-main">
+                        <div class="trace-step-head">知识库检索 <span>124 ms</span></div>
+                        <div class="trace-step-desc">混合检索 Top K 5 · 命中 3 段 · 最高相似度 0.86 · 来源：产品帮助中心</div>
+                        <div class="trace-tokens"><span class="trace-token">输入 +642 tokens</span><span class="trace-token">分段 #01 / #04 / #12</span></div>
+                      </div>
+                    </div>
+                    <div class="trace-step">
+                      <span class="trace-step-ic teal"><span class="ic" data-ic="wrench"></span></span>
+                      <div class="trace-step-main">
+                        <div class="trace-step-head">工具调用 · 订单状态查询 <span>240 ms</span></div>
+                        <div class="trace-step-desc">GET /v1/orders/CG202612170086 · HTTP 200 · status=packing</div>
+                        <div class="trace-tokens"><span class="trace-token">trace tool_8f2a91</span></div>
+                      </div>
+                    </div>
+                    <div class="trace-step">
+                      <span class="trace-step-ic"><span class="ic" data-ic="file-text"></span></span>
+                      <div class="trace-step-main">
+                        <div class="trace-step-head">提示词构建 <span>18 ms</span></div>
+                        <div class="trace-step-desc">系统提示词 176 字 + 知识分段 3 段 + 工具结果 + 对话历史</div>
+                      </div>
+                    </div>
+                    <div class="trace-step">
+                      <span class="trace-step-ic"><span class="ic" data-ic="sparkles"></span></span>
+                      <div class="trace-step-main">
+                        <div class="trace-step-head">模型调用 · DeepSeek-V3 <span>912 ms</span></div>
+                        <div class="trace-step-desc">首字延迟 0.42s · 输入 288 tokens · 输出 198 tokens · finish_reason=stop</div>
+                      </div>
+                    </div>
+                    <div class="trace-step">
+                      <span class="trace-step-ic teal"><span class="ic" data-ic="check-circle"></span></span>
+                      <div class="trace-step-main">
+                        <div class="trace-step-head">响应组装与返回 <span>36 ms</span></div>
+                        <div class="trace-step-desc">附加知识库引用来源，返回消息并记录 Token 用量</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head with-border">
+                  <div><h2 class="card-title"><span class="ic" data-ic="star"></span>人工标注</h2><p class="card-desc">用于效果评估与问题对话沉淀</p></div>
+                  <span class="status-badge success"><span class="dot"></span>已解决</span>
+                </div>
+                <div class="card-body">
+                  <dl class="kv">
+                    <dt>满意度评分</dt><dd><span class="tag tag-teal">5.0 / 5.0</span> 用户评价</dd>
+                    <dt>问题分类</dt><dd><span class="tag tag-blue">订单物流</span> <span class="tag tag-sky">发票咨询</span></dd>
+                    <dt>标注人</dt><dd>系统自动评估 · 09:40:12</dd>
+                    <dt>备注</dt><dd class="muted">工具调用与知识库命中均正常，回答准确且包含后续操作指引。</dd>
+                  </dl>
+                  <button class="btn btn-secondary btn-block mt-12" type="button" data-modal-open="modal-annotate"><span class="ic" data-ic="edit"></span>修改标注</button>
+                </div>
+              </section>
+            </aside>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-annotate" role="dialog" aria-modal="true" aria-labelledby="annotate-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div><div class="modal-title" id="annotate-title">修改对话标注</div><p class="modal-desc">标注结果将用于效果评估与问题对话分析。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-stack">
+          <div class="field">
+            <label class="label">解决状态</label>
+            <div class="segmented">
+              <button class="seg-btn active" type="button">已解决</button>
+              <button class="seg-btn" type="button">未解决</button>
+              <button class="seg-btn" type="button">已转人工</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="ann-note">备注</label>
+            <textarea class="textarea" id="ann-note" rows="3">工具调用与知识库命中均正常，回答准确且包含后续操作指引。</textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="对话标注已更新" data-toast-type="success"><span class="ic" data-ic="check"></span>保存标注</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

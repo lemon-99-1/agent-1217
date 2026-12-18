@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 模型管理</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="models" data-nav="models" data-title="模型管理" data-crumbs="模型管理">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="cpu"></span></span>模型管理</h1>
+              <p class="page-sub">统一接入与治理大语言模型，维护能力标签、上下文窗口与价格，为 Agent 提供稳定的模型供给。</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="providers.html" data-perm="provider:list"><span class="ic" data-ic="globe"></span>供应商管理</a>
+              <a class="btn btn-primary" href="model-form.html" data-perm="model:create"><span class="ic" data-ic="plus"></span>添加模型</a>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">已接入模型</span><span class="stat-icon"><span class="ic" data-ic="cpu"></span></span></div>
+              <div class="stat-value">12</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>+2</span>本季度新增</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">可用模型</span><span class="stat-icon"><span class="ic" data-ic="check-circle"></span></span></div>
+              <div class="stat-value">10</div>
+              <div class="stat-meta"><span class="delta">83.3%</span>连接与鉴权正常</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">默认模型</span><span class="stat-icon"><span class="ic" data-ic="star"></span></span></div>
+              <div class="stat-value fs-22">DeepSeek-V3</div>
+              <div class="stat-meta"><span class="delta">默认</span>新建 Agent 自动选用</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">需关注</span><span class="stat-icon"><span class="ic" data-ic="alert"></span></span></div>
+              <div class="stat-value">2</div>
+              <div class="stat-meta"><span class="delta down">限流 1 · 不可用 1</span></div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索模型名称或标识" data-filter="keyword" /></div>
+                  <select class="select select-sm" data-filter="provider" aria-label="按供应商筛选">
+                    <option value="">全部供应商</option>
+                    <option value="DeepSeek">DeepSeek</option>
+                    <option value="OpenAI">OpenAI</option>
+                    <option value="Anthropic">Anthropic</option>
+                    <option value="阿里云通义千问">阿里云通义千问</option>
+                    <option value="智谱AI">智谱AI</option>
+                    <option value="本地 Ollama">本地 Ollama</option>
+                  </select>
+                  <select class="select select-sm" data-filter="status" aria-label="按状态筛选">
+                    <option value="">全部状态</option>
+                    <option value="available">可用</option>
+                    <option value="rate_limited">限流中</option>
+                    <option value="unavailable">不可用</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">8</b> 条结果</span>
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="模型连通性巡检已启动，预计 1 分钟内完成" data-toast-type="info"><span class="ic" data-ic="activity"></span>连通性巡检</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>模型</th>
+                    <th>供应商</th>
+                    <th>能力标签</th>
+                    <th>上下文</th>
+                    <th>价格（每 1K Token）</th>
+                    <th>状态</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-provider="DeepSeek" data-f-status="available" data-search="deepseek-v3 深度求索 对话 函数调用 流式 默认">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon deep"><span class="ic" data-ic="sparkles"></span></span>
+                        <div><div class="row"><span class="cell-title">DeepSeek-V3</span><span class="tag tag-teal">默认</span></div><div class="cell-sub mono">deepseek-v3</div></div>
+                      </div>
+                    </td>
+                    <td>DeepSeek</td>
+                    <td><div class="chips"><span class="tag tag-blue">对话</span><span class="tag tag-sky">函数调用</span><span class="tag tag-outline">流式</span></div></td>
+                    <td><span class="num">64K</span></td>
+                    <td class="nowrap"><span class="num">$0.00027</span> <span class="faint">/</span> <span class="num">$0.0011</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>可用</span></td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="model-test.html" title="模型测试"><span class="ic" data-ic="flask"></span></a>
+                        <a class="action-btn" href="model-form.html?mode=edit" title="编辑模型" data-perm="model:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn amber" type="button" title="删除模型" data-confirm="删除「DeepSeek-V3」后，关联的 Agent 将解除模型绑定并显示「未绑定模型」。" data-confirm-title="删除模型" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除模型 DeepSeek-V3" data-perm="model:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-provider="OpenAI" data-f-status="available" data-search="gpt-4o openai 对话 视觉 函数调用 流式">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon"><span class="ic" data-ic="sparkles"></span></span>
+                        <div><span class="cell-title">GPT-4o</span><div class="cell-sub mono">gpt-4o</div></div>
+                      </div>
+                    </td>
+                    <td>OpenAI</td>
+                    <td><div class="chips"><span class="tag tag-blue">对话</span><span class="tag tag-teal">视觉</span><span class="tag tag-sky">函数调用</span></div></td>
+                    <td><span class="num">128K</span></td>
+                    <td class="nowrap"><span class="num">$0.0025</span> <span class="faint">/</span> <span class="num">$0.0100</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>可用</span></td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="model-test.html" title="模型测试"><span class="ic" data-ic="flask"></span></a>
+                        <a class="action-btn" href="model-form.html?mode=edit" title="编辑模型" data-perm="model:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn amber" type="button" title="删除模型" data-confirm="删除「GPT-4o」后，关联的 Agent 将解除模型绑定并显示「未绑定模型」。" data-confirm-title="删除模型" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除模型 GPT-4o" data-perm="model:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-provider="Anthropic" data-f-status="available" data-search="claude sonnet 4 anthropic 对话 函数调用 长上下文">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon amber"><span class="ic" data-ic="sparkles"></span></span>
+                        <div><span class="cell-title">Claude Sonnet 4</span><div class="cell-sub mono">claude-sonnet-4</div></div>
+                      </div>
+                    </td>
+                    <td>Anthropic</td>
+                    <td><div class="chips"><span class="tag tag-blue">对话</span><span class="tag tag-sky">函数调用</span><span class="tag tag-outline">长上下文</span></div></td>
+                    <td><span class="num">200K</span></td>
+                    <td class="nowrap"><span class="num">$0.0030</span> <span class="faint">/</span> <span class="num">$0.0150</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>可用</span></td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="model-test.html" title="模型测试"><span class="ic" data-ic="flask"></span></a>
+                        <a class="action-btn" href="model-form.html?mode=edit" title="编辑模型" data-perm="model:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn amber" type="button" title="删除模型" data-confirm="删除「Claude Sonnet 4」后，关联的 Agent 将解除模型绑定并显示「未绑定模型」。" data-confirm-title="删除模型" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除模型 Claude Sonnet 4" data-perm="model:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-provider="阿里云通义千问" data-f-status="rate_limited" data-search="qwen-max 通义千问 阿里云 对话 函数调用 限流">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon"><span class="ic" data-ic="cloud"></span></span>
+                        <div><span class="cell-title">Qwen-Max</span><div class="cell-sub mono">qwen-max</div></div>
+                      </div>
+                    </td>
+                    <td>阿里云通义千问</td>
+                    <td><div class="chips"><span class="tag tag-blue">对话</span><span class="tag tag-sky">函数调用</span><span class="tag tag-outline">流式</span></div></td>
+                    <td><span class="num">32K</span></td>
+                    <td class="nowrap"><span class="num">¥0.0024</span> <span class="faint">/</span> <span class="num">¥0.0096</span></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>限流中</span></td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="model-test.html" title="模型测试"><span class="ic" data-ic="flask"></span></a>
+                        <a class="action-btn" href="model-form.html?mode=edit" title="编辑模型" data-perm="model:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn amber" type="button" title="删除模型" data-confirm="删除「Qwen-Max」后，关联的 Agent 将解除模型绑定并显示「未绑定模型」。" data-confirm-title="删除模型" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除模型 Qwen-Max" data-perm="model:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-provider="智谱AI" data-f-status="available" data-search="glm-4-plus 智谱 对话 函数调用 流式">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon"><span class="ic" data-ic="sparkles"></span></span>
+                        <div><span class="cell-title">GLM-4-Plus</span><div class="cell-sub mono">glm-4-plus</div></div>
+                      </div>
+                    </td>
+                    <td>智谱AI</td>
+                    <td><div class="chips"><span class="tag tag-blue">对话</span><span class="tag tag-sky">函数调用</span><span class="tag tag-outline">流式</span></div></td>
+                    <td><span class="num">128K</span></td>
+                    <td class="nowrap"><span class="num">¥0.0050</span> <span class="faint">/</span> <span class="num">¥0.0050</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>可用</span></td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="model-test.html" title="模型测试"><span class="ic" data-ic="flask"></span></a>
+                        <a class="action-btn" href="model-form.html?mode=edit" title="编辑模型" data-perm="model:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn amber" type="button" title="删除模型" data-confirm="删除「GLM-4-Plus」后，关联的 Agent 将解除模型绑定并显示「未绑定模型」。" data-confirm-title="删除模型" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除模型 GLM-4-Plus" data-perm="model:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-provider="OpenAI" data-f-status="available" data-search="gpt-4o-mini openai 对话 视觉">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon"><span class="ic" data-ic="sparkles"></span></span>
+                        <div><span class="cell-title">GPT-4o mini</span><div class="cell-sub mono">gpt-4o-mini</div></div>
+                      </div>
+                    </td>
+                    <td>OpenAI</td>
+                    <td><div class="chips"><span class="tag tag-blue">对话</span><span class="tag tag-teal">视觉</span></div></td>
+                    <td><span class="num">128K</span></td>
+                    <td class="nowrap"><span class="num">$0.00015</span> <span class="faint">/</span> <span class="num">$0.0006</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>可用</span></td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="model-test.html" title="模型测试"><span class="ic" data-ic="flask"></span></a>
+                        <a class="action-btn" href="model-form.html?mode=edit" title="编辑模型" data-perm="model:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn amber" type="button" title="删除模型" data-confirm="删除「GPT-4o mini」后，关联的 Agent 将解除模型绑定。" data-confirm-title="删除模型" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除模型 GPT-4o mini" data-perm="model:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-provider="OpenAI" data-f-status="available" data-search="text-embedding-3-large openai 向量 embedding">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon teal"><span class="ic" data-ic="layers"></span></span>
+                        <div><span class="cell-title">text-embedding-3-large</span><div class="cell-sub mono">text-embedding-3-large</div></div>
+                      </div>
+                    </td>
+                    <td>OpenAI</td>
+                    <td><div class="chips"><span class="tag tag-teal">向量</span><span class="tag tag-outline">Embedding</span></div></td>
+                    <td><span class="num">8K</span></td>
+                    <td class="nowrap"><span class="num">$0.00013</span> <span class="faint">/</span> <span class="faint">—</span></td>
+                    <td><span class="status-badge success"><span class="dot"></span>可用</span></td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="model-test.html" title="模型测试"><span class="ic" data-ic="flask"></span></a>
+                        <a class="action-btn" href="model-form.html?mode=edit" title="编辑模型" data-perm="model:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn amber" type="button" title="删除模型" data-confirm="删除「text-embedding-3-large」后，引用该向量模型的知识库将无法新建索引。" data-confirm-title="删除模型" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除模型 text-embedding-3-large" data-perm="model:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-f-provider="本地 Ollama" data-f-status="unavailable" data-search="llama 3.1 70b 本地 ollama 对话 长上下文 不可用">
+                    <td>
+                      <div class="cell-main">
+                        <span class="cell-icon slate"><span class="ic" data-ic="terminal"></span></span>
+                        <div><span class="cell-title">Llama 3.1 70B</span><div class="cell-sub mono">llama-3.1-70b</div></div>
+                      </div>
+                    </td>
+                    <td>本地 Ollama</td>
+                    <td><div class="chips"><span class="tag tag-blue">对话</span><span class="tag tag-outline">长上下文</span></div></td>
+                    <td><span class="num">128K</span></td>
+                    <td class="nowrap"><span class="num">自托管</span> <span class="faint">/</span> <span class="num">按算力</span></td>
+                    <td><span class="status-badge slate"><span class="dot"></span>不可用</span></td>
+                    <td class="actions-col">
+                      <div class="row-actions">
+                        <a class="action-btn" href="model-test.html" title="模型测试"><span class="ic" data-ic="flask"></span></a>
+                        <a class="action-btn" href="model-form.html?mode=edit" title="编辑模型" data-perm="model:update"><span class="ic" data-ic="edit"></span></a>
+                        <button class="action-btn amber" type="button" title="删除模型" data-confirm="删除「Llama 3.1 70B」后，关联的 Agent 将解除模型绑定。" data-confirm-title="删除模型" data-confirm-ok="确认删除" data-confirm-danger="true" data-confirm-done="已删除模型 Llama 3.1 70B" data-perm="model:delete"><span class="ic" data-ic="trash"></span></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 <b class="c-text">12</b> 个模型 · 当前展示 8 条 · 价格为参考值，实际以供应商账单为准</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn" type="button" data-page-no="2">2</button>
+                <button class="page-btn" type="button" data-page-no="2" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

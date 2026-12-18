@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - API 密钥</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="system-api-keys" data-nav="system-api-keys" data-title="API 密钥" data-crumbs="系统管理;API 密钥">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title"><span class="title-icon"><span class="ic" data-ic="key"></span></span>API 密钥</h1>
+              <p class="page-sub">管理用于服务端调用辰光开放接口的访问密钥，可设置权限范围、限流配额与启用状态。</p>
+              <div class="page-head-meta">
+                <span class="tag tag-outline">演示数据 · 后端模块待接入 · 本页仅需登录</span>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" data-toast="密钥调用统计已刷新" data-toast-type="info"><span class="ic" data-ic="refresh"></span>刷新</button>
+              <button class="btn btn-primary" type="button" data-modal-open="modal-create-key"><span class="ic" data-ic="plus"></span>创建 API 密钥</button>
+            </div>
+          </div>
+
+          <div class="alert-strip amber mb-16"><span class="ic" data-ic="alert"></span><span class="grow">密钥 <b>生产环境 · 订单服务</b> 将在 12 天后到期，请提前创建新密钥并完成轮换，避免线上调用中断。</span><button class="link-btn amber" type="button" data-modal-open="modal-create-key">立即轮换</button></div>
+
+          <div class="stat-grid">
+            <div class="stat-card is-feature">
+              <div class="stat-top"><span class="stat-label">密钥总数</span><span class="stat-icon"><span class="ic" data-ic="key"></span></span></div>
+              <div class="stat-value">6</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>+1</span>本月新增</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">启用中</span><span class="stat-icon"><span class="ic" data-ic="check-circle"></span></span></div>
+              <div class="stat-value">4</div>
+              <div class="stat-meta"><span class="delta">66.7%</span>可正常调用</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">本月调用</span><span class="stat-icon"><span class="ic" data-ic="zap"></span></span></div>
+              <div class="stat-value">243.4k</div>
+              <div class="stat-meta"><span class="delta"><span class="ic" data-ic="arrow-up-right"></span>18.4%</span>较上月</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span class="stat-label">即将到期</span><span class="stat-icon"><span class="ic" data-ic="clock"></span></span></div>
+              <div class="stat-value">1</div>
+              <div class="stat-meta"><span class="delta down">12 天后</span>生产环境 · 订单服务</div>
+            </div>
+          </div>
+
+          <div class="card table-card" data-filter-root>
+            <div class="card-head with-border pb-12 pt-14">
+              <div class="toolbar mb-0 w-full">
+                <div class="toolbar-left">
+                  <div class="search-box"><span class="ic" data-ic="search"></span><input class="input" type="search" placeholder="搜索密钥名称或前缀" data-filter="keyword" /></div>
+                  <select class="select select-sm" data-filter="status" aria-label="按状态筛选">
+                    <option value="">全部状态</option>
+                    <option value="active">启用</option>
+                    <option value="expiring">即将到期</option>
+                    <option value="disabled">已禁用</option>
+                    <option value="revoked">已吊销</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="faint fs-12">共 <b data-result-count class="c-text">6</b> 条结果</span>
+                  <span class="tag tag-outline"><span class="ic ic-xs" data-ic="lock"></span> 密钥明文仅在创建时展示一次</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>密钥名称</th>
+                    <th>Key（脱敏）</th>
+                    <th>权限范围</th>
+                    <th>状态</th>
+                    <th>限流</th>
+                    <th class="align-right">本月调用</th>
+                    <th>到期时间</th>
+                    <th class="actions-col">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-f-status="expiring" data-search="生产环境 订单服务 cg_prod_a91f 订单 只读">
+                    <td><div class="cell-main"><span class="cell-icon deep"><span class="ic" data-ic="key"></span></span><div><div class="cell-title">生产环境 · 订单服务</div><div class="cell-sub">订单查询工具调用 · 负责人 王浩</div></div></div></td>
+                    <td><span class="key-mask">cg_prod_••••••••6f2a</span></td>
+                    <td><div class="chips"><span class="tag tag-blue">agent:list</span><span class="tag tag-blue">tool:test</span></div></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>即将到期</span></td>
+                    <td><span class="num">1,000</span> <span class="faint">次/分</span></td>
+                    <td class="align-right"><span class="num strong">84,200</span></td>
+                    <td class="nowrap faint">2026-12-30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="复制 Key 前缀" data-copy="cg_prod_••••••••6f2a"><span class="ic" data-ic="copy"></span></button>
+                      <button class="action-btn" type="button" title="编辑密钥" data-modal-open="modal-create-key"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="吊销密钥" data-confirm="吊销密钥「生产环境 · 订单服务」后，使用该密钥的全部调用将立即返回 401，且不可恢复。" data-confirm-title="吊销 API 密钥" data-confirm-ok="确认吊销" data-confirm-danger="true" data-confirm-done="已吊销密钥 生产环境 · 订单服务"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="active" data-search="生产环境 网关服务 cg_prod_3c8e agent 全部">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="key"></span></span><div><div class="cell-title">生产环境 · 网关服务</div><div class="cell-sub">统一 API 网关转发 · 负责人 刘磊</div></div></div></td>
+                    <td><span class="key-mask">cg_prod_••••••••3c8e</span></td>
+                    <td><div class="chips"><span class="tag tag-sky">agent:*</span><span class="tag tag-sky">prompt:list</span></div></td>
+                    <td><span class="status-badge success"><span class="dot"></span>启用</span></td>
+                    <td><span class="num">2,000</span> <span class="faint">次/分</span></td>
+                    <td class="align-right"><span class="num strong">96,480</span></td>
+                    <td class="nowrap faint">2027-06-30</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="复制 Key 前缀" data-copy="cg_prod_••••••••3c8e"><span class="ic" data-ic="copy"></span></button>
+                      <button class="action-btn" type="button" title="编辑密钥" data-modal-open="modal-create-key"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="吊销密钥" data-confirm="吊销密钥「生产环境 · 网关服务」后，使用该密钥的全部调用将立即返回 401。" data-confirm-title="吊销 API 密钥" data-confirm-ok="确认吊销" data-confirm-danger="true" data-confirm-done="已吊销密钥 生产环境 · 网关服务"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="active" data-search="测试环境 自动化测试 cg_test_7d1b 全部 只读">
+                    <td><div class="cell-main"><span class="cell-icon teal"><span class="ic" data-ic="flask"></span></span><div><div class="cell-title">测试环境 · 自动化测试</div><div class="cell-sub">CI 回归测试流水线 · 负责人 李工</div></div></div></td>
+                    <td><span class="key-mask">cg_test_••••••••7d1b</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">仅查看权限</span></div></td>
+                    <td><span class="status-badge success"><span class="dot"></span>启用</span></td>
+                    <td><span class="num">300</span> <span class="faint">次/分</span></td>
+                    <td class="align-right"><span class="num strong">42,860</span></td>
+                    <td class="nowrap faint">2027-03-31</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="复制 Key 前缀" data-copy="cg_test_••••••••7d1b"><span class="ic" data-ic="copy"></span></button>
+                      <button class="action-btn" type="button" title="编辑密钥" data-modal-open="modal-create-key"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="吊销密钥" data-confirm="吊销密钥「测试环境 · 自动化测试」后，CI 流水线相关调用将立即失败。" data-confirm-title="吊销 API 密钥" data-confirm-ok="确认吊销" data-confirm-danger="true" data-confirm-done="已吊销密钥 测试环境 · 自动化测试"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="active" data-search="数据同步 Bi 报表 cg_sync_e5a0 只读 knowledge">
+                    <td><div class="cell-main"><span class="cell-icon"><span class="ic" data-ic="database"></span></span><div><div class="cell-title">数据同步 · BI 报表</div><div class="cell-sub">每日凌晨拉取用量统计 · 负责人 赵敏</div></div></div></td>
+                    <td><span class="key-mask">cg_sync_••••••••e5a0</span></td>
+                    <td><div class="chips"><span class="tag tag-blue">agent:list</span><span class="tag tag-blue">knowledge:list</span></div></td>
+                    <td><span class="status-badge success"><span class="dot"></span>启用</span></td>
+                    <td><span class="num">120</span> <span class="faint">次/分</span></td>
+                    <td class="align-right"><span class="num strong">18,640</span></td>
+                    <td class="nowrap faint">2027-01-31</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="复制 Key 前缀" data-copy="cg_sync_••••••••e5a0"><span class="ic" data-ic="copy"></span></button>
+                      <button class="action-btn" type="button" title="编辑密钥" data-modal-open="modal-create-key"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="吊销密钥" data-confirm="吊销密钥「数据同步 · BI 报表」后，BI 报表同步任务将立即失败。" data-confirm-title="吊销 API 密钥" data-confirm-ok="确认吊销" data-confirm-danger="true" data-confirm-done="已吊销密钥 数据同步 · BI 报表"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="disabled" data-search="外部 合作伙伴 沙箱 cg_ext_2b6c 禁用">
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="globe"></span></span><div><div class="cell-title">外部 · 合作伙伴沙箱</div><div class="cell-sub">试点项目临时密钥 · 已暂停使用</div></div></div></td>
+                    <td><span class="key-mask">cg_ext_••••••••2b6c</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">tool:list</span></div></td>
+                    <td><span class="status-badge slate"><span class="dot"></span>已禁用</span></td>
+                    <td><span class="num">60</span> <span class="faint">次/分</span></td>
+                    <td class="align-right"><span class="num faint">1,240</span></td>
+                    <td class="nowrap faint">2026-12-31</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="启用密钥" data-toast="已启用密钥「外部 · 合作伙伴沙箱」" data-toast-type="success"><span class="ic" data-ic="play"></span></button>
+                      <button class="action-btn" type="button" title="编辑密钥" data-modal-open="modal-create-key"><span class="ic" data-ic="edit"></span></button>
+                      <button class="action-btn amber" type="button" title="吊销密钥" data-confirm="吊销密钥「外部 · 合作伙伴沙箱」后不可恢复。" data-confirm-title="吊销 API 密钥" data-confirm-ok="确认吊销" data-confirm-danger="true" data-confirm-done="已吊销密钥 外部 · 合作伙伴沙箱"><span class="ic" data-ic="trash"></span></button>
+                    </div></td>
+                  </tr>
+                  <tr data-filter-row data-f-status="revoked" data-search="旧版 移动端 cg_old_4f9d 已吊销">
+                    <td><div class="cell-main"><span class="cell-icon slate"><span class="ic" data-ic="archive"></span></span><div><div class="cell-title">旧版 · 移动端 V1</div><div class="cell-sub">已于 11 月完成迁移并吊销</div></div></div></td>
+                    <td><span class="key-mask">cg_old_••••••••4f9d</span></td>
+                    <td><div class="chips"><span class="tag tag-outline">agent:list</span></div></td>
+                    <td><span class="status-badge amber"><span class="dot"></span>已吊销</span></td>
+                    <td><span class="faint">—</span></td>
+                    <td class="align-right"><span class="num faint">—</span></td>
+                    <td class="nowrap faint">2026-11-15</td>
+                    <td class="actions-col"><div class="row-actions">
+                      <button class="action-btn" type="button" title="查看吊销记录" data-toast="吊销人：林知远 · 时间 2026-11-15 15:20 · 原因：迁移至新版密钥" data-toast-type="info"><span class="ic" data-ic="eye"></span></button>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-foot">
+              <span>共 6 个密钥 · 全部为本页 Mock 展示，不调用真实后端接口</span>
+              <div class="pagination">
+                <button class="page-btn disabled" type="button" aria-label="上一页"><span class="ic" data-ic="chevron-left"></span></button>
+                <button class="page-btn active" type="button" data-page-no="1">1</button>
+                <button class="page-btn disabled" type="button" aria-label="下一页"><span class="ic" data-ic="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-create-key" role="dialog" aria-modal="true" aria-labelledby="ck-title">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div><div class="modal-title" id="ck-title">创建 API 密钥</div><p class="modal-desc">密钥仅用于服务端调用，请勿写入前端代码或公开仓库。创建后明文只展示一次。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="ck-name">密钥名称 <span class="req">*</span></label>
+            <input class="input" id="ck-name" type="text" placeholder="例如：生产环境 · 订单服务" />
+          </div>
+          <div class="field">
+            <label class="label" for="ck-env">使用环境</label>
+            <select class="select" id="ck-env"><option>生产环境（cg_prod）</option><option>测试环境（cg_test）</option><option>外部集成（cg_ext）</option></select>
+          </div>
+          <div class="field">
+            <label class="label" for="ck-rate">限流（次 / 分钟）</label>
+            <input class="input" id="ck-rate" type="number" value="1000" step="100" />
+          </div>
+          <div class="field">
+            <label class="label" for="ck-expire">到期时间</label>
+            <select class="select" id="ck-expire"><option>90 天后</option><option>180 天后</option><option>1 年后</option><option>永不过期</option></select>
+          </div>
+          <div class="field span-2">
+            <label class="label">权限范围</label>
+            <div class="select-grid">
+              <label class="option-card"><input type="checkbox" /><span><span class="option-title">只读查看</span><span class="option-desc">各模块 list 权限</span></span></label>
+              <label class="option-card"><input type="checkbox" /><span><span class="option-title">Agent 调用</span><span class="option-desc">agent:list / agent:start / agent:stop</span></span></label>
+              <label class="option-card"><input type="checkbox" /><span><span class="option-title">工具调用</span><span class="option-desc">tool:list / tool:test</span></span></label>
+              <label class="option-card"><input type="checkbox" /><span><span class="option-title">知识库检索</span><span class="option-desc">knowledge:list / knowledge:test</span></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="alert-strip mt-12"><span class="ic" data-ic="shield"></span><span class="grow">建议遵循最小权限原则，并为不同调用方创建独立密钥，便于按密钥统计调用量与吊销。</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>取消</button>
+        <button class="btn btn-primary" type="button" data-toast="密钥已创建：cg_prod_8e4a••••••••1f0c（明文仅本次展示）" data-toast-type="success"><span class="ic" data-ic="key"></span>创建密钥</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

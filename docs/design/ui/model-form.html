@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>辰光 Agent - 添加模型</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+</head>
+<body data-page="model-form" data-nav="models" data-title="添加模型" data-crumbs="模型管理|models.html;添加模型">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-inner">
+
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="crumb-inline"><a href="models.html">模型管理</a><span class="ic" data-ic="chevron-right"></span><span>添加模型</span></div>
+              <h1 class="page-title" data-page-title data-edit-title="编辑模型">添加模型</h1>
+              <p class="page-sub">填写模型标识、能力与价格信息。模型标识需全局唯一，添加后可在 Agent 配置中选用。</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="models.html" data-back-link data-edit-href="models.html"><span class="ic" data-ic="arrow-left"></span>返回模型列表</a>
+            </div>
+          </div>
+
+          <form action="models.html" method="get" data-form data-edit-action="models.html">
+            <div class="form-layout">
+              <div class="stack">
+
+                <section class="card form-card">
+                  <div class="form-section-head">
+                    <span class="step-dot">01</span>
+                    <div>
+                      <div class="form-section-title">基础信息</div>
+                      <div class="form-section-desc">模型显示名称与模型标识。编辑模式下模型标识与所属供应商不可修改。</div>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="model-name">显示名称 <span class="req">*</span></label>
+                      <input class="input" id="model-name" name="name" type="text" placeholder="例如：DeepSeek-V3" data-edit-value="DeepSeek-V3" />
+                    </div>
+                    <div class="field" data-create-only>
+                      <label class="label" for="model-key">模型标识 <span class="req">*</span></label>
+                      <input class="input mono" id="model-key" name="model_id" type="text" placeholder="例如：deepseek-v3" data-edit-value="deepseek-v3" />
+                      <span class="hint">需与供应商 API 的 model 参数一致，全局唯一。</span>
+                    </div>
+                    <div class="field" data-edit-only>
+                      <label class="label" for="model-key-readonly">模型标识</label>
+                      <input class="input mono" id="model-key-readonly" type="text" value="deepseek-v3" readonly disabled />
+                      <span class="hint">模型标识创建后不可修改。</span>
+                    </div>
+                    <div class="field" data-create-only>
+                      <label class="label" for="model-provider">所属供应商 <span class="req">*</span></label>
+                      <select class="select" id="model-provider" name="provider_id" data-edit-value="deepseek">
+                        <option value="deepseek">DeepSeek · 已连接</option>
+                        <option value="openai">OpenAI · 已连接</option>
+                        <option value="anthropic">Anthropic · 已连接</option>
+                        <option value="aliyun">阿里云通义千问 · 已连接</option>
+                        <option value="zhipu">智谱AI · 已连接</option>
+                        <option value="local">本地 Ollama · 连接异常</option>
+                      </select>
+                    </div>
+                    <div class="field" data-edit-only>
+                      <label class="label" for="model-provider-readonly">所属供应商</label>
+                      <input class="input" id="model-provider-readonly" type="text" value="DeepSeek" readonly disabled />
+                    </div>
+                    <div class="field span-2">
+                      <label class="label" for="model-desc">描述 <span class="opt">选填</span></label>
+                      <textarea class="textarea" id="model-desc" name="description" rows="2" placeholder="简要描述模型定位与适用场景" data-edit-value="通用对话与工具调用模型，中文理解与推理能力均衡，适合客服、知识问答等场景。"></textarea>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card form-card">
+                  <div class="form-section-head">
+                    <span class="step-dot">02</span>
+                    <div>
+                      <div class="form-section-title">能力与规格</div>
+                      <div class="form-section-desc">能力标签用于 Agent 配置时的筛选与提示，上下文窗口用于预估 Token 上限。</div>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="label">能力标签</label>
+                    <div class="chips" data-option-group>
+                      <label class="option-card selected w-auto" data-toggle-option="function_call"><input type="checkbox" checked data-edit-check /><span><span class="option-title">函数调用</span><span class="option-desc">function_call</span></span></label>
+                      <label class="option-card w-auto"><input type="checkbox" checked /><span><span class="option-title">流式输出</span><span class="option-desc">streaming</span></span></label>
+                      <label class="option-card w-auto"><input type="checkbox" /><span><span class="option-title">视觉理解</span><span class="option-desc">vision</span></span></label>
+                      <label class="option-card w-auto"><input type="checkbox" /><span><span class="option-title">长上下文</span><span class="option-desc">long_context</span></span></label>
+                      <label class="option-card w-auto"><input type="checkbox" /><span><span class="option-title">向量嵌入</span><span class="option-desc">embedding</span></span></label>
+                    </div>
+                  </div>
+                  <div class="form-grid mt-16">
+                    <div class="field">
+                      <label class="label" for="model-context">上下文窗口 <span class="req">*</span></label>
+                      <div class="input-group">
+                        <input class="input" id="model-context" name="context_length" type="number" min="1024" step="1024" value="65536" data-edit-value="65536" />
+                        <span class="input input-suffix-box">tokens</span>
+                      </div>
+                      <span class="hint">按模型官方规格填写，常见值：32K、64K、128K、200K。</span>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="model-status">状态 <span class="opt">仅编辑模式可调整</span></label>
+                      <select class="select" id="model-status" name="status" data-edit-value="available">
+                        <option value="available">可用</option>
+                        <option value="rate_limited">限流中</option>
+                        <option value="unavailable">不可用</option>
+                      </select>
+                      <span class="hint" data-create-only>新建模型默认为「可用」，连接测试后自动更新。</span>
+                    </div>
+                  </div>
+                  <div class="toggle-row mt-16">
+                    <div><div class="toggle-title">设为默认模型</div><div class="toggle-desc">新创建的 Agent 将默认选用该模型；同一时间仅允许一个默认模型。</div></div>
+                    <label class="switch"><input type="checkbox" data-edit-check /><span class="track"></span></label>
+                  </div>
+                </section>
+
+                <section class="card form-card">
+                  <div class="form-section-head">
+                    <span class="step-dot">03</span>
+                    <div>
+                      <div class="form-section-title">计费价格</div>
+                      <div class="form-section-desc">用于数据统计中的费用估算，单位为每 1K tokens 的价格，可填写 0 表示自托管模型。</div>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="label" for="model-input-price">输入价格 <span class="req">*</span></label>
+                      <input class="input" id="model-input-price" name="input_price" type="number" min="0" step="0.000001" value="0.00027" data-edit-value="0.00027" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="model-output-price">输出价格 <span class="req">*</span></label>
+                      <input class="input" id="model-output-price" name="output_price" type="number" min="0" step="0.000001" value="0.0011" data-edit-value="0.0011" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="model-currency">货币单位</label>
+                      <select class="select" id="model-currency" name="currency" data-edit-value="USD">
+                        <option value="USD">USD · 美元</option>
+                        <option value="CNY">CNY · 人民币</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label class="label">价格参考</label>
+                      <div class="input">输入 1M ≈ <b class="num">$0.27</b> · 输出 1M ≈ <b class="num">$1.10</b></div>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="form-actions">
+                  <a class="btn btn-ghost" href="models.html" data-back-link data-edit-href="models.html">取消</a>
+                  <div class="form-actions-right">
+                    <button class="btn btn-secondary" type="button" data-modal-open="modal-provider-hint"><span class="ic" data-ic="globe"></span>管理供应商</button>
+                    <button class="btn btn-primary" type="submit" data-submit-label data-edit-label="保存修改"><span class="ic" data-ic="check"></span><span>保存模型</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="side-sticky">
+                <div class="side-preview-dark">
+                  <div class="pd-title"><span class="ic" data-ic="cpu"></span>模型卡片预览</div>
+                  <div class="pd-sub">保存后在模型列表中的展示效果</div>
+                  <div class="divider bd-rgba-155-214-250-16"></div>
+                  <div class="row gap-11">
+                    <span class="entity-mark w-42 h-42 br-12"><span class="ic" data-ic="sparkles"></span></span>
+                    <div>
+                      <div class="fs-15 fw-700 c-white">DeepSeek-V3 <span class="tag teal h-20 fs-10-5">默认</span></div>
+                      <div class="mono fs-11 c-ice-70 mt-2">deepseek-v3 · DeepSeek</div>
+                    </div>
+                  </div>
+                  <div class="param-row mt-12">
+                    <span class="tag">对话</span><span class="tag">函数调用</span><span class="tag">流式</span>
+                  </div>
+                  <div class="summary-list mt-13">
+                    <div class="summary-row c-ice-80"><span>上下文窗口</span><b class="c-white">65,536 tokens</b></div>
+                    <div class="summary-row c-ice-80"><span>输入价格 / 1K</span><b class="c-white">$0.00027</b></div>
+                    <div class="summary-row c-ice-80"><span>输出价格 / 1K</span><b class="c-white">$0.0011</b></div>
+                    <div class="summary-row c-ice-80"><span>状态</span><b class="c-mint">可用</b></div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-body">
+                    <div class="section-label"><span class="ic" data-ic="check-circle"></span>接入检查</div>
+                    <div class="health-item"><span>供应商连接</span><span class="status-badge success">DeepSeek · 已连接</span></div>
+                    <div class="health-item"><span>模型标识唯一性</span><span class="status-badge success">可用</span></div>
+                    <div class="health-item"><span>价格配置</span><span class="status-badge success">已填写</span></div>
+                    <div class="health-item"><span>默认模型冲突</span><span class="status-badge sky">不影响</span></div>
+                    <div class="alert-strip mt-12"><span class="ic" data-ic="info"></span><span class="grow">保存后建议前往「模型测试」页面验证一次对话调用，确认供应商凭据有效。</span></div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </form>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-provider-hint" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div><div class="modal-title">前往供应商管理</div><p class="modal-desc">供应商的连接状态、端点地址与 API 密钥在独立页面维护，修改后将影响其下所有模型。</p></div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-strip"><span class="ic" data-ic="info"></span><span class="grow">新建模型前需确保至少有一个状态为「已连接」的供应商。</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>留在当前页</button>
+        <a class="btn btn-primary" href="providers.html"><span class="ic" data-ic="globe"></span>打开供应商管理</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>
